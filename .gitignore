@@ -1,0 +1,17 @@
+/workspace/
+/.kcook/
+/kcook
+*.test
+*.out
+docs
+
+# local secrets (API keys)
+.env
+.env.*
+/dist/
+
+# private research and reports (like docs/)
+reports/
+research_notes/
+/cmd/kcook/kcook
+/assets/social-preview.svg
