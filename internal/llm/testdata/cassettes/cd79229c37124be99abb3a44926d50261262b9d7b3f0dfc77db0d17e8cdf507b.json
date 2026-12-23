@@ -1,0 +1,36 @@
+{
+  "version": "kcook-llm-cassette-v1",
+  "key": "cd79229c37124be99abb3a44926d50261262b9d7b3f0dfc77db0d17e8cdf507b",
+  "request": {
+    "model": "placeholder-model",
+    "system": "You are a careful C programmer.",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Name the SQLite callback for instr()."
+      }
+    ],
+    "max_tokens": 64,
+    "temperature": 0,
+    "json_schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  "response": {
+    "model": "placeholder-model",
+    "content": "{\"name\":\"instrFunc\"}",
+    "stop_reason": "end_turn",
+    "usage": {
+      "input_tokens": 40,
+      "output_tokens": 8
+    }
+  }
+}
