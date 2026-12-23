@@ -1,0 +1,15 @@
+{
+  "id": "msg_01Aq9w938a90dw8q",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-6",
+  "content": [
+    {"type": "thinking", "thinking": "", "signature": "ErUBCkYIBRgCIkB0bS1zaWduYXR1cmUtZm9yLXRlc3Rz"},
+    {"type": "text", "text": "I'll look up the callback."},
+    {"type": "tool_use", "id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "read_symbol", "input": {"name": "instrFunc", "hops": 1}}
+  ],
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "stop_details": null,
+  "usage": {"input_tokens": 512, "output_tokens": 81, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
+}
