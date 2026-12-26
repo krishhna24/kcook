@@ -1,0 +1,30 @@
+# An existing SQLite function, masked: characterize it as if instrFunc did not
+# exist, then measure context recall against instrFunc's real dependencies.
+name: instr
+engine: sqlite
+category: scalar
+signature:
+  args:
+    - {name: haystack, type: text}
+    - {name: needle, type: text}
+  returns: integer
+description: |
+  Find the first occurrence of string Y within string X and return the number
+  of prior characters plus 1, or 0 if Y is nowhere found within X. If both X
+  and Y are BLOBs, count bytes instead of characters. If either argument is
+  NULL, the result is NULL.
+examples:
+  - sql: "SELECT instr('hello', 'l');"
+    expected: "3"
+  - sql: "SELECT instr('hello', 'z');"
+    expected: "0"
+  - sql: "SELECT instr('héllo', 'l');"          # characters, not bytes
+    expected: "3"
+  - sql: "SELECT instr(x'01020304', x'0304');"  # BLOBs: bytes
+    expected: "3"
+  - sql: "SELECT instr(NULL, 'a');"
+    expected: null
+hints:
+  macro: FUNCTION
+  table: aBuiltinFunc
+mask: [instrFunc]

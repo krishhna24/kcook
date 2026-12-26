@@ -1,0 +1,33 @@
+# A function SQLite does not have: ISO 8601 week-numbering year and week.
+# Characterize it with: kcook characterize --task testdata/tasks/yearweek.yaml
+name: yearweek
+engine: sqlite
+category: scalar
+signature:
+  args:
+    - {name: time_value, type: text}
+    - {name: modifier, type: text, variadic: true}   # same modifiers as date(): '+1 day', 'start of month', ...
+  returns: text
+description: |
+  Return the ISO 8601 week-numbering year and week of the date, as 'YYYY-WW'.
+  Weeks start on Monday, and week 01 is the week that contains the year's
+  first Thursday, so the first days of January can belong to the previous
+  year's last week. The arguments are the same as date(): a time value
+  followed by zero or more modifiers. Returns NULL if the time value is NULL
+  or cannot be parsed.
+examples:
+  - sql: "SELECT yearweek('2026-12-27');"
+    expected: "2026-52"
+  - sql: "SELECT yearweek('2027-01-01');"      # a Friday: still in 2026's week 53
+    expected: "2026-53"
+  - sql: "SELECT yearweek('2024-12-30');"      # a Monday: already 2025's week 01
+    expected: "2025-01"
+  - sql: "SELECT yearweek('2026-12-27', '+1 day');"
+    expected: "2026-53"
+  - sql: "SELECT yearweek(NULL);"
+    expected: null
+  - sql: "SELECT yearweek('not a date');"
+    expected: null
+hints:
+  macro: PURE_DATE
+  table: aDateTimeFuncs
