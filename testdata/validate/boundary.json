@@ -1,0 +1,10 @@
+{
+  "functions": [
+    {"SQLName": "kcook_charat", "NArg": 2, "Deterministic": true}
+  ],
+  "patches": [
+    {"file": "patches/good.diff",          "boundary": "pass", "consistency": "pass"},
+    {"file": "patches/null_handling.diff", "boundary": "fail", "kind": "sanitizer", "fail_file": "src/func.c", "symbol": "kcookCharatFunc", "consistency": "fail"},
+    {"file": "patches/utf8_offbyone.diff", "boundary": "pass", "consistency": "pass"}
+  ]
+}

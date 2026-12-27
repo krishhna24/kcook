@@ -1,0 +1,51 @@
+=================================================================
+==88117==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x6f26dafe0018 at pc 0x594fcdece3de bp 0x7fff45944000 sp 0x7fff45943ff0
+READ of size 1 at 0x6f26dafe0018 thread T0
+    #0 0x594fcdece3dd in heap /build/t.c:5
+    #1 0x594fcdece5cb in main /build/t.c:10
+    #2 0x7306dc02a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 0)
+    #3 0x7306dc02a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 0)
+    #4 0x594fcdece204 in _start (/build/t+0x2204) (BuildId: 0)
+
+0x6f26dafe0018 is located 0 bytes after 8-byte region [0x6f26dafe0010,0x6f26dafe0018)
+allocated by thread T0 here:
+    #0 0x7306dcd2b60f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+    #1 0x594fcdece34c in heap /build/t.c:5
+    #2 0x594fcdece5cb in main /build/t.c:10
+    #3 0x7306dc02a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 0)
+    #4 0x7306dc02a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 0)
+    #5 0x594fcdece204 in _start (/build/t+0x2204) (BuildId: 0)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /build/t.c:5 in heap
+Shadow bytes around the buggy address:
+  0x6f26dafdfd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6f26dafdfe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6f26dafdfe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6f26dafdff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6f26dafdff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x6f26dafe0000: fa fa 00[fa]fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6f26dafe0080: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6f26dafe0100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6f26dafe0180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6f26dafe0200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x6f26dafe0280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==88117==ABORTING

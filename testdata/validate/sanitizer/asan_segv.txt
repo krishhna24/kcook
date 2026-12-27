@@ -1,0 +1,19 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==88238==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x5a1191d2a2b1 bp 0x7ffe0924a270 sp 0x7ffe0924a260 T0)
+==88238==The signal is caused by a READ memory access.
+==88238==Hint: address points to the zero page.
+    #0 0x5a1191d2a2b1 in segv /build/t.c:4
+    #1 0x5a1191d2a43c in main /build/t.c:9
+    #2 0x76b98d22a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 0)
+    #3 0x76b98d22a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 0)
+    #4 0x5a1191d2a1a4 in _start (/build/ta+0x11a4) (BuildId: 0)
+
+==88238==Register values:
+rax = 0x0000000000000000  rbx = 0x0000000000000000  rcx = 0x00007ffe0924b900  rdx = 0x0000000000000000  
+rdi = 0x0000000000000000  rsi = 0x0000000000000000  rbp = 0x00007ffe0924a270  rsp = 0x00007ffe0924a260  
+ r8 = 0x000076b98d398640   r9 = 0x00000000fffffff9  r10 = 0x0000000000000022  r11 = 0x0000000000000246  
+r12 = 0x00007ffe0924a3d8  r13 = 0x0000000000000002  r14 = 0x000076b98de49000  r15 = 0x00005a1191d2cd40  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /build/t.c:4 in segv
+==88238==ABORTING

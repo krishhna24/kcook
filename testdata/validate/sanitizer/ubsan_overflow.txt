@@ -1,0 +1,6 @@
+t.c:13:19: runtime error: signed integer overflow: 2 + 2147483647 cannot be represented in type 'int'
+    #0 0x58c648124645 in main /build/t.c:13
+    #1 0x72146f02a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 0)
+    #2 0x72146f02a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 0)
+    #3 0x58c648124204 in _start (/build/t+0x2204) (BuildId: 0)
+

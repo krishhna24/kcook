@@ -1,0 +1,13 @@
+
+=================================================================
+==88118==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 77 byte(s) in 1 object(s) allocated from:
+    #0 0x7a457cf2b60f in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+    #1 0x59e80bd17409 in leak /build/t.c:6
+    #2 0x59e80bd175d5 in main /build/t.c:11
+    #3 0x7a457c22a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 0)
+    #4 0x7a457c22a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 0)
+    #5 0x59e80bd17204 in _start (/build/t+0x2204) (BuildId: 0)
+
+SUMMARY: AddressSanitizer: 77 byte(s) leaked in 1 allocation(s).

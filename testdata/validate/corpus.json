@@ -1,0 +1,31 @@
+{
+  "snippets": [
+    {"file": "snippets/good.c",                 "verdict": "incomplete"},
+    {"file": "snippets/syntax_error.c",         "level": 1, "stage": "syntax",     "kind": "syntax"},
+    {"file": "snippets/aggregate_macro.c",      "level": 1, "stage": "syntax",     "kind": "undeclared_identifier", "symbol": "AGGREGATE"},
+    {"file": "snippets/type_mismatch.c",        "level": 1, "stage": "syntax",     "kind": "type_mismatch"},
+    {"file": "snippets/missing_registration.c", "level": 2, "stage": "compliance", "kind": "registration_missing", "symbol": "kcookCharatFunc"},
+    {"file": "snippets/raw_malloc.c",           "level": 2, "stage": "compliance", "kind": "compliance", "symbol": "malloc"}
+  ],
+  "patches": [
+    {"file": "patches/good.diff",                 "verdict": "pass", "testfixture": {"status": "pass"}},
+    {"file": "patches/aggregate_macro.diff",      "level": 1, "stage": "syntax",     "kind": "undeclared_identifier", "symbol": "AGGREGATE"},
+    {"file": "patches/missing_registration.diff", "level": 2, "stage": "compliance", "kind": "registration_missing", "symbol": "kcookCharatFunc"},
+    {"file": "patches/link_error.diff",           "level": 2, "stage": "build",      "kind": "link_error", "symbol": "sqlite3KcookUtf8Len"},
+    {"file": "patches/null_handling.diff",        "level": 3, "stage": "sql",        "kind": "crash",        "testfixture": {"status": "fail", "kind": "crash"}},
+    {"file": "patches/utf8_offbyone.diff",        "level": 3, "stage": "sql",        "kind": "wrong_result", "testfixture": {"status": "fail", "kind": "wrong_result"}}
+  ],
+  "tcl_tests": ["tcl/kcook_charat.test"],
+  "sql_cases": [
+    {"name": "ascii first",     "sql": "SELECT kcook_charat('hello', 1);",   "want": "h"},
+    {"name": "NULL text",       "sql": "SELECT kcook_charat(NULL, 1);",      "want": "NULL"},
+    {"name": "utf8 2-byte",     "sql": "SELECT kcook_charat('héllo', 2);",   "want": "é"},
+    {"name": "after utf8",      "sql": "SELECT kcook_charat('héllo', 3);",   "want": "l"},
+    {"name": "utf8 3-byte",     "sql": "SELECT kcook_charat('a€b', 2);",     "want": "€"},
+    {"name": "last char",       "sql": "SELECT kcook_charat('abc', 3);",     "want": "c"},
+    {"name": "past end",        "sql": "SELECT kcook_charat('abc', 4);",     "want": "NULL"},
+    {"name": "zero index",      "sql": "SELECT kcook_charat('abc', 0);",     "want": "NULL"},
+    {"name": "NULL index",      "sql": "SELECT kcook_charat('abc', NULL);",  "want": "NULL"},
+    {"name": "wrong arg count", "sql": "SELECT kcook_charat('abc');",        "want_error": "wrong number of arguments"}
+  ]
+}

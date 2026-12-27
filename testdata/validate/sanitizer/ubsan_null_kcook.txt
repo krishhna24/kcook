@@ -1,0 +1,15 @@
+/w/build/sqlite3.c:137272:10: runtime error: load of null pointer of type 'const unsigned char'
+    #0 0x618c6999ec8c in kcookCharatFunc /w/build/sqlite3.c:137272
+    #1 0x618c6984d99f in sqlite3VdbeExec /w/build/sqlite3.c:107148
+    #2 0x618c697ae586 in sqlite3Step /w/build/sqlite3.c:95808
+    #3 0x618c697af8d1 in sqlite3_step /w/build/sqlite3.c:95869
+    #4 0x618c69f43b6c in sqlite3_format_query_result /w/build/shell.c:4238
+    #5 0x618c6a0265c3 in shell_exec /w/build/shell.c:29987
+    #6 0x618c6a09728c in runOneSqlLine /w/build/shell.c:40266
+    #7 0x618c6a099f7c in process_input /w/build/shell.c:40515
+    #8 0x618c6a0a2fd9 in main /w/build/shell.c:41871
+    #9 0x724bd322a600  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a600) (BuildId: 0)
+    #10 0x724bd322a717 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a717) (BuildId: 0)
+    #11 0x618c695704e4 in _start (/w/build/sanitize/sqlite3+0xf5a4e4) (BuildId: 0)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /w/build/sqlite3.c:137272:10 
