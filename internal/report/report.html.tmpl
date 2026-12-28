@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>kcook session {{.Session.ID}}</title>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --border: #d1d9e0; --panel: #f6f8fa;
+  --pass: #1a7f37; --fail: #cf222e; --warn: #9a6700;
+  --add-bg: #dafbe1; --del-bg: #ffebe9; --hunk: #0550ae;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --border: #3d444d; --panel: #151b23;
+    --pass: #3fb950; --fail: #f85149; --warn: #d29922;
+    --add-bg: #12261e; --del-bg: #25171c; --hunk: #79c0ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 72rem; padding: 1.5rem; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 .75rem; border-bottom: 1px solid var(--border); padding-bottom: .25rem; }
+h3 { font-size: 1rem; margin: 1rem 0 .5rem; }
+code, pre, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+table { border-collapse: collapse; width: 100%; margin: .5rem 0; }
+th, td { border: 1px solid var(--border); padding: .3rem .55rem; text-align: left; vertical-align: top; }
+th { background: var(--panel); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 0; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: 0 .5rem; border-radius: 1rem; border: 1px solid currentColor; font-size: 13px; font-weight: 600; }
+.pass { color: var(--pass); } .fail { color: var(--fail); } .incomplete, .skip, .none { color: var(--warn); }
+.err { color: var(--fail); overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+pre.diff { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: .5rem 0; overflow-x: auto; margin: 0; }
+pre.diff span { display: block; padding: 0 .75rem; white-space: pre; }
+pre.diff .add { background: var(--add-bg); }
+pre.diff .del { background: var(--del-bg); }
+pre.diff .hunk { color: var(--hunk); }
+pre.diff .meta { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>kcook session <code>{{.Session.ID}}</code> <span class="badge {{.Summary.FinalVerdict}}">{{.Summary.FinalVerdict}}</span></h1>
+<dl class="facts">
+<dt>Status</dt><dd>{{.Session.Status}}</dd>
+<dt>Repository</dt><dd class="mono">{{.Session.RepoID}}</dd>
+<dt>Branch</dt><dd class="mono">{{.Session.Branch}}</dd>
+<dt>Base commit</dt><dd class="mono">{{.Session.BaseCommit}}</dd>
+<dt>Workspace</dt><dd class="mono">{{.Session.WorkspaceRoot}}</dd>
+<dt>Started</dt><dd>{{ts .Session.CreatedAt}}</dd>
+<dt>Ended</dt><dd>{{.Ended}}</dd>
+<dt>Elapsed</dt><dd>{{dur .Summary.Elapsed}}</dd>
+<dt>Steps</dt><dd>{{.Summary.Steps}} ({{.Summary.FailedSteps}} with errors)</dd>
+<dt>Cost</dt><dd>{{.Cost}}</dd>
+<dt>Tokens</dt><dd>{{.Tokens}}</dd>
+<dt>Price table date</dt><dd>{{.PriceDate}}</dd>
+</dl>
+
+<h2>Steps</h2>
+{{- if .Steps}}
+<table>
+<thead><tr><th class="num">#</th><th>At</th><th>Op</th><th>Model</th><th class="num">Tokens in/out</th><th class="num">Cost</th><th class="num">Duration</th><th>Cassette</th><th>Error</th></tr></thead>
+<tbody>
+{{- range .Steps}}
+<tr><td class="num">{{.Seq}}</td><td>{{offset (since .CreatedAt $.Session.CreatedAt)}}</td><td>{{.Op}}</td><td class="mono">{{.Model}}</td><td class="num">{{.Usage.InputTokens}}/{{.Usage.OutputTokens}}</td><td class="num">{{cost .}}</td><td class="num">{{dur .Duration}}</td><td class="mono" title="{{.CassetteKey}}">{{short .CassetteKey}}</td><td class="err">{{.Error}}</td></tr>
+{{- end}}
+</tbody>
+</table>
+{{- else}}
+<p class="muted">No steps recorded.</p>
+{{- end}}
+
+<h2>Validation timeline</h2>
+{{- range .Timeline}}
+<h3>Step {{.Seq}} <span class="muted">({{offset .Offset}})</span> <span class="badge {{.Verdict}}">{{.Verdict}}</span></h3>
+<table>
+<thead><tr><th>Stage</th><th>Verdict</th><th>Kind</th><th>Detail</th></tr></thead>
+<tbody>
+{{- range .Stages}}
+<tr><td>{{.Stage}}</td><td class="{{.Verdict}}">{{.Verdict}}</td><td>{{.Kind}}</td><td class="mono">{{detail .Detail}}</td></tr>
+{{- end}}
+</tbody>
+</table>
+{{- else}}
+<p class="muted">Never validated.</p>
+{{- end}}
+
+<h2>Final diff</h2>
+{{- if .Diff}}
+<pre class="diff">{{range .Diff}}<span class="{{.Class}}">{{.Text}}</span>{{end}}</pre>
+{{- else}}
+<p class="muted">No changes.</p>
+{{- end}}
+</body>
+</html>
