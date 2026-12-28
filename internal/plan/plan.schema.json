@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "properties": {
+    "strategy": {
+      "type": "string",
+      "enum": ["reuse-sibling", "newhelper-scratch", "reuse-scratch", "newhelper-sibling"],
+      "description": "The strategy id you were asked to follow, copied exactly."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Two or three sentences: how this plan implements the function and why."
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Every C symbol to add or change, in the order they should be written.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {"type": "string", "description": "Repository-relative path with forward slashes, e.g. src/date.c."},
+          "symbol": {"type": "string", "description": "The C identifier this unit defines or modifies."},
+          "kind": {"type": "string", "enum": ["new", "modify"]},
+          "signature": {"type": "string", "description": "The full C declaration, e.g. static void yearweekFunc(sqlite3_context *context, int argc, sqlite3_value **argv). Empty for a non-function."},
+          "description": {"type": "string", "description": "What the unit does."},
+          "steps": {"type": "array", "items": {"type": "string"}, "description": "Natural-language steps, one per block of code."},
+          "referenced_symbols": {"type": "array", "items": {"type": "string"}, "description": "Every existing C identifier (function, macro, type, global) the unit uses, bare names only, no parentheses."},
+          "guards": {"type": "array", "items": {"type": "string"}, "description": "Preprocessor conditions the unit must sit under, outermost first, e.g. !SQLITE_OMIT_DATETIME_FUNCS."},
+          "registration": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "table": {"type": "string", "description": "The FuncDef array the row is added to, e.g. aDateTimeFuncs."},
+                  "line": {"type": "string", "description": "The exact row to add, e.g. PURE_DATE(yearweek, -1, 0, 0, yearweekFunc),"}
+                },
+                "required": ["table", "line"],
+                "additionalProperties": false
+              },
+              {"type": "null"}
+            ],
+            "description": "The registration row, on the unit whose symbol is the SQL function's callback; null on every other unit."
+          }
+        },
+        "required": ["file", "symbol", "kind", "signature", "description", "steps", "referenced_symbols", "guards", "registration"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["strategy", "summary", "units"],
+  "additionalProperties": false
+}

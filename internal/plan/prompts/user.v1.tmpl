@@ -1,0 +1,16 @@
+{{- /* Planner per-strategy message, version v1. */ -}}
+Write one plan for {{.Request.Name}}() that follows strategy "{{.Strategy.ID}}", and put that id in the plan's strategy field.
+
+{{if eq .Strategy.Helpers "reuse" -}}
+Helpers: reuse what the repository already has. Build the function from the existing helpers and macros shown above, and add no new helper function unless the work cannot be expressed with them; the callback itself is the only new code you should need.
+{{- else -}}
+Helpers: put the function's core logic in one new static helper function in the same file, with a signature that suits this computation, and keep the callback a thin wrapper that reads the arguments, calls the helper and sets the result. Existing helpers may still be called from either.
+{{- end}}
+
+{{if eq .Strategy.Template "sibling" -}}
+Template: start from the closest existing sibling. Pick the shown function whose shape is nearest to this one, follow its statement skeleton and its argument and error handling, and change only what this function needs.
+{{- else -}}
+Template: design the callback from the request itself rather than from a sibling's structure. Decide its steps from the description and the examples, and use the repository context only to find the right names.
+{{- end}}
+
+Plan every unit needed for a complete, compiling function, and no more. Return only the plan, as JSON that matches the schema.
