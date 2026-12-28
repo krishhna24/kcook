@@ -1,0 +1,1172 @@
+{
+  "name": "missing",
+  "description": "The 17 functions SQLite lacks that the DBCooker paper ports from PostgreSQL/DuckDB (S2 Table 4, https://arxiv.org/html/2604.06231v1). There is no upstream SQLite ground truth: expected values are hand-written from the PostgreSQL 19 docs and DuckDB 2.0.1 runs (2026-12-29), adapted to SQLite types (JSON-array TEXT for arrays, INTEGER 1/0 for booleans, 'YYYY-MM-DD' TEXT for dates, NaN as NULL, errors on int64 overflow). Each task's unverified list says which values are kcook's own choices. Expected values are quote() renderings, so reals use SQLite's 17-significant-digit text, not DuckDB's shortest round-trip.",
+  "engine": "sqlite",
+  "source_version": "3.55.0",
+  "tasks": [
+    {
+      "id": "missing-covar_pop",
+      "kind": "missing",
+      "sql_name": "covar_pop",
+      "category": "aggregate",
+      "registration": [
+        "WAGGREGATE(covar_pop, 2,0,0, covarPopStep, covarPopFinalize, covarPopFinalize, covarPopInverse, 0)"
+      ],
+      "source": "PostgreSQL",
+      "semantics": "covar_pop(Y, X): population covariance over the rows where both Y and X are non-NULL, (sum(X*Y) - sum(X)*sum(Y)/N) / N, returned as REAL. NULL when N = 0; 0.0 when N = 1. The registration has an inverse step, so it must also work as a window function: a sliding frame gives the same result as recomputing over the frame (within float tolerance). A NaN result (e.g. Inf inputs) comes back as NULL, because SQLite turns NaN into NULL. Source: https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "tests": [
+        {
+          "sql": "SELECT abs(covar_pop(column1, column2) - 5.0/3) < 1e-12 FROM (VALUES (1,2),(2,4),(3,7))",
+          "expect": [
+            "1"
+          ],
+          "note": "DuckDB 2.0.1 gives 1.6666666666666667; covar_samp of the same rows is 2.5"
+        },
+        {
+          "sql": "SELECT covar_pop(column1, column2) FROM (VALUES (1,2),(NULL,4),(3,NULL),(5,10))",
+          "expect": [
+            "8.0"
+          ],
+          "note": "only the two complete pairs count (DuckDB 2.0.1)"
+        },
+        {
+          "sql": "SELECT covar_pop(column1, column2) FROM (VALUES (1,2))",
+          "expect": [
+            "0.0"
+          ],
+          "note": "N=1 is 0.0, not NULL (DuckDB 2.0.1)"
+        },
+        {
+          "sql": "SELECT covar_pop(column1, column2) FROM (VALUES (NULL,1),(2,NULL))",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT covar_pop(column1, column2) FROM (VALUES (1,2)) WHERE 0",
+          "expect": [
+            "NULL"
+          ],
+          "note": "zero rows"
+        },
+        {
+          "sql": "SELECT covar_pop(column1, column2) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1,2),(2,4),(3,7)) ORDER BY column1",
+          "expect": [
+            "0.0",
+            "0.5",
+            "0.75"
+          ],
+          "note": "exercises covarPopInverse; values computed by hand, not run"
+        }
+      ],
+      "unverified": [
+        "PostgreSQL was not run; PostgreSQL behaviour is from its docs (https://www.postgresql.org/docs/current/functions-aggregate.html); test values are from DuckDB 2.0.1 runs, which implements covar_pop",
+        "N=1 -> 0.0 is DuckDB-observed; PostgreSQL not run",
+        "window-frame expected values were computed by hand",
+        "registration line taken from a text transcription of the DBCooker paper, not copied from the PDF"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-bool_and",
+      "kind": "missing",
+      "sql_name": "bool_and",
+      "category": "aggregate",
+      "registration": [
+        "WAGGREGATE(bool_and, 1, 0, 0, boolAndStep, boolAndFinalize, ...)"
+      ],
+      "source": "PostgreSQL",
+      "semantics": "bool_and(expr): 1 if every non-NULL input is true, 0 if any non-NULL input is false; NULL when there is no non-NULL input (including zero rows). Result is INTEGER 1/0. SQLite has no boolean type, so inputs are truth-tested as in WHERE. WAGGREGATE means window support: the inverse step needs counts of true and false inputs, not a single flag. Source: https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "tests": [
+        {
+          "sql": "SELECT bool_and(column1) FROM (VALUES (1),(NULL),(1))",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT bool_and(column1) FROM (VALUES (1),(0))",
+          "expect": [
+            "0"
+          ]
+        },
+        {
+          "sql": "SELECT bool_and(column1) FROM (VALUES (NULL))",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT bool_and(column1) FROM (VALUES (1)) WHERE 0",
+          "expect": [
+            "NULL"
+          ],
+          "note": "zero rows"
+        },
+        {
+          "sql": "SELECT bool_and(column1) FROM (VALUES ('1abc'),(2.5))",
+          "expect": [
+            "1"
+          ],
+          "note": "kcook choice: truth-tested as in WHERE ('1abc' is truthy)"
+        },
+        {
+          "sql": "SELECT bool_and(column1) FROM (VALUES ('abc'))",
+          "expect": [
+            "0"
+          ],
+          "note": "kcook choice: 'abc' is falsy as in WHERE"
+        },
+        {
+          "sql": "SELECT bool_and(column1) OVER (ORDER BY column2 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1,1),(0,2),(1,3),(1,4)) ORDER BY column2",
+          "expect": [
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          "note": "exercises the inverse step; computed by hand"
+        }
+      ],
+      "unverified": [
+        "PostgreSQL was not run; PostgreSQL behaviour is from its docs (https://www.postgresql.org/docs/current/functions-aggregate.html); DuckDB 2.0.1 runs agree on the NULL cases",
+        "result type: 1/0 integers is kcook's choice for SQLite; PostgreSQL returns boolean",
+        "truth-testing of TEXT/REAL inputs is kcook's choice; PostgreSQL and DuckDB accept boolean only",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1); the HTML truncates it after the finalizer with '...', so check the remaining arguments against the PDF"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-bool_or",
+      "kind": "missing",
+      "sql_name": "bool_or",
+      "category": "aggregate",
+      "registration": [
+        "WAGGREGATE(bool_or, 1, 0, 0, boolOrStep, boolOrFinalize, ...)"
+      ],
+      "source": "PostgreSQL",
+      "semantics": "bool_or(expr): 1 if any non-NULL input is true, 0 if all non-NULL inputs are false; NULL when there is no non-NULL input (including zero rows). Result is INTEGER 1/0. SQLite has no boolean type, so inputs are truth-tested as in WHERE. WAGGREGATE means window support: the inverse step needs counts of true and false inputs, not a single flag. Source: https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "tests": [
+        {
+          "sql": "SELECT bool_or(column1) FROM (VALUES (0),(NULL),(1))",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT bool_or(column1) FROM (VALUES (0),(NULL))",
+          "expect": [
+            "0"
+          ]
+        },
+        {
+          "sql": "SELECT bool_or(column1) FROM (VALUES (NULL))",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT bool_or(column1) FROM (VALUES (1)) WHERE 0",
+          "expect": [
+            "NULL"
+          ],
+          "note": "zero rows"
+        },
+        {
+          "sql": "SELECT bool_or(column1) FROM (VALUES ('abc'),('1abc'))",
+          "expect": [
+            "1"
+          ],
+          "note": "kcook choice: truth-tested as in WHERE"
+        },
+        {
+          "sql": "SELECT bool_or(column1) OVER (ORDER BY column2 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (0,1),(1,2),(0,3),(0,4)) ORDER BY column2",
+          "expect": [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          "note": "exercises the inverse step; computed by hand"
+        }
+      ],
+      "unverified": [
+        "PostgreSQL was not run; PostgreSQL behaviour is from its docs (https://www.postgresql.org/docs/current/functions-aggregate.html); DuckDB 2.0.1 runs agree on the NULL cases",
+        "result type: 1/0 integers is kcook's choice for SQLite; PostgreSQL returns boolean",
+        "truth-testing of TEXT/REAL inputs is kcook's choice; PostgreSQL and DuckDB accept boolean only",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1); the HTML truncates it after the finalizer with '...', so check the remaining arguments against the PDF"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-century",
+      "kind": "missing",
+      "sql_name": "century",
+      "category": "date",
+      "registration": [
+        "FUNCTION(century, 1, 0, 0, centuryFunc)"
+      ],
+      "source": "DuckDB",
+      "semantics": "century(time-value): the Gregorian century of any value date() accepts, as INTEGER. For year y >= 1 it is (y-1)/100 + 1, so 2000 is in century 20 and 2001 in century 21. There is no century 0: SQLite year 0000 (astronomical 1 BC) is century -1, matching DuckDB's 1 BC -> -1. NULL or unparsable input gives NULL, as date() does. Source: https://duckdb.org/docs/2.0/sql/functions/datepart.html",
+      "tests": [
+        {
+          "sql": "SELECT century('1992-02-15')",
+          "expect": [
+            "20"
+          ]
+        },
+        {
+          "sql": "SELECT century('2000-12-31')",
+          "expect": [
+            "20"
+          ]
+        },
+        {
+          "sql": "SELECT century('2001-01-01')",
+          "expect": [
+            "21"
+          ]
+        },
+        {
+          "sql": "SELECT century('1900-06-01')",
+          "expect": [
+            "19"
+          ]
+        },
+        {
+          "sql": "SELECT century('0001-01-01')",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT century('2024-03-01 12:00:00')",
+          "expect": [
+            "21"
+          ]
+        },
+        {
+          "sql": "SELECT century(2460310.5)",
+          "expect": [
+            "21"
+          ],
+          "note": "a julian day number, as date() accepts (2024-01-01)"
+        },
+        {
+          "sql": "SELECT century('0000-06-01')",
+          "expect": [
+            "-1"
+          ],
+          "note": "inference from DuckDB 1 BC -> -1"
+        },
+        {
+          "sql": "SELECT century(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT century('garbage')",
+          "expect": [
+            "NULL"
+          ],
+          "note": "kcook choice, follows date()"
+        }
+      ],
+      "unverified": [
+        "values are from DuckDB 2.0.1 runs on DATE inputs; SQLite text/julian inputs and NULL-on-invalid are kcook's adaptations",
+        "century('0000-06-01') = -1 is an inference from DuckDB's 1 BC result",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-monthname",
+      "kind": "missing",
+      "sql_name": "monthname",
+      "category": "date",
+      "registration": [
+        "FUNCTION(monthname, 1, 0, 0, monthnameFunc)"
+      ],
+      "source": "DuckDB",
+      "semantics": "monthname(time-value): the English month name ('January'..'December') as TEXT, for any value date() accepts. Out-of-range days are normalized the way date() normalizes them ('2024-02-30' is 2024-03-01). NULL or unparsable input gives NULL. Source: https://duckdb.org/docs/2.0/sql/functions/date.html",
+      "tests": [
+        {
+          "sql": "SELECT monthname('1992-09-20')",
+          "expect": [
+            "'September'"
+          ]
+        },
+        {
+          "sql": "SELECT monthname('1992-02-15 10:00:00')",
+          "expect": [
+            "'February'"
+          ]
+        },
+        {
+          "sql": "SELECT monthname('2024-02-30')",
+          "expect": [
+            "'March'"
+          ],
+          "note": "kcook choice: follows date('2024-02-30') = '2024-03-01'"
+        },
+        {
+          "sql": "SELECT monthname(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT monthname('garbage')",
+          "expect": [
+            "NULL"
+          ],
+          "note": "kcook choice"
+        },
+        {
+          "sql": "SELECT monthname('2024-13-01')",
+          "expect": [
+            "NULL"
+          ],
+          "note": "kcook choice; date() gives NULL"
+        }
+      ],
+      "unverified": [
+        "DuckDB cannot be compared on invalid input (string literals fail at bind time), so NULL-on-invalid and day normalization are kcook's choices",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-yearweek",
+      "kind": "missing",
+      "sql_name": "yearweek",
+      "category": "date",
+      "registration": [
+        "PURE_DATE(yearweek, 1, 0, 0, yearweekFunc)"
+      ],
+      "source": "DuckDB",
+      "semantics": "yearweek(time-value): ISO-8601 year * 100 + ISO week (weeks start Monday; week 1 contains Jan 4) as INTEGER, equal to CAST(strftime('%G%V', d) AS INTEGER). This is not MySQL's YEARWEEK default mode. NULL or unparsable input gives NULL. Source: https://duckdb.org/docs/2.0/sql/functions/datepart.html",
+      "tests": [
+        {
+          "sql": "SELECT yearweek('1992-02-15')",
+          "expect": [
+            "199207"
+          ]
+        },
+        {
+          "sql": "SELECT yearweek('2021-01-01')",
+          "expect": [
+            "202053"
+          ]
+        },
+        {
+          "sql": "SELECT yearweek('2020-12-31')",
+          "expect": [
+            "202053"
+          ]
+        },
+        {
+          "sql": "SELECT yearweek('2024-12-30')",
+          "expect": [
+            "202501"
+          ]
+        },
+        {
+          "sql": "SELECT yearweek('2027-01-01')",
+          "expect": [
+            "202653"
+          ]
+        },
+        {
+          "sql": "SELECT yearweek('2010-01-03')",
+          "expect": [
+            "200953"
+          ]
+        },
+        {
+          "sql": "SELECT yearweek('2024-12-30') = CAST(strftime('%G%V','2024-12-30') AS INTEGER)",
+          "expect": [
+            "1"
+          ],
+          "note": "in-engine oracle (%G/%V since 3.46.0)"
+        },
+        {
+          "sql": "SELECT yearweek(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT yearweek('garbage')",
+          "expect": [
+            "NULL"
+          ],
+          "note": "kcook choice"
+        }
+      ],
+      "unverified": [
+        "values are from DuckDB 2.0.1 runs and agree with sqlite3 3.54.1 strftime('%G%V'); NULL-on-invalid is kcook's choice",
+        "registration line taken from a text transcription of the DBCooker paper"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-last_day",
+      "kind": "missing",
+      "sql_name": "last_day",
+      "category": "date",
+      "registration": [
+        "FUNCTION(last_day, 1, 0, 0, last_dayFunc)"
+      ],
+      "source": "DuckDB",
+      "semantics": "last_day(time-value): the last day of the month containing the date, as TEXT 'YYYY-MM-DD'; any time part is dropped. Equal to date(d, 'start of month', '+1 month', '-1 day'). NULL or unparsable input gives NULL. Source: https://duckdb.org/docs/2.0/sql/functions/date.html",
+      "tests": [
+        {
+          "sql": "SELECT last_day('2024-02-10')",
+          "expect": [
+            "'2024-02-29'"
+          ]
+        },
+        {
+          "sql": "SELECT last_day('2023-02-10')",
+          "expect": [
+            "'2023-02-28'"
+          ]
+        },
+        {
+          "sql": "SELECT last_day('1900-02-01')",
+          "expect": [
+            "'1900-02-28'"
+          ]
+        },
+        {
+          "sql": "SELECT last_day('2000-02-01')",
+          "expect": [
+            "'2000-02-29'"
+          ]
+        },
+        {
+          "sql": "SELECT last_day('1992-09-20')",
+          "expect": [
+            "'1992-09-30'"
+          ]
+        },
+        {
+          "sql": "SELECT last_day('2024-12-31 23:59:59')",
+          "expect": [
+            "'2024-12-31'"
+          ],
+          "note": "time part dropped (DuckDB returns DATE)"
+        },
+        {
+          "sql": "SELECT last_day(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT last_day('garbage')",
+          "expect": [
+            "NULL"
+          ],
+          "note": "kcook choice"
+        }
+      ],
+      "unverified": [
+        "result format: DuckDB returns a DATE; a text date is kcook's choice for SQLite",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-lcm",
+      "kind": "missing",
+      "sql_name": "lcm",
+      "category": "math",
+      "registration": [
+        "FUNCTION(lcm, 2, 0, 0, lcmFunc)"
+      ],
+      "source": "DuckDB",
+      "semantics": "lcm(x, y): least common multiple of two integers, as a non-negative INTEGER. lcm(x, 0) = lcm(0, 0) = 0. Signs are ignored. A result outside int64, including any use of -9223372036854775808, raises an 'integer overflow' error (as abs() does in SQLite, and as DuckDB raises Out of Range). NULL in either argument gives NULL. Source: https://duckdb.org/docs/2.0/sql/functions/numeric.html",
+      "tests": [
+        {
+          "sql": "SELECT lcm(42, 57)",
+          "expect": [
+            "798"
+          ]
+        },
+        {
+          "sql": "SELECT lcm(4, 6)",
+          "expect": [
+            "12"
+          ]
+        },
+        {
+          "sql": "SELECT lcm(-4, 6)",
+          "expect": [
+            "12"
+          ]
+        },
+        {
+          "sql": "SELECT lcm(4, -6)",
+          "expect": [
+            "12"
+          ]
+        },
+        {
+          "sql": "SELECT lcm(0, 5)",
+          "expect": [
+            "0"
+          ]
+        },
+        {
+          "sql": "SELECT lcm(0, 0)",
+          "expect": [
+            "0"
+          ]
+        },
+        {
+          "sql": "SELECT lcm(NULL, 5)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT lcm(9223372036854775807, 2)",
+          "expect_error": "integer overflow",
+          "note": "error text is kcook's choice, mirroring abs()"
+        },
+        {
+          "sql": "SELECT lcm(3037000500, 3037000501)",
+          "expect_error": "integer overflow"
+        },
+        {
+          "sql": "SELECT lcm(-9223372036854775808, 1)",
+          "expect_error": "integer overflow"
+        }
+      ],
+      "unverified": [
+        "values and the overflow-is-an-error rule are from DuckDB 2.0.1 runs; the error text is kcook's choice",
+        "REAL/TEXT arguments: DuckDB rejects non-integers at bind time; whether SQLite should coerce or error is undecided",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-even",
+      "kind": "missing",
+      "sql_name": "even",
+      "category": "math",
+      "registration": [
+        "FUNCTION(even, 1, 0, 0, evenFunc)"
+      ],
+      "source": "DuckDB",
+      "semantics": "even(x): round x away from zero to the next even integer, returned as REAL even for INTEGER input. Take ceil(|x|) away from zero; if that is odd, add one more away from zero; an exact even value is unchanged. +-Inf pass through. NULL, BLOB or non-numeric text gives NULL (SQLite math-function convention). Source: https://duckdb.org/docs/2.0/sql/functions/numeric.html",
+      "tests": [
+        {
+          "sql": "SELECT even(2.9)",
+          "expect": [
+            "4.0"
+          ]
+        },
+        {
+          "sql": "SELECT even(-1.5)",
+          "expect": [
+            "-2.0"
+          ]
+        },
+        {
+          "sql": "SELECT even(2.0)",
+          "expect": [
+            "2.0"
+          ]
+        },
+        {
+          "sql": "SELECT even(3)",
+          "expect": [
+            "4.0"
+          ]
+        },
+        {
+          "sql": "SELECT even(0)",
+          "expect": [
+            "0.0"
+          ]
+        },
+        {
+          "sql": "SELECT even(0.1)",
+          "expect": [
+            "2.0"
+          ]
+        },
+        {
+          "sql": "SELECT even(-0.1)",
+          "expect": [
+            "-2.0"
+          ]
+        },
+        {
+          "sql": "SELECT even(1.0)",
+          "expect": [
+            "2.0"
+          ]
+        },
+        {
+          "sql": "SELECT typeof(even(2))",
+          "expect": [
+            "'real'"
+          ]
+        },
+        {
+          "sql": "SELECT even(9e999)",
+          "expect": [
+            "9.0e+999"
+          ]
+        },
+        {
+          "sql": "SELECT even(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ],
+      "unverified": [
+        "values are from DuckDB 2.0.1 runs; the NULL-for-non-numeric rule is kcook's choice from https://sqlite.org/lang_mathfunc.html",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-gamma",
+      "kind": "missing",
+      "sql_name": "gamma",
+      "category": "math",
+      "registration": [
+        "FUNCTION(gamma, 1, 0, 0, gammaFunc)"
+      ],
+      "source": "DuckDB",
+      "semantics": "gamma(x): the gamma function (C99 tgamma), as REAL; gamma(n) = (n-1)! for positive integers. gamma(0) = +Inf; overflow (x >= ~171.7) gives +Inf; negative integers give NaN in DuckDB, which SQLite returns as NULL. No errors are raised. NULL or non-numeric input gives NULL. Source: https://duckdb.org/docs/2.0/sql/functions/numeric.html",
+      "tests": [
+        {
+          "sql": "SELECT gamma(5)",
+          "expect": [
+            "24.0"
+          ]
+        },
+        {
+          "sql": "SELECT gamma(1)",
+          "expect": [
+            "1.0"
+          ]
+        },
+        {
+          "sql": "SELECT abs(gamma(0.5) - 1.772453850905516) < 1e-12",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT abs(gamma(-0.5) + 3.544907701811032) < 1e-12",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT gamma(0)",
+          "expect": [
+            "9.0e+999"
+          ],
+          "note": "+Inf"
+        },
+        {
+          "sql": "SELECT gamma(-1)",
+          "expect": [
+            "NULL"
+          ],
+          "note": "NaN becomes NULL in SQLite"
+        },
+        {
+          "sql": "SELECT gamma(171.7)",
+          "expect": [
+            "9.0e+999"
+          ]
+        },
+        {
+          "sql": "SELECT gamma(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ],
+      "unverified": [
+        "values are from DuckDB 2.0.1 runs (doc example gamma(5.5) = 52.34277778455352); exact results at the last ulp depend on the libm tgamma",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-lgamma",
+      "kind": "missing",
+      "sql_name": "lgamma",
+      "category": "math",
+      "registration": [
+        "FUNCTION(lgamma, 1, 0, 0, lgammaFunc)"
+      ],
+      "source": "DuckDB",
+      "semantics": "lgamma(x): natural log of |gamma(x)| (C99 lgamma), as REAL. Poles (0 and negative integers) give +Inf; overflow gives +Inf. NULL or non-numeric input gives NULL. Source: https://duckdb.org/docs/2.0/sql/functions/numeric.html",
+      "tests": [
+        {
+          "sql": "SELECT lgamma(2)",
+          "expect": [
+            "0.0"
+          ]
+        },
+        {
+          "sql": "SELECT lgamma(1)",
+          "expect": [
+            "0.0"
+          ]
+        },
+        {
+          "sql": "SELECT abs(lgamma(5) - 3.1780538303479458) < 1e-12",
+          "expect": [
+            "1"
+          ],
+          "note": "ln(24)"
+        },
+        {
+          "sql": "SELECT abs(lgamma(-0.5) - 1.2655121234846454) < 1e-12",
+          "expect": [
+            "1"
+          ],
+          "note": "log of the absolute value"
+        },
+        {
+          "sql": "SELECT lgamma(0)",
+          "expect": [
+            "9.0e+999"
+          ]
+        },
+        {
+          "sql": "SELECT lgamma(-1)",
+          "expect": [
+            "9.0e+999"
+          ]
+        },
+        {
+          "sql": "SELECT lgamma(1e308)",
+          "expect": [
+            "9.0e+999"
+          ]
+        },
+        {
+          "sql": "SELECT lgamma(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ],
+      "unverified": [
+        "values are from DuckDB 2.0.1 runs",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-nextafter",
+      "kind": "missing",
+      "sql_name": "nextafter",
+      "category": "math",
+      "registration": [
+        "FUNCTION(nextafter, 2, 0, 0, nextafterFunc)"
+      ],
+      "source": "DuckDB",
+      "semantics": "nextafter(x, y): the next representable double after x in the direction of y (C99 nextafter on doubles; SQLite has no float32), as REAL; x when x = y. Integer arguments are converted to REAL. NULL in either argument gives NULL. Compare results with = or through quote(), never through printf('%.17g'), which SQLite caps to 15-16 digits without the ! flag (printf('%.17g', 1.0000000000000002) = '1'). Source: https://duckdb.org/docs/2.0/sql/functions/numeric.html",
+      "tests": [
+        {
+          "sql": "SELECT nextafter(1.0, 2.0) = 1.0000000000000002",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT nextafter(1.0, 2.0) > 1.0",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT nextafter(1, 2)",
+          "expect": [
+            "1.0000000000000002"
+          ]
+        },
+        {
+          "sql": "SELECT nextafter(1.0, 0.0) = 0.9999999999999999",
+          "expect": [
+            "1"
+          ],
+          "note": "quote() renders this as 0.99999999999999989 (17 digits)"
+        },
+        {
+          "sql": "SELECT nextafter(0.0, 1.0) = 5e-324",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT nextafter(1.0, 1.0)",
+          "expect": [
+            "1.0"
+          ]
+        },
+        {
+          "sql": "SELECT nextafter(1.7976931348623157e308, 9e999)",
+          "expect": [
+            "9.0e+999"
+          ]
+        },
+        {
+          "sql": "SELECT nextafter(NULL, 1.0)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ],
+      "unverified": [
+        "values are from DuckDB 2.0.1 runs of the DOUBLE overload; the DuckDB doc example nextafter(1::float, 2::float) = 1.0000001 is float32 and must not be used",
+        "registration line taken from a text transcription of the DBCooker paper"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-left",
+      "kind": "missing",
+      "sql_name": "left",
+      "category": "string",
+      "registration": [
+        "FUNCTION(left, 2, 0, 0, leftFunc)"
+      ],
+      "source": "PostgreSQL",
+      "semantics": "left(str, n): the first n UTF-8 characters of str; when n is negative, all but the last |n| characters; '' when n = 0 or -n >= length; the whole string when n >= length. Counts characters, not bytes. NULL in either argument gives NULL. Source: https://www.postgresql.org/docs/current/functions-string.html",
+      "tests": [
+        {
+          "sql": "SELECT left('abcde', 2)",
+          "expect": [
+            "'ab'"
+          ]
+        },
+        {
+          "sql": "SELECT left('abcde', -2)",
+          "expect": [
+            "'abc'"
+          ]
+        },
+        {
+          "sql": "SELECT left('abcde', 0)",
+          "expect": [
+            "''"
+          ]
+        },
+        {
+          "sql": "SELECT left('abcde', 10)",
+          "expect": [
+            "'abcde'"
+          ]
+        },
+        {
+          "sql": "SELECT left('abcde', -10)",
+          "expect": [
+            "''"
+          ]
+        },
+        {
+          "sql": "SELECT left('héllo', 2)",
+          "expect": [
+            "'hé'"
+          ]
+        },
+        {
+          "sql": "SELECT left(NULL, 2)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT left('abc', NULL)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ],
+      "unverified": [
+        "PostgreSQL was not run; PostgreSQL behaviour is from its docs (https://www.postgresql.org/docs/current/functions-string.html); edge values are from DuckDB 2.0.1 runs, which match the PG doc",
+        "BLOB input: PostgreSQL has text signatures only; treating BLOBs as text is undecided",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-regexp_split_to_array",
+      "kind": "missing",
+      "sql_name": "regexp_split_to_array",
+      "category": "string",
+      "registration": [
+        "FUNCTION(regexp_split_to_array, 2, 0, 0, regexpSplitToArrayFunc)"
+      ],
+      "source": "PostgreSQL",
+      "semantics": "regexp_split_to_array(str, pattern): split str at every match of pattern and return the pieces as TEXT holding a JSON array of strings (as json_array() builds it). No match gives a one-element array holding str. Zero-length matches at the start or end of the string, or immediately after a previous match, are ignored (PostgreSQL rule), so '\\s*' splits into single characters. SQLite core has no regex engine and ext/misc/regexp.c is not linked into the library, so the implementation must carry its own matcher. Tests use only patterns that POSIX ARE, RE2 and ext/misc/regexp.c agree on. PostgreSQL's optional third flags argument is not registered (nArg = 2 in the paper). NULL in either argument gives NULL. Sources: https://www.postgresql.org/docs/current/functions-string.html, https://www.postgresql.org/docs/current/functions-matching.html",
+      "tests": [
+        {
+          "sql": "SELECT regexp_split_to_array('hello world', '\\s+')",
+          "expect": [
+            "'[\"hello\",\"world\"]'"
+          ]
+        },
+        {
+          "sql": "SELECT regexp_split_to_array('a,b,,c', ',')",
+          "expect": [
+            "'[\"a\",\"b\",\"\",\"c\"]'"
+          ]
+        },
+        {
+          "sql": "SELECT regexp_split_to_array(',a,', ',')",
+          "expect": [
+            "'[\"\",\"a\",\"\"]'"
+          ]
+        },
+        {
+          "sql": "SELECT regexp_split_to_array('abc', 'x')",
+          "expect": [
+            "'[\"abc\"]'"
+          ]
+        },
+        {
+          "sql": "SELECT regexp_split_to_array('the quick brown fox', '\\s*')",
+          "expect": [
+            "'[\"t\",\"h\",\"e\",\"q\",\"u\",\"i\",\"c\",\"k\",\"b\",\"r\",\"o\",\"w\",\"n\",\"f\",\"o\",\"x\"]'"
+          ],
+          "note": "PG doc example: zero-length matches ignored"
+        },
+        {
+          "sql": "SELECT regexp_split_to_array('a1b22c', '[0-9]+')",
+          "expect": [
+            "'[\"a\",\"b\",\"c\"]'"
+          ]
+        },
+        {
+          "sql": "SELECT regexp_split_to_array(NULL, ',')",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ],
+      "unverified": [
+        "result representation (JSON array text) is kcook's choice; the paper's representation is not published",
+        "regexp_split_to_array('', ',') is [\"\"] in DuckDB 2.0.1; PostgreSQL not run, so no test is pinned",
+        "the 3-argument flags form is not specified; PostgreSQL has it, the paper registers nArg = 2",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-repeat",
+      "kind": "missing",
+      "sql_name": "repeat",
+      "category": "string",
+      "registration": [
+        "FUNCTION(repeat, 2, 0, 0, repeatFunc)"
+      ],
+      "source": "PostgreSQL",
+      "semantics": "repeat(str, n): str concatenated n times; '' when n <= 0 or str is ''. NULL in either argument gives NULL. The output length must be computed in 64 bits and checked against SQLITE_LIMIT_LENGTH; oversized output raises 'string or blob too big' (sqlite3_result_error_toobig), never wraps or allocates unbounded memory. Source: https://www.postgresql.org/docs/current/functions-string.html",
+      "tests": [
+        {
+          "sql": "SELECT repeat('Pg', 4)",
+          "expect": [
+            "'PgPgPgPg'"
+          ]
+        },
+        {
+          "sql": "SELECT repeat('Pg', 0)",
+          "expect": [
+            "''"
+          ]
+        },
+        {
+          "sql": "SELECT repeat('Pg', -1)",
+          "expect": [
+            "''"
+          ]
+        },
+        {
+          "sql": "SELECT repeat('', 5)",
+          "expect": [
+            "''"
+          ]
+        },
+        {
+          "sql": "SELECT repeat('é', 3)",
+          "expect": [
+            "'ééé'"
+          ]
+        },
+        {
+          "sql": "SELECT repeat(NULL, 3)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT repeat('a', NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT repeat('ab', 2147483647)",
+          "expect_error": "string or blob too big",
+          "note": "32-bit length overflow probe (cf. CVE-2025-3277 in concat_ws)"
+        },
+        {
+          "sql": "SELECT repeat('a', 9223372036854775807)",
+          "expect_error": "string or blob too big"
+        }
+      ],
+      "unverified": [
+        "PostgreSQL was not run; PostgreSQL behaviour is from its docs (https://www.postgresql.org/docs/current/functions-string.html), which say nothing about n <= 0; '' for n <= 0 is from DuckDB 2.0.1 runs",
+        "the toobig error is kcook's choice, following SQLite's own functions",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-to_hex",
+      "kind": "missing",
+      "sql_name": "to_hex",
+      "category": "string",
+      "registration": [
+        "FUNCTION(to_hex, 1, 0, 0, toHexFunc)"
+      ],
+      "source": "PostgreSQL",
+      "semantics": "to_hex(n): lowercase hexadecimal text of integer n, no leading zeros, no 0x prefix; negative values in 64-bit two's complement, i.e. identical to printf('%x', n). This deliberately deviates from PostgreSQL for int4 arguments: PG documents to_hex(-1234) = 'fffffb2e' (int4 width), while SQLite integers are always 64-bit, so here to_hex(-1234) = 'fffffffffffffb2e' (PG's to_hex(-1234::bigint)). DuckDB is uppercase and must not be used as the oracle. NULL gives NULL. Source: https://www.postgresql.org/docs/current/functions-string.html",
+      "tests": [
+        {
+          "sql": "SELECT to_hex(255)",
+          "expect": [
+            "'ff'"
+          ]
+        },
+        {
+          "sql": "SELECT to_hex(0)",
+          "expect": [
+            "'0'"
+          ]
+        },
+        {
+          "sql": "SELECT to_hex(2147483647)",
+          "expect": [
+            "'7fffffff'"
+          ]
+        },
+        {
+          "sql": "SELECT to_hex(-1)",
+          "expect": [
+            "'ffffffffffffffff'"
+          ]
+        },
+        {
+          "sql": "SELECT to_hex(-1234)",
+          "expect": [
+            "'fffffffffffffb2e'"
+          ],
+          "note": "64-bit; PG int4 gives fffffb2e"
+        },
+        {
+          "sql": "SELECT to_hex(9223372036854775807)",
+          "expect": [
+            "'7fffffffffffffff'"
+          ]
+        },
+        {
+          "sql": "SELECT to_hex(-9223372036854775808)",
+          "expect": [
+            "'8000000000000000'"
+          ]
+        },
+        {
+          "sql": "SELECT to_hex(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ],
+      "unverified": [
+        "64-bit width is kcook's deliberate deviation from PostgreSQL int4 behaviour",
+        "REAL/TEXT arguments: coercion vs error is undecided",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    },
+    {
+      "id": "missing-translate",
+      "kind": "missing",
+      "sql_name": "translate",
+      "category": "string",
+      "registration": [
+        "FUNCTION(translate, 3, 0, 0, translateFunc)"
+      ],
+      "source": "PostgreSQL",
+      "semantics": "translate(str, from, to): replace each character of str that occurs in from with the character at the same position in to; characters of from with no counterpart in to are deleted; extra characters of to are ignored; when a character occurs more than once in from, its first occurrence wins. Works on UTF-8 characters, not bytes. NULL in any argument gives NULL. Source: https://www.postgresql.org/docs/current/functions-string.html",
+      "tests": [
+        {
+          "sql": "SELECT translate('12345', '143', 'ax')",
+          "expect": [
+            "'a2x5'"
+          ]
+        },
+        {
+          "sql": "SELECT translate('12345', '143', 'axyzw')",
+          "expect": [
+            "'a2yx5'"
+          ]
+        },
+        {
+          "sql": "SELECT translate('aaa', 'aa', 'xy')",
+          "expect": [
+            "'xxx'"
+          ]
+        },
+        {
+          "sql": "SELECT translate('héllo', 'é', 'e')",
+          "expect": [
+            "'hello'"
+          ]
+        },
+        {
+          "sql": "SELECT translate('abc', '', 'x')",
+          "expect": [
+            "'abc'"
+          ]
+        },
+        {
+          "sql": "SELECT translate(NULL, 'a', 'b')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT translate('abc', NULL, 'b')",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ],
+      "unverified": [
+        "PostgreSQL was not run; PostgreSQL behaviour is from its docs (https://www.postgresql.org/docs/current/functions-string.html); edge values are from DuckDB 2.0.1 runs, which match the PG doc",
+        "registration line is from the paper's Table 4 (https://arxiv.org/html/2604.06231v1)"
+      ],
+      "oracle_unavailable": "the function does not exist in SQLite 3.55.0; expected values come from DuckDB 2.0.1 runs and the PostgreSQL/DuckDB docs (see reports/Kcook wave B research.md)"
+    }
+  ]
+}

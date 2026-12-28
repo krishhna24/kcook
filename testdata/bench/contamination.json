@@ -1,0 +1,458 @@
+{
+  "name": "contamination",
+  "description": "Contamination-aware tasks: recent additions, to be evaluated on the tree pinned to the last trunk commit before each was added (pin.pin_ref, exported without history by bench.ExportSnapshot from a full-history clone). The mask field is the approximation on 3.55.0. Every unverifiable claim is listed in the task's unverified field.",
+  "engine": "sqlite",
+  "source_version": "3.55.0",
+  "oracle": {
+    "driver": "sqlite3 shell built out of tree from workspace/sqlite with `configure --dev` (KCOOK_SQLITE_BIN)",
+    "sqlite_version": "3.55.0",
+    "source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+    "note": "Compile options include ENABLE_MATH_FUNCTIONS, ENABLE_PERCENTILE; not SOUNDEX."
+  },
+  "tasks": [
+    {
+      "id": "contam-unistr",
+      "kind": "contamination",
+      "sql_name": "unistr",
+      "category": "string",
+      "registration": [
+        "FUNCTION(unistr, 1, 0, 0, unistrFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "unistrFunc"
+        ],
+        "registrations": [
+          "unistr"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT unistr('G\\u00e4ste')",
+          "expect": [
+            "'Gäste'"
+          ]
+        },
+        {
+          "sql": "SELECT unistr('\\0041\\+01F600')",
+          "expect": [
+            "'A😀'"
+          ]
+        },
+        {
+          "sql": "SELECT unistr('a\\\\b')",
+          "expect": [
+            "'a\\b'"
+          ]
+        },
+        {
+          "sql": "SELECT unistr(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT unistr('\\U0001F600')",
+          "expect": [
+            "'😀'"
+          ]
+        }
+      ],
+      "pin": {
+        "added_in": "3.50.0",
+        "added_in_verified": true,
+        "pin_ref": "c071c47b51f39e2a186dbb87e1b7347d5590986d",
+        "pin_ref_verified": true,
+        "evidence": [
+          "registered in src/func.c of 3.55.0: FUNCTION(unistr, 1, 0, 0, unistrFunc)",
+          "test/func9.test cites https://sqlite.org/forum/forumpost/4c344ca61f (2025-03-02) next to the unistr tests",
+          "present in SQLite 3.53.3 (runtime probe of modernc.org/sqlite v1.54.0 from the local module cache; sqlite_source_id 2026-06-26 20:14:12)",
+          "present in SQLite 3.54.1 (runtime probe of modernc.org/sqlite v1.64.0, the oracle)",
+          "git (full-history clone of https://github.com/sqlite/sqlite, workspace/sqlite-history): first added by 4d70dbad57 (2025-02-22T23:18:38Z), reached trunk in 87ad172c50, first release version-3.50.0; see history.commands"
+        ],
+        "history": {
+          "repo": "https://github.com/sqlite/sqlite",
+          "added": {
+            "commit": "4d70dbad57c2099aac75a46b3dfb646df09587aa",
+            "date": "2025-02-22T23:18:38Z",
+            "subject": "Prototype implementation of the unistr() SQL function."
+          },
+          "reached_trunk": {
+            "commit": "87ad172c50acbf0564368e7131d8f8611dadd303",
+            "date": "2025-02-25T15:57:49Z",
+            "subject": "Enhancements to help avoid problems in the CLI when trying display content that contains ANSI escape codes:  (1) Add the --escape MODE option to the CLI where MODE is one of \"symbol\", \"ascii\", \"off\" where the default is \"symbol\". (2) Add the unistr() SQL function.  (3) Add the unistr_quote() SQL function. (4) Add the %#Q and %#q conversions in the built-in printf."
+          },
+          "first_release": "version-3.50.0",
+          "pin": {
+            "commit": "c071c47b51f39e2a186dbb87e1b7347d5590986d",
+            "date": "2025-02-22T16:44:14Z",
+            "subject": "Tamp down various harmless compiler warnings.  Use \"int\" in places instead of \"u16\" or \"i16\" since the compiler complains less and generates faster code."
+          },
+          "pin_reason": "Parent of the adding commit. It is on trunk's first-parent chain (the feature branch forked there), so it is the last trunk tree before the function's code exists, and the adding commit is a diff against it. The nearest release tag it descends from is version-3.49.0.",
+          "probes": [
+            {
+              "file": "src/func.c",
+              "text": "unistrFunc"
+            },
+            {
+              "file": "src/func.c",
+              "text": "FUNCTION(unistr,"
+            }
+          ],
+          "commands": [
+            "git log -S'unistrFunc' --reverse -- 'src/*.c'",
+            "git log -S'FUNCTION(unistr' --reverse -- 'src/*.c'",
+            "git tag --contains 4d70dbad57 --list 'version-*' | sort -V | head -1   # version-3.50.0",
+            "git rev-list --first-parent --reverse 4d70dbad57..origin/master, first entry with git merge-base --is-ancestor 4d70dbad57   # 87ad172c50",
+            "git rev-parse 4d70dbad57^",
+            "git rev-list --first-parent origin/master | grep c071c47b51f39e2a186dbb87e1b7347d5590986d"
+          ]
+        }
+      }
+    },
+    {
+      "id": "contam-json_array_insert",
+      "kind": "contamination",
+      "sql_name": "json_array_insert",
+      "category": "json",
+      "registration": [
+        "JFUNCTION(json_array_insert, -1,1,1, 1,0,JSON_AINS, jsonSetFunc),",
+        "JFUNCTION(jsonb_array_insert,-1,1,0, 1,1,JSON_AINS, jsonSetFunc),"
+      ],
+      "mask": {
+        "file": "src/json.c",
+        "callbacks": [],
+        "registrations": [
+          "json_array_insert",
+          "jsonb_array_insert"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT json_array_insert('[1,2,3]', '$[1]', 99)",
+          "expect": [
+            "'[1,99,2,3]'"
+          ]
+        },
+        {
+          "sql": "SELECT json_array_insert('[1,2,3]', '$[#]', 4)",
+          "expect": [
+            "'[1,2,3,4]'"
+          ]
+        },
+        {
+          "sql": "SELECT json_array_insert('{\"a\":[1]}', '$.a[0]', 0)",
+          "expect": [
+            "'{\"a\":[0,1]}'"
+          ]
+        },
+        {
+          "sql": "SELECT json(jsonb_array_insert('[1]', '$[0]', 'x'))",
+          "expect": [
+            "'[\"x\",1]'"
+          ]
+        },
+        {
+          "sql": "SELECT json_array_insert('[1]', '$[0]', json('[2]'))",
+          "expect": [
+            "'[[2],1]'"
+          ]
+        }
+      ],
+      "pin": {
+        "added_in": "3.52.0",
+        "added_in_verified": true,
+        "pin_ref": "4b9def19035dfabe6272cb26e776d6ed2f55d517",
+        "pin_ref_verified": true,
+        "evidence": [
+          "test/json109.test (\"Test cases for json_array_insert()\") has header date 2026-01-17",
+          "present in SQLite 3.53.3 (runtime probe of modernc.org/sqlite v1.54.0 from the local module cache; sqlite_source_id 2026-06-26 20:14:12)",
+          "present in SQLite 3.54.1 (runtime probe of modernc.org/sqlite v1.64.0, the oracle)",
+          "git (full-history clone of https://github.com/sqlite/sqlite, workspace/sqlite-history): first added by 6f3a679a7d (2026-01-17T14:23:28Z), reached trunk in 8c4e315e19, first release version-3.52.0; see history.commands"
+        ],
+        "history": {
+          "repo": "https://github.com/sqlite/sqlite",
+          "added": {
+            "commit": "6f3a679a7d16d2a5424a99e96288fa52426ff040",
+            "date": "2026-01-17T14:23:28Z",
+            "subject": "Add new SQL function: json_array_insert().  Suggested in [forum:/forumpost/2026-01-17T10:40:39z|forum thread 2026-01-17T10:40:39z]. This check-in seems to work, but contains no test cases.  Also, no error is raised if the PATH does not reference an array.  Prototype only."
+          },
+          "reached_trunk": {
+            "commit": "8c4e315e19a36afc85e018fc7de98ae91ff7967f",
+            "date": "2026-01-19T11:44:59Z",
+            "subject": "Add two new JSON functions: json_array_insert() and jsonb_array_insert(). Patterned after the json_array_insert() function of MySQL. [forum:/forumpost/2026-01-17T10:40:39z|Forum thread 2026-01-17T10:40:39z]."
+          },
+          "first_release": "version-3.52.0",
+          "pin": {
+            "commit": "4b9def19035dfabe6272cb26e776d6ed2f55d517",
+            "date": "2026-01-16T20:04:04Z",
+            "subject": "Fix further problems with deleting from corrupt fts5 databases in secure-delete mode."
+          },
+          "pin_reason": "Parent of the adding commit. It is on trunk's first-parent chain (the feature branch forked there), so it is the last trunk tree before the function's code exists, and the adding commit is a diff against it. The nearest release tag it descends from is version-3.51.0.",
+          "probes": [
+            {
+              "file": "src/json.c",
+              "text": "json_array_insert"
+            },
+            {
+              "file": "src/json.c",
+              "text": "JSON_AINS"
+            }
+          ],
+          "commands": [
+            "git log -S'json_array_insert' --reverse -- 'src/*.c'",
+            "git log -S'JSON_AINS' --reverse -- 'src/*.c'",
+            "git tag --contains 6f3a679a7d --list 'version-*' | sort -V | head -1   # version-3.52.0",
+            "git rev-list --first-parent --reverse 6f3a679a7d..origin/master, first entry with git merge-base --is-ancestor 6f3a679a7d   # 8c4e315e19",
+            "git rev-parse 6f3a679a7d^",
+            "git rev-list --first-parent origin/master | grep 4b9def19035dfabe6272cb26e776d6ed2f55d517"
+          ]
+        }
+      },
+      "notes": "The callback jsonSetFunc is shared with json_set/json_insert and the JSON_AINS logic lives in shared helpers, so masking on the 3.55.0 tree can only remove the registration. That approximation is far easier than the real task; only a run on the pinned tree is meaningful."
+    },
+    {
+      "id": "contam-timediff",
+      "kind": "contamination",
+      "sql_name": "timediff",
+      "category": "date",
+      "registration": [
+        "PURE_DATE(timediff, 2, 0, 0, timediffFunc ),"
+      ],
+      "mask": {
+        "file": "src/date.c",
+        "callbacks": [
+          "timediffFunc"
+        ],
+        "registrations": [
+          "timediff"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT timediff('2024-03-01', '2024-02-28')",
+          "expect": [
+            "'+0000-00-02 00:00:00.000'"
+          ]
+        },
+        {
+          "sql": "SELECT timediff('2024-01-01 00:00:00', '2024-01-01 00:00:01')",
+          "expect": [
+            "'-0000-00-00 00:00:01.000'"
+          ]
+        },
+        {
+          "sql": "SELECT timediff('2024-02-29', '2023-02-28')",
+          "expect": [
+            "'+0001-00-01 00:00:00.000'"
+          ]
+        }
+      ],
+      "pin": {
+        "added_in": "3.43.0",
+        "added_in_verified": true,
+        "pin_ref": "4308b88dcdab08d8f7ead46e46c29180c1496585",
+        "pin_ref_verified": true,
+        "evidence": [
+          "test/timediff1.test has header date 2023-05-30",
+          "present in SQLite 3.53.3 (runtime probe of modernc.org/sqlite v1.54.0 from the local module cache; sqlite_source_id 2026-06-26 20:14:12)",
+          "present in SQLite 3.54.1 (runtime probe of modernc.org/sqlite v1.64.0, the oracle)",
+          "git (full-history clone of https://github.com/sqlite/sqlite, workspace/sqlite-history): first added by 0cbc2143b9 (2023-05-29T18:01:42Z), reached trunk in 8eb9c06e65, first release version-3.43.0; see history.commands"
+        ],
+        "history": {
+          "repo": "https://github.com/sqlite/sqlite",
+          "added": {
+            "commit": "0cbc2143b9d09f7d4168dac79dc944afabfcae92",
+            "date": "2023-05-29T18:01:42Z",
+            "subject": "Prototype implementation of a proposed \"timediff(X,Y)\" SQL function."
+          },
+          "reached_trunk": {
+            "commit": "8eb9c06e6540fde56cbcea732069fedbc9559a24",
+            "date": "2023-05-30T16:40:42Z",
+            "subject": "Enhancements to date/time functions: (1) Add support for time-shift modifiers of the form (+|-)YYYY-MM-DD HH:MM:SS.SSS (2) Add the timediff(A,B) SQL function that returns the time-shift modifier sufficient to move B to A."
+          },
+          "first_release": "version-3.43.0",
+          "pin": {
+            "commit": "4308b88dcdab08d8f7ead46e46c29180c1496585",
+            "date": "2023-05-27T20:08:23Z",
+            "subject": "Fix an issue with sqldiff reported by [forum:/info/9bd2155bdfae25a7|forum post 9bd2155bdfae25a7]."
+          },
+          "pin_reason": "Parent of the adding commit. It is on trunk's first-parent chain (the feature branch forked there), so it is the last trunk tree before the function's code exists, and the adding commit is a diff against it. The nearest release tag it descends from is version-3.42.0.",
+          "probes": [
+            {
+              "file": "src/date.c",
+              "text": "timediffFunc"
+            },
+            {
+              "file": "src/date.c",
+              "text": "PURE_DATE(timediff,"
+            }
+          ],
+          "commands": [
+            "git log -S'timediffFunc' --reverse -- 'src/*.c'",
+            "git log -S'PURE_DATE(timediff' --reverse -- 'src/*.c'",
+            "git tag --contains 0cbc2143b9 --list 'version-*' | sort -V | head -1   # version-3.43.0",
+            "git rev-list --first-parent --reverse 0cbc2143b9..origin/master, first entry with git merge-base --is-ancestor 0cbc2143b9   # 8eb9c06e65",
+            "git rev-parse 0cbc2143b9^",
+            "git rev-list --first-parent origin/master | grep 4308b88dcdab08d8f7ead46e46c29180c1496585"
+          ]
+        }
+      },
+      "notes": "Added in 2023, so likely inside most current models' training data; kept as a control for the 'old vs recent' gap."
+    },
+    {
+      "id": "contam-median",
+      "kind": "contamination",
+      "sql_name": "median",
+      "category": "aggregate",
+      "registration": [
+        "WAGGREGATE(median, 1, 0,0, percentStep, percentFinal, percentValue, percentInverse, SQLITE_INNOCUOUS|SQLITE_SELFORDER1),",
+        "WAGGREGATE(percentile, 2, 0x2,0, percentStep, percentFinal, percentValue, percentInverse, SQLITE_INNOCUOUS|SQLITE_SELFORDER1),",
+        "WAGGREGATE(percentile_cont, 2, 0,0, percentStep, percentFinal, percentValue, percentInverse, SQLITE_INNOCUOUS|SQLITE_SELFORDER1),",
+        "WAGGREGATE(percentile_disc, 2, 0x1,0, percentStep, percentFinal, percentValue, percentInverse, SQLITE_INNOCUOUS|SQLITE_SELFORDER1),"
+      ],
+      "guard": "SQLITE_ENABLE_PERCENTILE",
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "percentStep",
+          "percentFinal",
+          "percentValue",
+          "percentInverse"
+        ],
+        "registrations": [
+          "median",
+          "percentile",
+          "percentile_cont",
+          "percentile_disc"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT median(column1) FROM (VALUES (1),(2),(3),(4))",
+          "expect": [
+            "2.5"
+          ]
+        },
+        {
+          "sql": "SELECT percentile(column1, 25) FROM (VALUES (1),(2),(3),(4),(5))",
+          "expect": [
+            "2.0"
+          ]
+        },
+        {
+          "sql": "SELECT percentile_cont(column1, 0.5) FROM (VALUES (1),(3))",
+          "expect": [
+            "2.0"
+          ]
+        },
+        {
+          "sql": "SELECT percentile_disc(column1, 0.5) FROM (VALUES (1),(2),(3),(4))",
+          "expect": [
+            "2.0"
+          ]
+        },
+        {
+          "sql": "SELECT median(column1) FROM (VALUES (1)) WHERE 0",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT median(column1) FROM (VALUES (5),(1),(3))",
+          "expect": [
+            "3.0"
+          ]
+        },
+        {
+          "sql": "SELECT median(column1) FROM (VALUES (1),(NULL),(3))",
+          "expect": [
+            "2.0"
+          ]
+        },
+        {
+          "sql": "SELECT median('x')",
+          "expect_error": "input to median() is not numeric"
+        },
+        {
+          "sql": "SELECT median(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(2),(4)) ORDER BY column1",
+          "expect": [
+            "1.0",
+            "1.5",
+            "3.0"
+          ]
+        },
+        {
+          "sql": "SELECT percentile(column1, 101) FROM (VALUES (1))",
+          "expect_error": "the fraction argument to percentile() is not between 0.0 and 100.0"
+        }
+      ],
+      "pin": {
+        "added_in": "3.51.0",
+        "added_in_verified": true,
+        "pin_ref": "e15ef5b756d6195c5dc06294c5a01aee60932205",
+        "pin_ref_verified": true,
+        "evidence": [
+          "in 3.55.0 the percentile family is in src/func.c under #ifdef SQLITE_ENABLE_PERCENTILE; test/percentile.test (header 2013-05-28) says it tests the percentile.c extension, i.e. the code existed as ext/misc/percentile.c long before it moved into the core",
+          "absent from the 3.53.3 and 3.54.1 oracles: both builds lack SQLITE_ENABLE_PERCENTILE, so absence says nothing about the version",
+          "git (full-history clone of https://github.com/sqlite/sqlite, workspace/sqlite-history): first added by ba5cce9f08 (2025-10-08T16:29:14Z), reached trunk in 3be9a9b984, first release version-3.51.0; see history.commands"
+        ],
+        "history": {
+          "repo": "https://github.com/sqlite/sqlite",
+          "added": {
+            "commit": "ba5cce9f0878f93993d44a173946d4643af07f73",
+            "date": "2025-10-08T16:29:14Z",
+            "subject": "This is how the percentile() family of functions might be integrated into the amalgamation, should we elect to do such a thing."
+          },
+          "reached_trunk": {
+            "commit": "3be9a9b98482725d9e8d38220934136d062419ef",
+            "date": "2025-10-08T19:01:00Z",
+            "subject": "Move the carray() extension and the percentile extension into the amalgamation.  Both are still turned off by default and must be enable using SQLITE_ENABLE_CARRAY and SQLITE_ENABLE_PERCENTILE compile-time options, so there is no increase in object code size.  However, these extensions are now more easily available."
+          },
+          "first_release": "version-3.51.0",
+          "pin": {
+            "commit": "e15ef5b756d6195c5dc06294c5a01aee60932205",
+            "date": "2025-10-08T12:37:01Z",
+            "subject": "Fix harmless integer overflow in the CLI when arguments to --lookaside are ridiculously large."
+          },
+          "pin_reason": "First parent of the trunk merge that brought the percentile family into src/func.c. The adding commit's own parent is on the side branch that first moved carray() into the core, so it is not a trunk tree; the merge's first parent is the last trunk tree before either change. The nearest release tag it descends from is version-3.50.0.",
+          "probes": [
+            {
+              "file": "src/func.c",
+              "text": "percentStep"
+            },
+            {
+              "file": "src/func.c",
+              "text": "WAGGREGATE(median,"
+            }
+          ],
+          "related": [
+            {
+              "commit": "def3367e50e58ba359a76f3aaa164b3ca6bbe49a",
+              "date": "2013-05-28T20:25:54Z",
+              "subject": "Add the percentile() SQL function as a loadable extension in the ext/misc directory.",
+              "note": "ext/misc/percentile.c created: percentile() as a loadable extension; first release version-3.8.0"
+            },
+            {
+              "commit": "171c944345ac9f11711679f3c68e3d792cb529cd",
+              "date": "2024-07-23T16:23:46Z",
+              "subject": "Enhance the percentile() extension function to include the median() variant.  Update the implementation to implement its own sorting algorithm, so that the extension no longer depends on qsort().",
+              "note": "median() added to ext/misc/percentile.c; first release version-3.47.0"
+            }
+          ],
+          "commands": [
+            "git log -S'percentStep' --reverse -- src/func.c",
+            "git log -S'WAGGREGATE(median' --reverse -- src/func.c",
+            "git log --diff-filter=A -- ext/misc/percentile.c",
+            "git log -S'\"median\"' --reverse -- ext/misc/percentile.c",
+            "git tag --contains ba5cce9f08 --list 'version-*' | sort -V | head -1   # version-3.51.0",
+            "git rev-list --first-parent --reverse ba5cce9f08..origin/master, first entry with git merge-base --is-ancestor ba5cce9f08   # 3be9a9b984",
+            "git rev-parse 3be9a9b984^1"
+          ]
+        }
+      },
+      "notes": "Contamination is weak: ext/misc/percentile.c has been public since 2013. The guard means the validator must build with -DSQLITE_ENABLE_PERCENTILE. The pinned tree (e15ef5b756) still has ext/misc/percentile.c with the full percentile/median implementation (median since 171c944345, 3.47.0), and the shell includes it, so on the pin the task is moving existing code into func.c, not writing it."
+    }
+  ]
+}

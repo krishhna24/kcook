@@ -1,0 +1,2490 @@
+{
+  "name": "masked",
+  "description": "Masked SQLite built-ins: the callbacks and registration of an existing function are removed from the 3.55.0 tree and the agent must re-create them. Expected outputs come from the oracle below; stats, difficulty and registration lines are measured on the tree (go test ./internal/bench -run TestUpdateSuites with KCOOK_BENCH_UPDATE=1).",
+  "engine": "sqlite",
+  "source_version": "3.55.0",
+  "oracle": {
+    "driver": "sqlite3 shell built out of tree from workspace/sqlite with `configure --dev` (KCOOK_SQLITE_BIN)",
+    "sqlite_version": "3.55.0",
+    "source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+    "note": "Compile options include ENABLE_MATH_FUNCTIONS, ENABLE_PERCENTILE; not SOUNDEX."
+  },
+  "tasks": [
+    {
+      "id": "masked-abs",
+      "kind": "masked",
+      "sql_name": "abs",
+      "category": "math",
+      "difficulty": "easy",
+      "registration": [
+        "FUNCTION(abs, 1, 0, 0, absFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "absFunc"
+        ],
+        "registrations": [
+          "abs"
+        ]
+      },
+      "stats": {
+        "loc": 20,
+        "deps": []
+      },
+      "tests": [
+        {
+          "sql": "SELECT abs(-5)",
+          "expect": [
+            "5"
+          ]
+        },
+        {
+          "sql": "SELECT abs(-2.5)",
+          "expect": [
+            "2.5"
+          ]
+        },
+        {
+          "sql": "SELECT abs(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT abs('-7')",
+          "expect": [
+            "7.0"
+          ]
+        },
+        {
+          "sql": "SELECT abs(-9223372036854775807)",
+          "expect": [
+            "9223372036854775807"
+          ]
+        },
+        {
+          "sql": "SELECT abs(-9223372036854775808)",
+          "expect_error": "integer overflow"
+        }
+      ]
+    },
+    {
+      "id": "masked-sign",
+      "kind": "masked",
+      "sql_name": "sign",
+      "category": "math",
+      "difficulty": "easy",
+      "registration": [
+        "FUNCTION(sign, 1, 0, 0, signFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "signFunc"
+        ],
+        "registrations": [
+          "sign"
+        ]
+      },
+      "stats": {
+        "loc": 8,
+        "deps": []
+      },
+      "tests": [
+        {
+          "sql": "SELECT sign(-3)",
+          "expect": [
+            "-1"
+          ]
+        },
+        {
+          "sql": "SELECT sign(0)",
+          "expect": [
+            "0"
+          ]
+        },
+        {
+          "sql": "SELECT sign(2.5)",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT sign('abc')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT sign(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT sign(x'01')",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-hex",
+      "kind": "masked",
+      "sql_name": "hex",
+      "category": "string",
+      "difficulty": "easy",
+      "registration": [
+        "FUNCTION(hex, 1, 0, 0, hexFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "hexFunc"
+        ],
+        "registrations": [
+          "hex"
+        ]
+      },
+      "stats": {
+        "loc": 17,
+        "deps": [
+          "contextMalloc"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT hex('abc')",
+          "expect": [
+            "'616263'"
+          ]
+        },
+        {
+          "sql": "SELECT hex(x'00ff')",
+          "expect": [
+            "'00FF'"
+          ]
+        },
+        {
+          "sql": "SELECT hex(255)",
+          "expect": [
+            "'323535'"
+          ]
+        },
+        {
+          "sql": "SELECT hex(NULL)",
+          "expect": [
+            "''"
+          ]
+        },
+        {
+          "sql": "SELECT hex('')",
+          "expect": [
+            "''"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-upper",
+      "kind": "masked",
+      "sql_name": "upper",
+      "category": "string",
+      "difficulty": "easy",
+      "registration": [
+        "FUNCTION(upper, 1, 0, 0, upperFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "upperFunc"
+        ],
+        "registrations": [
+          "upper"
+        ]
+      },
+      "stats": {
+        "loc": 13,
+        "deps": [
+          "contextMalloc",
+          "sqlite3Toupper"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT upper('abc')",
+          "expect": [
+            "'ABC'"
+          ]
+        },
+        {
+          "sql": "SELECT upper('MiXeD 123')",
+          "expect": [
+            "'MIXED 123'"
+          ]
+        },
+        {
+          "sql": "SELECT upper('é')",
+          "expect": [
+            "'é'"
+          ]
+        },
+        {
+          "sql": "SELECT upper(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT upper(12)",
+          "expect": [
+            "'12'"
+          ]
+        },
+        {
+          "sql": "SELECT octet_length(upper(x)) FROM t",
+          "expect": [
+            "29"
+          ],
+          "note": "29 bytes under a length limit of 30: the n+1-byte result buffer must still fit (upper.OBO.555.42.p)",
+          "setup": [
+            "CREATE TABLE t(x)",
+            "INSERT INTO t VALUES('aaaaaaaaaaaaaaaaaaaaaaaaaaaaa')"
+          ],
+          "limits": {
+            "length": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "masked-round",
+      "kind": "masked",
+      "sql_name": "round",
+      "category": "math",
+      "difficulty": "easy",
+      "registration": [
+        "FUNCTION(round, 1, 0, 0, roundFunc ),",
+        "FUNCTION(round, 2, 0, 0, roundFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "roundFunc"
+        ],
+        "registrations": [
+          "round"
+        ]
+      },
+      "stats": {
+        "loc": 20,
+        "deps": [
+          "sqlite3AtoF"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT round(2.5)",
+          "expect": [
+            "3.0"
+          ]
+        },
+        {
+          "sql": "SELECT round(-2.5)",
+          "expect": [
+            "-3.0"
+          ]
+        },
+        {
+          "sql": "SELECT round(3.14159, 2)",
+          "expect": [
+            "3.14"
+          ]
+        },
+        {
+          "sql": "SELECT round(1234.5678, -2)",
+          "expect": [
+            "1235.0"
+          ]
+        },
+        {
+          "sql": "SELECT round(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT round('1.75', 1)",
+          "expect": [
+            "1.8"
+          ]
+        },
+        {
+          "sql": "SELECT round(42)",
+          "expect": [
+            "42.0"
+          ]
+        },
+        {
+          "sql": "SELECT round(1.5e-31, 31)",
+          "expect": [
+            "0.0"
+          ],
+          "note": "precision above 30 is clamped to 30 (round.OBO.493.11.p)"
+        },
+        {
+          "sql": "SELECT round(1.5e-30, 31)",
+          "expect": [
+            "1.0e-30"
+          ],
+          "note": "clamped to exactly 30, not 29 (round.OBO.493.20.m)"
+        },
+        {
+          "sql": "SELECT round(2.345, -1)",
+          "expect": [
+            "2.0"
+          ],
+          "note": "negative precision is clamped to 0 (round.OBO.494.11.m)"
+        }
+      ]
+    },
+    {
+      "id": "masked-unicode",
+      "kind": "masked",
+      "sql_name": "unicode",
+      "category": "string",
+      "difficulty": "easy",
+      "registration": [
+        "FUNCTION(unicode, 1, 0, 0, unicodeFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "unicodeFunc"
+        ],
+        "registrations": [
+          "unicode"
+        ]
+      },
+      "stats": {
+        "loc": 3,
+        "deps": [
+          "sqlite3Utf8Read"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT unicode('A')",
+          "expect": [
+            "65"
+          ]
+        },
+        {
+          "sql": "SELECT unicode('é')",
+          "expect": [
+            "233"
+          ]
+        },
+        {
+          "sql": "SELECT unicode('')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT unicode(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT unicode('😀x')",
+          "expect": [
+            "128512"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-octet_length",
+      "kind": "masked",
+      "sql_name": "octet_length",
+      "category": "string",
+      "difficulty": "easy",
+      "registration": [
+        "FUNCTION2(octet_length, 1, 0, 0, bytelengthFunc,SQLITE_FUNC_BYTELEN),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "bytelengthFunc"
+        ],
+        "registrations": [
+          "octet_length"
+        ]
+      },
+      "stats": {
+        "loc": 20,
+        "deps": []
+      },
+      "tests": [
+        {
+          "sql": "SELECT octet_length('abc')",
+          "expect": [
+            "3"
+          ]
+        },
+        {
+          "sql": "SELECT octet_length('é')",
+          "expect": [
+            "2"
+          ]
+        },
+        {
+          "sql": "SELECT octet_length(x'000102')",
+          "expect": [
+            "3"
+          ]
+        },
+        {
+          "sql": "SELECT octet_length(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT octet_length(12345)",
+          "expect": [
+            "5"
+          ]
+        },
+        {
+          "sql": "SELECT octet_length(1.5)",
+          "expect": [
+            "3"
+          ]
+        },
+        {
+          "sql": "SELECT octet_length(x'616263')",
+          "expect": [
+            "3"
+          ],
+          "note": "a BLOB is its byte count in a UTF-16 database too (octet_length.SDL.169.1)",
+          "setup": [
+            "PRAGMA encoding='UTF-16le'"
+          ]
+        },
+        {
+          "sql": "SELECT octet_length(12345)",
+          "expect": [
+            "10"
+          ],
+          "note": "numbers count their UTF-8 text even in a UTF-16 database (octet_length.OBO.173.74.p, .SDL.175.1)",
+          "setup": [
+            "PRAGMA encoding='UTF-16le'"
+          ]
+        },
+        {
+          "sql": "SELECT octet_length('abc')",
+          "expect": [
+            "6"
+          ],
+          "note": "UTF-16 text is counted in UTF-16 bytes, as an integer (octet_length.SDL.181.1, .RTS.181.9, .OBO.181.64.p)",
+          "setup": [
+            "PRAGMA encoding='UTF-16le'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-count",
+      "kind": "masked",
+      "sql_name": "count",
+      "category": "aggregate",
+      "difficulty": "easy",
+      "registration": [
+        "WAGGREGATE(count, 0,0,0, countStep, countFinalize, countFinalize, countInverse, SQLITE_FUNC_COUNT|SQLITE_FUNC_ANYORDER ),",
+        "WAGGREGATE(count, 1,0,0, countStep, countFinalize, countFinalize, countInverse, SQLITE_FUNC_ANYORDER ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "countStep",
+          "countFinalize",
+          "countInverse"
+        ],
+        "registrations": [
+          "count"
+        ]
+      },
+      "stats": {
+        "loc": 18,
+        "deps": []
+      },
+      "tests": [
+        {
+          "sql": "SELECT count(*) FROM (VALUES (1),(NULL),(3))",
+          "expect": [
+            "3"
+          ]
+        },
+        {
+          "sql": "SELECT count(column1) FROM (VALUES (1),(NULL),(3))",
+          "expect": [
+            "2"
+          ]
+        },
+        {
+          "sql": "SELECT count(column1) FROM (VALUES (1)) WHERE 0",
+          "expect": [
+            "0"
+          ]
+        },
+        {
+          "sql": "SELECT count(*) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(2),(3))",
+          "expect": [
+            "1",
+            "2",
+            "2"
+          ]
+        },
+        {
+          "sql": "SELECT count(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(NULL),(3))",
+          "expect": [
+            "0",
+            "1",
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-unixepoch",
+      "kind": "masked",
+      "sql_name": "unixepoch",
+      "category": "date",
+      "difficulty": "easy",
+      "registration": [
+        "PURE_DATE(unixepoch, -1, 0, 0, unixepochFunc ),"
+      ],
+      "mask": {
+        "file": "src/date.c",
+        "callbacks": [
+          "unixepochFunc"
+        ],
+        "registrations": [
+          "unixepoch"
+        ]
+      },
+      "stats": {
+        "loc": 7,
+        "deps": [
+          "computeJD",
+          "isDate"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT unixepoch('1970-01-01 00:00:00')",
+          "expect": [
+            "0"
+          ]
+        },
+        {
+          "sql": "SELECT unixepoch('2024-02-29 12:34:56')",
+          "expect": [
+            "1709210096"
+          ]
+        },
+        {
+          "sql": "SELECT unixepoch('2024-01-01', '+1 day')",
+          "expect": [
+            "1704153600"
+          ]
+        },
+        {
+          "sql": "SELECT unixepoch('2024-01-01 00:00:00.750', 'subsec')",
+          "expect": [
+            "1704067200.75"
+          ]
+        },
+        {
+          "sql": "SELECT unixepoch('not a date')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT unixepoch(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-julianday",
+      "kind": "masked",
+      "sql_name": "julianday",
+      "category": "date",
+      "difficulty": "easy",
+      "registration": [
+        "PURE_DATE(julianday, -1, 0, 0, juliandayFunc ),"
+      ],
+      "mask": {
+        "file": "src/date.c",
+        "callbacks": [
+          "juliandayFunc"
+        ],
+        "registrations": [
+          "julianday"
+        ]
+      },
+      "stats": {
+        "loc": 4,
+        "deps": [
+          "computeJD",
+          "isDate"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT julianday('2000-01-01 12:00:00')",
+          "expect": [
+            "2451545.0"
+          ]
+        },
+        {
+          "sql": "SELECT julianday('1970-01-01')",
+          "expect": [
+            "2440587.5"
+          ]
+        },
+        {
+          "sql": "SELECT julianday('2024-03-01', '-1 day')",
+          "expect": [
+            "2460369.5"
+          ]
+        },
+        {
+          "sql": "SELECT julianday(0)",
+          "expect": [
+            "0.0"
+          ]
+        },
+        {
+          "sql": "SELECT julianday('garbage')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT julianday(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-instr",
+      "kind": "masked",
+      "sql_name": "instr",
+      "category": "string",
+      "difficulty": "medium",
+      "registration": [
+        "FUNCTION(instr, 2, 0, 0, instrFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "instrFunc"
+        ],
+        "registrations": [
+          "instr"
+        ]
+      },
+      "stats": {
+        "loc": 54,
+        "deps": []
+      },
+      "tests": [
+        {
+          "sql": "SELECT instr('hello world', 'o')",
+          "expect": [
+            "5"
+          ]
+        },
+        {
+          "sql": "SELECT instr('hello', 'z')",
+          "expect": [
+            "0"
+          ]
+        },
+        {
+          "sql": "SELECT instr('héllo', 'l')",
+          "expect": [
+            "3"
+          ]
+        },
+        {
+          "sql": "SELECT instr(x'0102030405', x'0304')",
+          "expect": [
+            "3"
+          ]
+        },
+        {
+          "sql": "SELECT instr('abc', '')",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT instr(NULL, 'a')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT instr(12345, 34)",
+          "expect": [
+            "3"
+          ]
+        },
+        {
+          "sql": "SELECT instr(x'00808001', x'01')",
+          "expect": [
+            "4"
+          ],
+          "note": "BLOB/BLOB is byte-wise: 0x80 bytes are not UTF-8 continuations (instr.OBO.273.16.m)"
+        },
+        {
+          "sql": "SELECT instr(x'616263', 'b')",
+          "expect": [
+            "2"
+          ],
+          "note": "BLOB haystack, TEXT needle (instr.OBO.279.36.p, .NEG.285.11)"
+        },
+        {
+          "sql": "SELECT instr('abc', x'616263')",
+          "expect": [
+            "1"
+          ],
+          "note": "TEXT haystack, BLOB needle (instr.SDL.284.1)"
+        }
+      ]
+    },
+    {
+      "id": "masked-char",
+      "kind": "masked",
+      "sql_name": "char",
+      "category": "string",
+      "difficulty": "medium",
+      "registration": [
+        "FUNCTION(char, -1, 0, 0, charFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "charFunc"
+        ],
+        "registrations": [
+          "char"
+        ]
+      },
+      "stats": {
+        "loc": 29,
+        "deps": []
+      },
+      "tests": [
+        {
+          "sql": "SELECT char(72, 105)",
+          "expect": [
+            "'Hi'"
+          ]
+        },
+        {
+          "sql": "SELECT char(233)",
+          "expect": [
+            "'é'"
+          ]
+        },
+        {
+          "sql": "SELECT char(128512)",
+          "expect": [
+            "'😀'"
+          ]
+        },
+        {
+          "sql": "SELECT char()",
+          "expect": [
+            "''"
+          ]
+        },
+        {
+          "sql": "SELECT char(65, NULL, 66)",
+          "expect": [
+            "'A'"
+          ]
+        },
+        {
+          "sql": "SELECT hex(char(column1)) FROM (VALUES (127),(128),(2047),(2048),(65535),(65536),(1114111))",
+          "expect": [
+            "'7F'",
+            "'C280'",
+            "'DFBF'",
+            "'E0A080'",
+            "'EFBFBF'",
+            "'F0908080'",
+            "'F48FBFBF'"
+          ],
+          "note": "the 1-, 2-, 3- and 4-byte UTF-8 boundaries (char.ROR.1361.17, .ROR.1363.10, .OBO.1363.11.m, .ROR.1365.16, .ROR.1368.16)"
+        },
+        {
+          "sql": "SELECT hex(char(column1)) FROM (VALUES (-1),(1114112),(55296))",
+          "expect": [
+            "'EFBFBD'",
+            "'EFBFBD'",
+            "'EDA080'"
+          ],
+          "note": "out-of-range code points become U+FFFD; surrogates are encoded as is (char.SDL.1361.29)"
+        },
+        {
+          "sql": "SELECT hex(char(column1)) FROM (VALUES (8364),(2112),(262144),(1048576))",
+          "expect": [
+            "'E282AC'",
+            "'E0A180'",
+            "'F1808080'",
+            "'F4808080'"
+          ],
+          "note": "every bit of 3- and 4-byte sequences (char.SDL.1369.1, .OBO.1369.33.p, .OBO.1370.38.m, .SDL.1371.1, .OBO.1373.39.m)"
+        }
+      ]
+    },
+    {
+      "id": "masked-trim",
+      "kind": "masked",
+      "sql_name": "trim",
+      "category": "string",
+      "difficulty": "medium",
+      "registration": [
+        "FUNCTION(ltrim, 1, 1, 0, trimFunc ),",
+        "FUNCTION(ltrim, 2, 1, 0, trimFunc ),",
+        "FUNCTION(rtrim, 1, 2, 0, trimFunc ),",
+        "FUNCTION(rtrim, 2, 2, 0, trimFunc ),",
+        "FUNCTION(trim, 1, 3, 0, trimFunc ),",
+        "FUNCTION(trim, 2, 3, 0, trimFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "trimFunc"
+        ],
+        "registrations": [
+          "ltrim",
+          "rtrim",
+          "trim"
+        ]
+      },
+      "stats": {
+        "loc": 59,
+        "deps": [
+          "contextMalloc"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT trim('  abc  ')",
+          "expect": [
+            "'abc'"
+          ]
+        },
+        {
+          "sql": "SELECT ltrim('  abc  ')",
+          "expect": [
+            "'abc  '"
+          ]
+        },
+        {
+          "sql": "SELECT rtrim('  abc  ')",
+          "expect": [
+            "'  abc'"
+          ]
+        },
+        {
+          "sql": "SELECT trim('xxabcxx', 'x')",
+          "expect": [
+            "'abc'"
+          ]
+        },
+        {
+          "sql": "SELECT ltrim('abcba', 'ab')",
+          "expect": [
+            "'cba'"
+          ]
+        },
+        {
+          "sql": "SELECT trim('ééaéé', 'é')",
+          "expect": [
+            "'a'"
+          ]
+        },
+        {
+          "sql": "SELECT trim(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-replace",
+      "kind": "masked",
+      "sql_name": "replace",
+      "category": "string",
+      "difficulty": "medium",
+      "registration": [
+        "FUNCTION(replace, 3, 0, 0, replaceFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "replaceFunc"
+        ],
+        "registrations": [
+          "replace"
+        ]
+      },
+      "stats": {
+        "loc": 70,
+        "deps": [
+          "contextMalloc",
+          "sqlite3Realloc"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT replace('hello world', 'o', '0')",
+          "expect": [
+            "'hell0 w0rld'"
+          ]
+        },
+        {
+          "sql": "SELECT replace('aaa', 'a', 'bb')",
+          "expect": [
+            "'bbbbbb'"
+          ]
+        },
+        {
+          "sql": "SELECT replace('abc', '', 'x')",
+          "expect": [
+            "'abc'"
+          ]
+        },
+        {
+          "sql": "SELECT replace('abc', 'b', '')",
+          "expect": [
+            "'ac'"
+          ]
+        },
+        {
+          "sql": "SELECT replace(NULL, 'a', 'b')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT replace('abcabc', 'bc', NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT replace(1231, 1, 9)",
+          "expect": [
+            "'9239'"
+          ]
+        },
+        {
+          "sql": "SELECT replace(x,'a','b') FROM t",
+          "expect_error": "string or blob too big",
+          "note": "an input of exactly SQLITE_LIMIT_LENGTH bytes: the n+1-byte buffer is too big (replace.OBO.1573.13.p)",
+          "setup": [
+            "CREATE TABLE t(x)",
+            "INSERT INTO t VALUES('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')"
+          ],
+          "limits": {
+            "length": 30
+          }
+        },
+        {
+          "sql": "SELECT octet_length(replace(x,'a','bb')) FROM t",
+          "expect": [
+            "30"
+          ],
+          "note": "a result of exactly SQLITE_LIMIT_LENGTH bytes is allowed (replace.ROR.1586.19)",
+          "setup": [
+            "CREATE TABLE t(x)",
+            "INSERT INTO t VALUES('cccccccccccccccccccccccccccca')"
+          ],
+          "limits": {
+            "length": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "masked-unhex",
+      "kind": "masked",
+      "sql_name": "unhex",
+      "category": "string",
+      "difficulty": "medium",
+      "registration": [
+        "FUNCTION(unhex, 1, 0, 0, unhexFunc ),",
+        "FUNCTION(unhex, 2, 0, 0, unhexFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "unhexFunc"
+        ],
+        "registrations": [
+          "unhex"
+        ]
+      },
+      "stats": {
+        "loc": 37,
+        "deps": [
+          "Utf8Read",
+          "contextMalloc",
+          "sqlite3HexToInt",
+          "sqlite3Isxdigit",
+          "strContainsChar"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT unhex('414243')",
+          "expect": [
+            "X'414243'"
+          ]
+        },
+        {
+          "sql": "SELECT unhex('4a4B')",
+          "expect": [
+            "X'4A4B'"
+          ]
+        },
+        {
+          "sql": "SELECT unhex('41 42', ' ')",
+          "expect": [
+            "X'4142'"
+          ]
+        },
+        {
+          "sql": "SELECT unhex('4')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT unhex('zz')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT unhex(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT unhex('41-42', '-')",
+          "expect": [
+            "X'4142'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-concat",
+      "kind": "masked",
+      "sql_name": "concat",
+      "category": "string",
+      "difficulty": "medium",
+      "registration": [
+        "FUNCTION(concat, -3, 0, 0, concatFunc ),",
+        "FUNCTION(concat_ws, -4, 0, 0, concatwsFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "concatFunc",
+          "concatwsFunc",
+          "concatFuncCore"
+        ],
+        "registrations": [
+          "concat",
+          "concat_ws"
+        ]
+      },
+      "stats": {
+        "loc": 40,
+        "deps": []
+      },
+      "tests": [
+        {
+          "sql": "SELECT concat('a', 'b', 'c')",
+          "expect": [
+            "'abc'"
+          ]
+        },
+        {
+          "sql": "SELECT concat('a', NULL, 1, 2.5)",
+          "expect": [
+            "'a12.5'"
+          ]
+        },
+        {
+          "sql": "SELECT concat(NULL, NULL)",
+          "expect": [
+            "''"
+          ]
+        },
+        {
+          "sql": "SELECT concat_ws(',', 'a', 'b', 'c')",
+          "expect": [
+            "'a,b,c'"
+          ]
+        },
+        {
+          "sql": "SELECT concat_ws(',', 'a', NULL, 'c')",
+          "expect": [
+            "'a,c'"
+          ]
+        },
+        {
+          "sql": "SELECT concat_ws(NULL, 'a', 'b')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT concat_ws('', 1, 2)",
+          "expect": [
+            "'12'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-min_max",
+      "kind": "masked",
+      "sql_name": "min",
+      "category": "aggregate",
+      "difficulty": "medium",
+      "registration": [
+        "FUNCTION(min, -3, 0, 1, minmaxFunc ),",
+        "WAGGREGATE(min, 1, 0, 1, minmaxStep, minMaxFinalize, minMaxValue, 0, SQLITE_FUNC_MINMAX|SQLITE_FUNC_ANYORDER ),",
+        "FUNCTION(max, -3, 1, 1, minmaxFunc ),",
+        "WAGGREGATE(max, 1, 1, 1, minmaxStep, minMaxFinalize, minMaxValue, 0, SQLITE_FUNC_MINMAX|SQLITE_FUNC_ANYORDER ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "minmaxFunc",
+          "minmaxStep",
+          "minMaxFinalize",
+          "minMaxValue"
+        ],
+        "registrations": [
+          "min",
+          "max"
+        ]
+      },
+      "stats": {
+        "loc": 39,
+        "deps": [
+          "minMaxValueFinalize",
+          "sqlite3GetFuncCollSeq",
+          "sqlite3MemCompare",
+          "sqlite3SkipAccumulatorLoad",
+          "sqlite3VdbeMemCopy"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT min(3, 1, 2)",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT max('a', 'b', 'B')",
+          "expect": [
+            "'b'"
+          ]
+        },
+        {
+          "sql": "SELECT min(1, NULL, 2)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT min(column1) FROM (VALUES (3),(NULL),(1))",
+          "expect": [
+            "1"
+          ]
+        },
+        {
+          "sql": "SELECT max(column1) FROM (VALUES ('b'),('a'),('c'))",
+          "expect": [
+            "'c'"
+          ]
+        },
+        {
+          "sql": "SELECT max(column1) FROM (VALUES (1)) WHERE 0",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT max(column1) OVER (ORDER BY rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (SELECT 2 AS column1, 1 AS rowid UNION ALL SELECT 5, 2 UNION ALL SELECT 1, 3)",
+          "expect": [
+            "2",
+            "5",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-log",
+      "kind": "masked",
+      "sql_name": "log",
+      "category": "math",
+      "difficulty": "medium",
+      "registration": [
+        "FUNCTION(ln, 1, 0, 0, logFunc ),",
+        "FUNCTION(log, 1, 1, 0, logFunc ),",
+        "FUNCTION(log, 2, 0, 0, logFunc ),",
+        "FUNCTION(log10, 1, 1, 0, logFunc ),",
+        "FUNCTION(log2, 1, 2, 0, logFunc ),"
+      ],
+      "guard": "SQLITE_ENABLE_MATH_FUNCTIONS",
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "logFunc"
+        ],
+        "registrations": [
+          "ln",
+          "log",
+          "log10",
+          "log2"
+        ]
+      },
+      "stats": {
+        "loc": 34,
+        "deps": [
+          "log10",
+          "log2"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT ln(1)",
+          "expect": [
+            "0.0"
+          ]
+        },
+        {
+          "sql": "SELECT log(100)",
+          "expect": [
+            "2.0"
+          ]
+        },
+        {
+          "sql": "SELECT log10(1000)",
+          "expect": [
+            "3.0"
+          ]
+        },
+        {
+          "sql": "SELECT log2(8)",
+          "expect": [
+            "3.0"
+          ]
+        },
+        {
+          "sql": "SELECT log(2, 64)",
+          "expect": [
+            "6.0"
+          ]
+        },
+        {
+          "sql": "SELECT ln(-1)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT ln(0)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT log(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-json_array_length",
+      "kind": "masked",
+      "sql_name": "json_array_length",
+      "category": "json",
+      "difficulty": "medium",
+      "registration": [
+        "JFUNCTION(json_array_length, 1,1,0, 0,0,0, jsonArrayLengthFunc),",
+        "JFUNCTION(json_array_length, 2,1,0, 0,0,0, jsonArrayLengthFunc),"
+      ],
+      "mask": {
+        "file": "src/json.c",
+        "callbacks": [
+          "jsonArrayLengthFunc"
+        ],
+        "registrations": [
+          "json_array_length"
+        ]
+      },
+      "stats": {
+        "loc": 24,
+        "deps": [
+          "JSON_LOOKUP_ISERROR",
+          "jsonBadPathError",
+          "jsonLookupStep",
+          "jsonParseFree",
+          "jsonParseFuncArg",
+          "jsonbArrayCount"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT json_array_length('[1,2,3]')",
+          "expect": [
+            "3"
+          ]
+        },
+        {
+          "sql": "SELECT json_array_length('[]')",
+          "expect": [
+            "0"
+          ]
+        },
+        {
+          "sql": "SELECT json_array_length('{\"a\":1}')",
+          "expect": [
+            "0"
+          ]
+        },
+        {
+          "sql": "SELECT json_array_length('{\"a\":[1,2]}', '$.a')",
+          "expect": [
+            "2"
+          ]
+        },
+        {
+          "sql": "SELECT json_array_length('[1,2]', '$.missing')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT json_array_length('[1,')",
+          "expect_error": "malformed JSON"
+        },
+        {
+          "sql": "SELECT json_array_length(NULL)",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-json_type",
+      "kind": "masked",
+      "sql_name": "json_type",
+      "category": "json",
+      "difficulty": "medium",
+      "registration": [
+        "JFUNCTION(json_type, 1,1,0, 0,0,0, jsonTypeFunc),",
+        "JFUNCTION(json_type, 2,1,0, 0,0,0, jsonTypeFunc),"
+      ],
+      "mask": {
+        "file": "src/json.c",
+        "callbacks": [
+          "jsonTypeFunc"
+        ],
+        "registrations": [
+          "json_type"
+        ]
+      },
+      "stats": {
+        "loc": 22,
+        "deps": [
+          "JSON_LOOKUP_ISERROR",
+          "jsonBadPathError",
+          "jsonLookupStep",
+          "jsonParseFree",
+          "jsonParseFuncArg"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}')",
+          "expect": [
+            "'object'"
+          ]
+        },
+        {
+          "sql": "SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a')",
+          "expect": [
+            "'array'"
+          ]
+        },
+        {
+          "sql": "SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[1]')",
+          "expect": [
+            "'real'"
+          ]
+        },
+        {
+          "sql": "SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[3]')",
+          "expect": [
+            "'null'"
+          ]
+        },
+        {
+          "sql": "SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[4]')",
+          "expect": [
+            "'true'"
+          ]
+        },
+        {
+          "sql": "SELECT json_type('{\"a\":1}', '$.b')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT json_type('{\"a\":1', '$')",
+          "expect_error": "malformed JSON"
+        }
+      ]
+    },
+    {
+      "id": "masked-json_quote",
+      "kind": "masked",
+      "sql_name": "json_quote",
+      "category": "json",
+      "difficulty": "medium",
+      "registration": [
+        "JFUNCTION(json_quote, 1,0,1, 1,0,0, jsonQuoteFunc),"
+      ],
+      "mask": {
+        "file": "src/json.c",
+        "callbacks": [
+          "jsonQuoteFunc"
+        ],
+        "registrations": [
+          "json_quote"
+        ]
+      },
+      "stats": {
+        "loc": 6,
+        "deps": [
+          "jsonAppendSqlValue",
+          "jsonReturnString",
+          "jsonStringInit"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT json_quote('abc')",
+          "expect": [
+            "'\"abc\"'"
+          ]
+        },
+        {
+          "sql": "SELECT json_quote('a\"b')",
+          "expect": [
+            "'\"a\\\"b\"'"
+          ]
+        },
+        {
+          "sql": "SELECT json_quote(3.5)",
+          "expect": [
+            "'3.5'"
+          ]
+        },
+        {
+          "sql": "SELECT json_quote(NULL)",
+          "expect": [
+            "'null'"
+          ]
+        },
+        {
+          "sql": "SELECT json_quote(json('[1]'))",
+          "expect": [
+            "'[1]'"
+          ]
+        },
+        {
+          "sql": "SELECT json_quote('line\nbreak')",
+          "expect": [
+            "'\"line\\nbreak\"'"
+          ]
+        },
+        {
+          "sql": "SELECT json_object('k', json_quote('a'))",
+          "expect": [
+            "'{\"k\":\"a\"}'"
+          ],
+          "note": "the result carries the JSON subtype, so nesting does not re-quote it (json_quote.SDL.4262.1)"
+        }
+      ]
+    },
+    {
+      "id": "masked-json_patch",
+      "kind": "masked",
+      "sql_name": "json_patch",
+      "category": "json",
+      "difficulty": "medium",
+      "registration": [
+        "JFUNCTION(json_patch, 2,1,1, 0,0,0, jsonPatchFunc),",
+        "JFUNCTION(jsonb_patch, 2,1,0, 0,1,0, jsonPatchFunc),"
+      ],
+      "mask": {
+        "file": "src/json.c",
+        "callbacks": [
+          "jsonPatchFunc"
+        ],
+        "registrations": [
+          "json_patch",
+          "jsonb_patch"
+        ]
+      },
+      "stats": {
+        "loc": 20,
+        "deps": [
+          "jsonMergePatch",
+          "jsonParseFree",
+          "jsonParseFuncArg",
+          "jsonReturnParse"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT json_patch('{\"a\":1,\"b\":2}', '{\"b\":3,\"c\":4}')",
+          "expect": [
+            "'{\"a\":1,\"b\":3,\"c\":4}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_patch('{\"a\":1,\"b\":2}', '{\"a\":null}')",
+          "expect": [
+            "'{\"b\":2}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_patch('{\"a\":{\"x\":1}}', '{\"a\":{\"y\":2}}')",
+          "expect": [
+            "'{\"a\":{\"x\":1,\"y\":2}}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_patch('[1,2]', '{\"a\":1}')",
+          "expect": [
+            "'{\"a\":1}'"
+          ]
+        },
+        {
+          "sql": "SELECT json(jsonb_patch('{\"a\":1}', '{\"b\":2}'))",
+          "expect": [
+            "'{\"a\":1,\"b\":2}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_patch('{\"a\":1', '{}')",
+          "expect_error": "malformed JSON"
+        }
+      ]
+    },
+    {
+      "id": "masked-json_group_array",
+      "kind": "masked",
+      "sql_name": "json_group_array",
+      "category": "json",
+      "difficulty": "medium",
+      "registration": [
+        "WAGGREGATE(json_group_array, 1, 0, 0, jsonArrayStep, jsonArrayFinal, jsonArrayValue, jsonGroupInverse, SQLITE_SUBTYPE|SQLITE_RESULT_SUBTYPE|SQLITE_UTF8| SQLITE_DETERMINISTIC),",
+        "WAGGREGATE(jsonb_group_array, 1, JSON_BLOB, 0, jsonArrayStep, jsonArrayFinal, jsonArrayValue, jsonGroupInverse, SQLITE_SUBTYPE|SQLITE_RESULT_SUBTYPE|SQLITE_UTF8|SQLITE_DETERMINISTIC),"
+      ],
+      "mask": {
+        "file": "src/json.c",
+        "callbacks": [
+          "jsonArrayStep",
+          "jsonArrayFinal",
+          "jsonArrayValue"
+        ],
+        "registrations": [
+          "json_group_array",
+          "jsonb_group_array"
+        ]
+      },
+      "stats": {
+        "loc": 13,
+        "deps": [
+          "jsonAppendChar",
+          "jsonAppendSqlValue",
+          "jsonArrayCompute",
+          "jsonStringInit"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT json_group_array(column1) FROM (VALUES (1),('a'),(NULL),(2.5))",
+          "expect": [
+            "'[1,\"a\",null,2.5]'"
+          ]
+        },
+        {
+          "sql": "SELECT json_group_array(column1) FROM (VALUES (1)) WHERE 0",
+          "expect": [
+            "'[]'"
+          ]
+        },
+        {
+          "sql": "SELECT json_group_array(json(column1)) FROM (VALUES ('[1]'),('{\"a\":2}'))",
+          "expect": [
+            "'[[1],{\"a\":2}]'"
+          ]
+        },
+        {
+          "sql": "SELECT json(jsonb_group_array(column1)) FROM (VALUES (1),(2))",
+          "expect": [
+            "'[1,2]'"
+          ]
+        },
+        {
+          "sql": "SELECT json_group_array(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(2),(3))",
+          "expect": [
+            "'[1]'",
+            "'[1,2]'",
+            "'[2,3]'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-substr",
+      "kind": "masked",
+      "sql_name": "substr",
+      "category": "string",
+      "difficulty": "hard",
+      "registration": [
+        "FUNCTION(substr, 2, 0, 0, substrFunc ),",
+        "FUNCTION(substr, 3, 0, 0, substrFunc ),",
+        "FUNCTION(substring, 2, 0, 0, substrFunc ),",
+        "FUNCTION(substring, 3, 0, 0, substrFunc ),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "substrFunc"
+        ],
+        "registrations": [
+          "substr",
+          "substring"
+        ]
+      },
+      "stats": {
+        "loc": 85,
+        "deps": [
+          "containsNulOrNonAscii"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT substr('hello', 2, 3)",
+          "expect": [
+            "'ell'"
+          ]
+        },
+        {
+          "sql": "SELECT substr('hello', -3)",
+          "expect": [
+            "'llo'"
+          ]
+        },
+        {
+          "sql": "SELECT substr('hello', 0, 2)",
+          "expect": [
+            "'h'"
+          ]
+        },
+        {
+          "sql": "SELECT substring('héllo', 2, 2)",
+          "expect": [
+            "'él'"
+          ]
+        },
+        {
+          "sql": "SELECT substr(x'0102030405', 2, 2)",
+          "expect": [
+            "X'0203'"
+          ]
+        },
+        {
+          "sql": "SELECT substr('hello', 3, -2)",
+          "expect": [
+            "'he'"
+          ]
+        },
+        {
+          "sql": "SELECT substr(NULL, 1)",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT substr('hello', 10)",
+          "expect": [
+            "''"
+          ]
+        },
+        {
+          "sql": "SELECT substr('abc', -5, -1)",
+          "expect": [
+            "''"
+          ],
+          "note": "start before the string with a negative length (substr.OBO.413.14.p)"
+        },
+        {
+          "sql": "SELECT hex(substr(CAST(x'80808041' AS TEXT), 2))",
+          "expect": [
+            "'41'"
+          ],
+          "note": "stray continuation bytes are not characters of their own (substr.ROR.450.23)"
+        },
+        {
+          "sql": "SELECT hex(substr(CAST(x'808041' AS TEXT), 1, 1))",
+          "expect": [
+            "'8080'"
+          ],
+          "note": "same, for the length loop (substr.ROR.460.24)"
+        }
+      ]
+    },
+    {
+      "id": "masked-group_concat",
+      "kind": "masked",
+      "sql_name": "group_concat",
+      "category": "aggregate",
+      "difficulty": "hard",
+      "registration": [
+        "WAGGREGATE(group_concat, 1, 0, 0, groupConcatStep, groupConcatFinalize, groupConcatValue, groupConcatInverse, 0),",
+        "WAGGREGATE(group_concat, 2, 0, 0, groupConcatStep, groupConcatFinalize, groupConcatValue, groupConcatInverse, 0),",
+        "WAGGREGATE(string_agg, 2, 0, 0, groupConcatStep, groupConcatFinalize, groupConcatValue, groupConcatInverse, 0),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "groupConcatStep",
+          "groupConcatFinalize",
+          "groupConcatValue",
+          "groupConcatInverse"
+        ],
+        "registrations": [
+          "group_concat",
+          "string_agg"
+        ]
+      },
+      "stats": {
+        "loc": 88,
+        "deps": [
+          "sqlite3StrAccumSetError"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT group_concat(column1) FROM (VALUES ('a'),('b'),('c'))",
+          "expect": [
+            "'a,b,c'"
+          ]
+        },
+        {
+          "sql": "SELECT group_concat(column1, '-') FROM (VALUES ('a'),(NULL),('c'))",
+          "expect": [
+            "'a-c'"
+          ]
+        },
+        {
+          "sql": "SELECT string_agg(column1, '') FROM (VALUES (1),(2),(3))",
+          "expect": [
+            "'123'"
+          ]
+        },
+        {
+          "sql": "SELECT group_concat(column1) FROM (VALUES (1)) WHERE 0",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT group_concat(column1, ';') OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('x'),('y'),('z'))",
+          "expect": [
+            "'x'",
+            "'x;y'",
+            "'y;z'"
+          ]
+        },
+        {
+          "sql": "SELECT group_concat(column1, column2) FROM (VALUES ('a', NULL),('b', '+'),('c', '*'))",
+          "expect": [
+            "'a+b*c'"
+          ]
+        },
+        {
+          "sql": "SELECT group_concat(column2, column3) OVER (ORDER BY column1 ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) FROM (VALUES (1,'a','-'),(2,'b','-'),(3,'c','==='),(4,'d','-'),(5,'e','-'))",
+          "expect": [
+            "'a'",
+            "'a-b'",
+            "'a-b===c'",
+            "'b===c-d'",
+            "'c-d-e'"
+          ],
+          "note": "separator lengths first vary at the 3rd row of a sliding window (group_concat.OBO.2326.21.p, .OBO.2331.32.p)"
+        },
+        {
+          "sql": "SELECT group_concat(column2, column3) OVER (ORDER BY column1 ROWS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM (VALUES (1,'a','-'),(2,'b','=='),(3,'c','-'),(4,'d','=='))",
+          "expect": [
+            "'b-c'",
+            "'c==d'",
+            "'d'",
+            "NULL"
+          ],
+          "note": "a frame with varying separators becomes empty (group_concat.ROR.2381.23)"
+        },
+        {
+          "sql": "SELECT group_concat(column1) OVER (ROWS BETWEEN 1 FOLLOWING AND 1 FOLLOWING) FROM (VALUES ('a'),('b'))",
+          "expect": [
+            "'b'",
+            "NULL"
+          ],
+          "note": "an emptied frame gives NULL, not '' (group_concat.ROR.2420.27)"
+        },
+        {
+          "sql": "SELECT group_concat(column1, ',') OVER (ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('a'),(NULL),('c'))",
+          "expect": [
+            "'a'",
+            "'a'",
+            "'c'"
+          ],
+          "note": "xInverse forgets the removed value (group_concat.SDL.2378.1)"
+        },
+        {
+          "sql": "SELECT group_concat(column1, NULL) OVER (ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('a'),(NULL),('c'))",
+          "expect": [
+            "'a'",
+            "'a'",
+            "'c'"
+          ],
+          "note": "removing everything leaves an empty accumulator (group_concat.OBO.2391.25.p)"
+        }
+      ]
+    },
+    {
+      "id": "masked-sum",
+      "kind": "masked",
+      "sql_name": "sum",
+      "category": "aggregate",
+      "difficulty": "hard",
+      "registration": [
+        "WAGGREGATE(sum, 1,0,0, sumStep, sumFinalize, sumFinalize, sumInverse, 0),",
+        "WAGGREGATE(total, 1,0,0, sumStep,totalFinalize,totalFinalize,sumInverse, 0),",
+        "WAGGREGATE(avg, 1,0,0, sumStep, avgFinalize, avgFinalize, sumInverse, 0),"
+      ],
+      "mask": {
+        "file": "src/func.c",
+        "callbacks": [
+          "sumStep",
+          "sumFinalize",
+          "totalFinalize",
+          "avgFinalize",
+          "sumInverse"
+        ],
+        "registrations": [
+          "sum",
+          "total",
+          "avg"
+        ]
+      },
+      "stats": {
+        "loc": 93,
+        "deps": [
+          "kahanBabuskaNeumaierInit",
+          "kahanBabuskaNeumaierStep",
+          "kahanBabuskaNeumaierStepInt64",
+          "sqlite3AddInt64",
+          "sqlite3IsOverflow",
+          "sqlite3SubInt64",
+          "sumRecoverFromOverflow"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT sum(column1) FROM (VALUES (1),(2),(3))",
+          "expect": [
+            "6"
+          ]
+        },
+        {
+          "sql": "SELECT sum(column1) FROM (VALUES (1),(2.5))",
+          "expect": [
+            "3.5"
+          ]
+        },
+        {
+          "sql": "SELECT sum(column1) FROM (VALUES (1)) WHERE 0",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT total(column1) FROM (VALUES (1)) WHERE 0",
+          "expect": [
+            "0.0"
+          ]
+        },
+        {
+          "sql": "SELECT avg(column1) FROM (VALUES (1),(2),(NULL),(4))",
+          "expect": [
+            "2.3333333333333335"
+          ]
+        },
+        {
+          "sql": "SELECT sum(column1) FROM (VALUES (9223372036854775807),(1))",
+          "expect_error": "integer overflow"
+        },
+        {
+          "sql": "SELECT sum(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(2),(3))",
+          "expect": [
+            "1",
+            "3",
+            "5"
+          ]
+        },
+        {
+          "sql": "SELECT sum(column1) FROM (VALUES (0.1),(0.2),(0.3))",
+          "expect": [
+            "0.6"
+          ]
+        },
+        {
+          "sql": "SELECT sum(column2) OVER (ORDER BY column1 GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM (VALUES (3,9223372036854775807),(5,7),(6,7))",
+          "expect": [
+            "14",
+            "7",
+            "NULL"
+          ],
+          "note": "exact sum after a transient overflow in a window (sum.SDL.2024.1)"
+        },
+        {
+          "sql": "SELECT sum(column2) OVER (ORDER BY column1 GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM (VALUES (1,-1),(1,5),(1,9223372036854775804),(1,5),(2,7),(5,-1))",
+          "expect": [
+            "6",
+            "6",
+            "6",
+            "6",
+            "-1",
+            "NULL"
+          ],
+          "note": "integers after an overflow still count in the exact sum (sum.NEG.2031.13)"
+        },
+        {
+          "sql": "SELECT sum(column2) OVER (ORDER BY column1 GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1,20),(2,-9223372036854775808),(2,-10),(3,-10),(4,0),(5,9223372036854775807))",
+          "expect_error": "integer overflow",
+          "note": "a transient overflow in xInverse is still an error (sum.OBO.2078.19.m)"
+        },
+        {
+          "sql": "SELECT avg(column1) FROM (VALUES (0.1),(0.2),(0.3))",
+          "expect": [
+            "0.19999999999999998"
+          ],
+          "note": "avg uses the Kahan-Babuska-Neumaier error term (sum.SDL.2125.41)"
+        }
+      ]
+    },
+    {
+      "id": "masked-strftime",
+      "kind": "masked",
+      "sql_name": "strftime",
+      "category": "date",
+      "difficulty": "hard",
+      "registration": [
+        "PURE_DATE(strftime, -1, 0, 0, strftimeFunc ),"
+      ],
+      "mask": {
+        "file": "src/date.c",
+        "callbacks": [
+          "strftimeFunc"
+        ],
+        "registrations": [
+          "strftime"
+        ]
+      },
+      "stats": {
+        "loc": 125,
+        "deps": [
+          "appendYear",
+          "computeJD",
+          "computeYMD",
+          "computeYMD_HMS",
+          "daysAfterJan01",
+          "daysAfterMonday",
+          "daysAfterSunday",
+          "isDate"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT strftime('%Y-%m-%d %H:%M:%S', '2024-02-29 13:05:09')",
+          "expect": [
+            "'2024-02-29 13:05:09'"
+          ]
+        },
+        {
+          "sql": "SELECT strftime('%j %w %u', '2024-12-31')",
+          "expect": [
+            "'366 2 2'"
+          ]
+        },
+        {
+          "sql": "SELECT strftime('%s', '2024-01-01 00:00:00')",
+          "expect": [
+            "'1704067200'"
+          ]
+        },
+        {
+          "sql": "SELECT strftime('%W %U %V %G', '2021-01-03')",
+          "expect": [
+            "'00 01 53 2020'"
+          ]
+        },
+        {
+          "sql": "SELECT strftime('%f', '2024-01-01 00:00:01.250')",
+          "expect": [
+            "'01.250'"
+          ]
+        },
+        {
+          "sql": "SELECT strftime('%%x %Q', '2024-01-01')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT strftime('%I %p %e|%k|%l', '2024-01-01 15:04:00')",
+          "expect": [
+            "'03 PM  1|15| 3'"
+          ]
+        },
+        {
+          "sql": "SELECT strftime('%Y', 'bogus')",
+          "expect": [
+            "NULL"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masked-timediff",
+      "kind": "masked",
+      "sql_name": "timediff",
+      "category": "date",
+      "difficulty": "hard",
+      "registration": [
+        "PURE_DATE(timediff, 2, 0, 0, timediffFunc ),"
+      ],
+      "mask": {
+        "file": "src/date.c",
+        "callbacks": [
+          "timediffFunc"
+        ],
+        "registrations": [
+          "timediff"
+        ]
+      },
+      "stats": {
+        "loc": 71,
+        "deps": [
+          "clearYMD_HMS_TZ",
+          "computeJD",
+          "computeYMD_HMS",
+          "isDate",
+          "sqlite3StrAccumInit"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT timediff('2024-03-01', '2024-02-28')",
+          "expect": [
+            "'+0000-00-02 00:00:00.000'"
+          ]
+        },
+        {
+          "sql": "SELECT timediff('2023-02-28', '2024-02-29')",
+          "expect": [
+            "'-0001-00-01 00:00:00.000'"
+          ]
+        },
+        {
+          "sql": "SELECT timediff('2024-01-01 12:00:00', '2024-01-01 11:59:59.5')",
+          "expect": [
+            "'+0000-00-00 00:00:00.500'"
+          ]
+        },
+        {
+          "sql": "SELECT timediff('2025-01-01', '2024-01-01')",
+          "expect": [
+            "'+0001-00-00 00:00:00.000'"
+          ]
+        },
+        {
+          "sql": "SELECT timediff('2024-01-01', 'x')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT timediff(NULL, '2024-01-01')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT timediff(column1, column2) FROM (VALUES ('2024-01-31','2024-01-31'),('2024-01-31','2023-02-28'),('2024-01-31','0001-01-01'))",
+          "expect": [
+            "'+0000-00-00 00:00:00.000'",
+            "'+0000-11-03 00:00:00.000'",
+            "'+2023-00-30 00:00:00.000'"
+          ],
+          "note": "equal times are positive; year alignment (timediff.ROR.1751.13, .NEG.1754.9, .SDL.1755.1, .OBO.1756.20.p)"
+        },
+        {
+          "sql": "SELECT timediff(column1, column2) FROM (VALUES ('2024-02-29','2024-01-31'),('2024-01-31','2023-12-31 10:00'))",
+          "expect": [
+            "'+0000-00-29 00:00:00.000'",
+            "'+0000-00-30 14:00:00.000'"
+          ],
+          "note": "month borrow across a month end and across January (timediff.ROR.1776.15, .SDL.1777.1, .OBO.1777.16.p)"
+        },
+        {
+          "sql": "SELECT timediff(column1, column2) FROM (VALUES ('2024-01-31','2024-02-29'),('2024-01-31','2024-03-31'))",
+          "expect": [
+            "'-0000-00-29 00:00:00.000'",
+            "'-0000-02-00 00:00:00.000'"
+          ],
+          "note": "negative differences: month alignment (timediff.NEG.1798.9, .OBO.1800.20.m, .ROR.1803.18, .NEG.1805.11, .ROR.1805.12)"
+        },
+        {
+          "sql": "SELECT timediff(column1, column2) FROM (VALUES ('2024-02-29','2025-01-01'),('2024-01-31','2025-01-01'),('2024-12-31','2025-01-01'))",
+          "expect": [
+            "'-0000-10-01 00:00:00.000'",
+            "'-0000-11-01 00:00:00.000'",
+            "'-0000-00-01 00:00:00.000'"
+          ],
+          "note": "negative differences: year borrow and the December wrap (timediff.SDL.1795.1, .SDL.1807.1, .OBO.1811.16.m)"
+        }
+      ]
+    },
+    {
+      "id": "masked-json_extract",
+      "kind": "masked",
+      "sql_name": "json_extract",
+      "category": "json",
+      "difficulty": "hard",
+      "registration": [
+        "JFUNCTION(json_extract, -1,1,1, 0,0,0, jsonExtractFunc),",
+        "JFUNCTION(jsonb_extract, -1,1,0, 0,1,0, jsonExtractFunc),",
+        "JFUNCTION(->, 2,1,1, 0,0,JSON_JSON, jsonExtractFunc),",
+        "JFUNCTION(->>, 2,1,0, 0,0,JSON_SQL, jsonExtractFunc),"
+      ],
+      "mask": {
+        "file": "src/json.c",
+        "callbacks": [
+          "jsonExtractFunc"
+        ],
+        "registrations": [
+          "json_extract",
+          "jsonb_extract",
+          "->",
+          "->>"
+        ]
+      },
+      "stats": {
+        "loc": 77,
+        "deps": [
+          "jsonAllAlphanum",
+          "jsonAppendChar",
+          "jsonAppendRaw",
+          "jsonAppendRawNZ",
+          "jsonAppendSeparator",
+          "jsonBadPathError",
+          "jsonLookupStep",
+          "jsonParseFree",
+          "jsonParseFuncArg",
+          "jsonReturnFromBlob",
+          "jsonReturnString",
+          "jsonStringInit",
+          "jsonStringReset",
+          "jsonStringTerminate",
+          "jsonTranslateBlobToText",
+          "sqlite3Strlen30"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT json_extract('{\"a\":{\"b\":[1,2,3]}}', '$.a.b[1]')",
+          "expect": [
+            "2"
+          ]
+        },
+        {
+          "sql": "SELECT json_extract('{\"a\":{\"b\":[1,2,3]}}', '$.a.b')",
+          "expect": [
+            "'[1,2,3]'"
+          ]
+        },
+        {
+          "sql": "SELECT json_extract('{\"a\":1,\"b\":\"x\"}', '$.a', '$.b')",
+          "expect": [
+            "'[1,\"x\"]'"
+          ]
+        },
+        {
+          "sql": "SELECT json_extract('[1,2,3]', '$[#-1]')",
+          "expect": [
+            "3"
+          ]
+        },
+        {
+          "sql": "SELECT '{\"a\":\"x\"}' -> '$.a'",
+          "expect": [
+            "'\"x\"'"
+          ]
+        },
+        {
+          "sql": "SELECT '{\"a\":\"x\"}' ->> 'a'",
+          "expect": [
+            "'x'"
+          ]
+        },
+        {
+          "sql": "SELECT json_extract('{\"a\":1}', '$.missing')",
+          "expect": [
+            "NULL"
+          ]
+        },
+        {
+          "sql": "SELECT json_extract('{\"a\":', '$')",
+          "expect_error": "malformed JSON"
+        },
+        {
+          "sql": "SELECT column1 -> column2 FROM (VALUES ('[10,20,30,[40,50]]', -1),('[10,20,30,[40,50]]', '[0]'),('{\"a\":1}', '[0]'))",
+          "expect": [
+            "'[40,50]'",
+            "'10'",
+            "NULL"
+          ],
+          "note": "-> path abbreviations: a negative integer and a [N] label (json_extract.OBO.4405.19.p, .SDL.4405.29, .ROR.4411.39, .SDL.4412.1)"
+        },
+        {
+          "sql": "SELECT '[10,20,30,[40,50]]' -> '[]'",
+          "expect": [
+            "NULL"
+          ],
+          "note": "'[]' is not a path (json_extract.OBO.4411.41.m)"
+        },
+        {
+          "sql": "SELECT json_object('v', json_extract(column1, column2)) FROM (VALUES ('{\"a\":\"x\"}','$.a'),('[[1,2]]','$[0]'),('{\"a\":{\"b\":1}}','$.a'))",
+          "expect": [
+            "'{\"v\":\"x\"}'",
+            "'{\"v\":[1,2]}'",
+            "'{\"v\":{\"b\":1}}'"
+          ],
+          "note": "arrays and objects carry the JSON subtype, scalars do not (json_extract.NEG.4436.15, .ROR.4437.33)"
+        },
+        {
+          "sql": "SELECT json_extract('{\"a\":1}','$','$[0]')",
+          "expect": [
+            "'[{\"a\":1},null]'"
+          ],
+          "note": "with several paths a missing one is null in the array (json_extract.NEG.4447.11)"
+        }
+      ]
+    },
+    {
+      "id": "masked-json_object",
+      "kind": "masked",
+      "sql_name": "json_object",
+      "category": "json",
+      "difficulty": "hard",
+      "registration": [
+        "JFUNCTION(json_object, -1,0,1, 1,0,0, jsonObjectFunc),",
+        "JFUNCTION(jsonb_object, -1,0,1, 1,1,0, jsonObjectFunc),"
+      ],
+      "mask": {
+        "file": "src/json.c",
+        "callbacks": [
+          "jsonObjectFunc"
+        ],
+        "registrations": [
+          "json_object",
+          "jsonb_object"
+        ]
+      },
+      "stats": {
+        "loc": 24,
+        "deps": [
+          "jsonAppendChar",
+          "jsonAppendSeparator",
+          "jsonAppendSqlValue",
+          "jsonAppendString",
+          "jsonReturnString",
+          "jsonStringInit",
+          "jsonStringReset"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT json_object('a', 1, 'b', 'x')",
+          "expect": [
+            "'{\"a\":1,\"b\":\"x\"}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_object()",
+          "expect": [
+            "'{}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_object('a', NULL, 'b', 2.5)",
+          "expect": [
+            "'{\"a\":null,\"b\":2.5}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_object('a', json('[1,2]'))",
+          "expect": [
+            "'{\"a\":[1,2]}'"
+          ]
+        },
+        {
+          "sql": "SELECT json(jsonb_object('k', 'v'))",
+          "expect": [
+            "'{\"k\":\"v\"}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_object('a')",
+          "expect_error": "json_object() requires an even number of arguments"
+        },
+        {
+          "sql": "SELECT json_object(1, 2)",
+          "expect_error": "json_object() labels must be TEXT"
+        }
+      ]
+    },
+    {
+      "id": "masked-json_group_object",
+      "kind": "masked",
+      "sql_name": "json_group_object",
+      "category": "json",
+      "difficulty": "hard",
+      "registration": [
+        "WAGGREGATE(json_group_object, 2, 0, 0, jsonObjectStep, jsonObjectFinal, jsonObjectValue, jsonGroupInverse, SQLITE_SUBTYPE|SQLITE_RESULT_SUBTYPE|SQLITE_UTF8|SQLITE_DETERMINISTIC),",
+        "WAGGREGATE(jsonb_group_object,2, JSON_BLOB, 0, jsonObjectStep, jsonObjectFinal, jsonObjectValue, jsonGroupInverse, SQLITE_SUBTYPE|SQLITE_RESULT_SUBTYPE|SQLITE_UTF8| SQLITE_DETERMINISTIC)"
+      ],
+      "mask": {
+        "file": "src/json.c",
+        "callbacks": [
+          "jsonObjectStep",
+          "jsonObjectFinal",
+          "jsonObjectValue"
+        ],
+        "registrations": [
+          "json_group_object",
+          "jsonb_group_object"
+        ]
+      },
+      "stats": {
+        "loc": 23,
+        "deps": [
+          "jsonAppendChar",
+          "jsonAppendRawNZ",
+          "jsonAppendSqlValue",
+          "jsonAppendString",
+          "jsonObjectCompute",
+          "jsonStringInit",
+          "sqlite3Strlen30"
+        ]
+      },
+      "tests": [
+        {
+          "sql": "SELECT json_group_object(column1, column2) FROM (VALUES ('a',1),('b','x'),('c',NULL))",
+          "expect": [
+            "'{\"a\":1,\"b\":\"x\",\"c\":null}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_group_object(column1, column2) FROM (VALUES ('a',1)) WHERE 0",
+          "expect": [
+            "'{}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_group_object(column1, json(column2)) FROM (VALUES ('a','[1]'))",
+          "expect": [
+            "'{\"a\":[1]}'"
+          ]
+        },
+        {
+          "sql": "SELECT json(jsonb_group_object(column1, column2)) FROM (VALUES ('k',2))",
+          "expect": [
+            "'{\"k\":2}'"
+          ]
+        },
+        {
+          "sql": "SELECT json_group_object(column1, column2) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('a',1),('b',2),('c',3))",
+          "expect": [
+            "'{\"a\":1}'",
+            "'{\"a\":1,\"b\":2}'",
+            "'{\"b\":2,\"c\":3}'"
+          ]
+        }
+      ]
+    }
+  ]
+}
