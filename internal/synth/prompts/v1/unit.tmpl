@@ -1,0 +1,141 @@
+{{- define "spec" -}}
+## Function to implement
+{{.Spec.Signature}}
+Category: {{.Spec.Category}}{{if .Spec.Macro}}; registration macro: {{.Spec.Macro}}{{end}}{{if .Unit.Table}}; table: {{.Unit.Table}}{{end}}
+
+{{.Spec.Description}}
+{{if .Spec.Examples}}
+Examples (statement → expected value as the sqlite3 shell prints it):
+{{range .Spec.Examples}}- `{{.SQL}}` → {{if .Null}}NULL{{else}}`{{.Expected}}`{{end}}
+{{end}}{{end}}
+## This unit
+- Callback: `{{.Unit.Signature}}`
+- File: {{.Unit.File}}
+{{- if .Unit.Registration}}
+- Intended registration row (correct it if it is wrong): `{{.Unit.Registration}}`
+{{- end}}
+{{- if .Unit.Steps}}
+- Plan steps:
+{{- range .Unit.Steps}}
+  - {{.}}
+{{- end}}{{end}}
+{{- if .Unit.CodeElements}}
+- Existing code elements the plan expects you to use: {{join .Unit.CodeElements ", "}}
+{{- end}}
+{{end -}}
+
+{{- define "siblings" -}}
+{{if .Siblings}}
+## Related built-ins in this tree
+{{range .Siblings}}- {{.SQLName}}: `{{.Registration}}` ({{.File}})
+{{end}}{{end}}
+{{- if .Example}}
+### Source of the closest sibling, {{.Example.Callback}}
+```c
+{{.Example.Source}}
+```
+{{end}}
+{{- end -}}
+
+{{- define "decls" -}}
+{{if .Decls}}
+## Declarations available in this tree
+```c
+{{range .Decls}}{{.Text}}
+{{end}}```
+{{end}}
+{{- end -}}
+
+{{- define "memory" -}}
+{{if .Exemplars}}
+## Verified solutions of similar functions (from memory)
+{{range .Exemplars}}### {{.SQLName}} ({{.Category}}){{if .Summary}}: {{.Summary}}{{end}}
+```c
+{{.Code}}
+```
+{{end}}{{end}}
+{{- if .Summary}}
+## Lessons from earlier attempts at this function
+{{.Summary}}
+{{end}}
+{{- end -}}
+
+{{- define "mode" -}}
+{{if eq .Mode "template"}}
+## Mode: template
+Fill in the skeleton below, which is shared by {{join .Template.Support ", "}}.
+Keep its statements in order and replace every {{.Hole}} with the code this
+function needs. Identifiers written as ID are local names you choose.
+```c
+{{join .Template.Lines "\n"}}
+```
+{{else}}
+## Mode: free
+Write the implementation from scratch, using the related built-ins only as a
+guide to the engine's conventions.
+{{end}}
+{{- end -}}
+
+{{- define "repair" -}}
+{{if .Previous}}
+## Your previous code for this unit
+```c
+{{.Previous.Text}}
+```
+{{- if .Previous.Registration}}
+```c
+{{.Previous.Registration}}
+```
+{{- end}}
+{{end}}
+{{- with .Feedback}}
+## Validation failed
+{{range .Failures}}- [{{.Stage}}/{{.Kind}}]{{if .Location}} {{.Location}}{{end}}: {{.Message}}
+{{- if .Raw}}
+```
+{{.Raw}}
+```
+{{- end}}
+{{end}}
+{{- if .Rows}}
+Concrete wrong answers (input → expected / got):
+| input | expected | got |
+|---|---|---|
+{{range .Rows}}| `{{.Input}}` | {{.Expected}} | {{.Got}} |
+{{end}}{{end}}
+{{- if .Note}}
+Note: {{.Note}}
+{{end}}
+{{- if .Decls}}
+Declarations fetched for these failures:
+```c
+{{range .Decls}}{{.Text}}
+{{end}}```
+{{end}}
+{{- if .Suggestions}}
+Names in this tree that are close to the unknown ones: {{join .Suggestions ", "}}
+{{end}}
+{{- if .Fixes}}
+How the same kind of failure was fixed before:
+{{range .Fixes}}- {{.Kind}}: {{.Failure}}
+```
+{{.Fix}}
+```
+{{end}}{{end}}
+Fix the code. Send the complete unit again in the same block format.
+{{end}}
+{{- if .FormatProblem}}
+## Your last reply could not be used
+{{.FormatProblem}}
+Send the unit again, following the block format exactly.
+{{end}}
+{{- end -}}
+
+{{- /* The prompt proper. */ -}}
+kcook synth prompt {{.Version}}
+{{template "spec" .}}
+{{- template "siblings" .}}
+{{- template "decls" .}}
+{{- template "memory" .}}
+{{- template "mode" .}}
+{{- template "repair" .}}
