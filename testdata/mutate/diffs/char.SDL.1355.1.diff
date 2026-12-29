@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1352,7 +1352,6 @@
+   zOut = z = sqlite3_malloc64( argc*4+1 );
+   if( z==0 ){
+     sqlite3_result_error_nomem(context);
+-    return;
+   }
+   for(i=0; i<argc; i++){
+     sqlite3_int64 x;

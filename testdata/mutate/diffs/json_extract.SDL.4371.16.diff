@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4368,7 +4368,7 @@
+   int i;                 /* Loop counter */
+   JsonString jx;         /* String for array result */
+ 
+-  if( argc<2 ) return;
++  if( argc<2 ) ;
+   p = jsonParseFuncArg(ctx, argv[0], 0);
+   if( p==0 ) return;
+   flags = SQLITE_PTR_TO_INT(sqlite3_user_data(ctx));

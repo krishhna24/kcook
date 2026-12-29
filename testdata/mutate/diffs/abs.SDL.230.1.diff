@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -227,7 +227,6 @@
+       */
+       double rVal = sqlite3_value_double(argv[0]);
+       if( signbit(rVal) ) rVal = -rVal;
+-      sqlite3_result_double(context, rVal);
+       break;
+     }
+   }

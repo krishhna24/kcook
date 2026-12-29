@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1367,7 +1367,7 @@
+       *zOut++ = 0x80 + (u8)(c & 0x3F);
+     }else if( c<0x10000 ){
+       *zOut++ = 0xE0 + (u8)((c>>12)&0x0F);
+-      *zOut++ = 0x80 + (u8)((c>>6) & 0x3F);
++      *zOut++ = 0x80 + (u8)((c>>6) & 0x3e);
+       *zOut++ = 0x80 + (u8)(c & 0x3F);
+     }else{
+       *zOut++ = 0xF0 + (u8)((c>>18) & 0x07);

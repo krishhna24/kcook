@@ -1,0 +1,11 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1744,7 +1744,7 @@
+   DateTime d1, d2;
+   sqlite3_str sRes;
+   UNUSED_PARAMETER(NotUsed1);
+-  if( isDate(context, 1, &argv[0], &d1) ) return;
++  if( isDate(context, 2, &argv[0], &d1) ) return;
+   if( isDate(context, 1, &argv[1], &d2) ) return;
+   computeYMD_HMS(&d1);
+   computeYMD_HMS(&d2);

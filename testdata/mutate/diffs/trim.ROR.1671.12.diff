@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1668,7 +1668,7 @@
+       }
+     }
+   }
+-  if( nChar>0 ){
++  if( nChar>=0 ){
+     flags = SQLITE_PTR_TO_INT(sqlite3_user_data(context));
+     if( flags & 1 ){
+       while( nIn>0 ){

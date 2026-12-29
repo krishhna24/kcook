@@ -1,0 +1,11 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1800,7 +1800,7 @@
+       d2.validJD = 0;
+       computeJD(&d2);
+     }
+-    while( d1.iJD>d2.iJD ){
++    while( d1.iJD>=d2.iJD ){
+       M--;
+       if( M<0 ){
+         M = 11;

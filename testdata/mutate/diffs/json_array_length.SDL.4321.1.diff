@@ -1,0 +1,10 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4318,7 +4318,6 @@
+       }else{
+         jsonBadPathError(ctx, zPath, i);
+       }
+-      eErr = 1;
+       i = 0;
+     }
+   }else{

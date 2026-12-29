@@ -1,0 +1,10 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4325,7 +4325,6 @@
+     i = 0;
+   }
+   if( (p->aBlob[i] & 0x0f)==JSONB_ARRAY ){
+-    cnt = jsonbArrayCount(p, i);
+   }
+   if( !eErr ) sqlite3_result_int64(ctx, cnt);
+   jsonParseFree(p);

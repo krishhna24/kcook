@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -380,7 +380,7 @@
+     }
+     assert( len==sqlite3_value_bytes(argv[0]) );
+   }else{
+-    z = sqlite3_value_text(argv[0]);
++    z = sqlite3_value_text(argv[(-1)]);
+     if( z==0 ) return;
+     len = 0;
+     if( p1<0 ){

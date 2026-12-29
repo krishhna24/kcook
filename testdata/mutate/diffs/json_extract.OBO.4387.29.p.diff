@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4384,7 +4384,7 @@
+     if( zPath==0 ) goto json_extract_error;
+     nPath = sqlite3Strlen30(zPath);
+     if( zPath[0]=='$' ){
+-      j = jsonLookupStep(p, 0, zPath+1, 0);
++      j = jsonLookupStep(p, 1, zPath+1, 0);
+     }else if( (flags & JSON_ABPATH) ){
+       /* The -> and ->> operators accept abbreviated PATH arguments.  This
+       ** is mostly for compatibility with PostgreSQL, but also for

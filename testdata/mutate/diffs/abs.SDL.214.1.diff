@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -211,7 +211,6 @@
+         }
+         iVal = -iVal;
+       }
+-      sqlite3_result_int64(context, iVal);
+       break;
+     }
+     case SQLITE_NULL: {

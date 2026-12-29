@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2387,7 +2387,7 @@
+       /* If removing single accumulated string, harmlessly over-do. */
+       nVS += pGCC->nFirstSepLength;
+     }
+-    if( nVS>=(int)pGCC->str.nChar ){
++    if( nVS>(int)pGCC->str.nChar ){
+       pGCC->str.nChar = 0;
+     }else{
+       pGCC->str.nChar -= nVS;

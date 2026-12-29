@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -551,7 +551,7 @@
+   n = sqlite3_value_bytes(argv[0]);
+   /* Verify that the call to _bytes() does not invalidate the _text() pointer */
+   assert( z2==(char*)sqlite3_value_text(argv[0]) );
+-  if( z2 ){
++  if( !(z2) ){
+     z1 = contextMalloc(context, ((i64)n)+1);
+     if( z1 ){
+       for(i=0; i<n; i++){

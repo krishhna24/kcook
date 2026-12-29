@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2339,7 +2339,6 @@
+           }
+           pGCC->pnSepLengths = pnsl;
+         }else{
+-          sqlite3StrAccumSetError(&pGCC->str, SQLITE_NOMEM);
+         }
+       }
+ #endif

@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2375,7 +2375,7 @@
+     ** to invoking sqlite3_value_bytes(), in case the text encoding is UTF16 */
+     (void)sqlite3_value_text(argv[0]);
+     nVS = sqlite3_value_bytes(argv[0]);
+-    pGCC->nAccum -= 1;
++    pGCC->nAccum -= 2;
+     if( pGCC->pnSepLengths!=0 ){
+       assert(pGCC->nAccum >= 0);
+       if( pGCC->nAccum>0 ){

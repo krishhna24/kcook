@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -254,7 +254,7 @@
+   int nHaystack;
+   int nNeedle;
+   int typeHaystack, typeNeedle;
+-  int N = 1;
++  int N = 2;
+   int isText;
+   unsigned char firstChar;
+   sqlite3_value *pC1 = 0;

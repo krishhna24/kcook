@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -183,7 +183,6 @@
+       break;
+     }
+     default: {
+-      sqlite3_result_null(context);
+       break;
+     }
+   }

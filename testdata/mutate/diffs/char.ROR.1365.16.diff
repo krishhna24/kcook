@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1362,7 +1362,7 @@
+     c = (unsigned)(x & 0x1fffff);
+     if( c<0x00080 ){
+       *zOut++ = (u8)(c&0xFF);
+-    }else if( c<0x00800 ){
++    }else if( c<=0x00800 ){
+       *zOut++ = 0xC0 + (u8)((c>>6)&0x1F);
+       *zOut++ = 0x80 + (u8)(c & 0x3F);
+     }else if( c<0x10000 ){

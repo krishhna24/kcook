@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -288,7 +288,7 @@
+     }
+     if( zNeedle==0 || (nHaystack && zHaystack==0) ) goto endInstrOOM;
+     firstChar = zNeedle[0];
+-    while( nNeedle<=nHaystack
++    while( nNeedle<nHaystack
+        && (zHaystack[0]!=firstChar || memcmp(zHaystack, zNeedle, nNeedle)!=0)
+     ){
+       N++;

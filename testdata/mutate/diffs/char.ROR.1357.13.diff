@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1354,7 +1354,7 @@
+     sqlite3_result_error_nomem(context);
+     return;
+   }
+-  for(i=0; i<argc; i++){
++  for(i=0; i<=argc; i++){
+     sqlite3_int64 x;
+     unsigned c;
+     x = sqlite3_value_int64(argv[i]);

@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2352,7 +2352,7 @@
+ #endif
+     zVal = (char*)sqlite3_value_text(argv[0]);
+     nVal = sqlite3_value_bytes(argv[0]);
+-    if( zVal ) sqlite3_str_append(&pGCC->str, zVal, nVal);
++    if( !(zVal) ) sqlite3_str_append(&pGCC->str, zVal, nVal);
+   }
+ }
+ 

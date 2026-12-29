@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2065,7 +2065,7 @@
+   type = sqlite3_value_numeric_type(argv[0]);
+   /* p is always non-NULL because sumStep() will have been called first
+   ** to initialize it */
+-  if( ALWAYS(p) && type!=SQLITE_NULL ){
++  if( !(ALWAYS(p) && type!=SQLITE_NULL) ){
+     assert( p->cnt>0 );
+     p->cnt--;
+     if( !p->approx ){

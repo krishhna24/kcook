@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1473,7 +1473,7 @@
+     u8 c;                         /* Most significant digit of next byte */
+     u8 d;                         /* Least significant digit of next byte */
+ 
+-    while( (c = *zHex)!=0x00 ){
++    while( !((c = *zHex)!=0x00) ){
+       while( !sqlite3Isxdigit(c) ){
+         u32 ch = Utf8Read(zHex);
+         assert( zHex<=zEnd );

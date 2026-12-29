@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2378,7 +2378,7 @@
+     pGCC->nAccum -= 1;
+     if( pGCC->pnSepLengths!=0 ){
+       assert(pGCC->nAccum >= 0);
+-      if( pGCC->nAccum>0 ){
++      if( !(pGCC->nAccum>0) ){
+         nVS += *pGCC->pnSepLengths;
+         memmove(pGCC->pnSepLengths, pGCC->pnSepLengths+1,
+                (pGCC->nAccum-1)*sizeof(int));

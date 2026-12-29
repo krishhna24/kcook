@@ -1,0 +1,10 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4374,7 +4374,6 @@
+   flags = SQLITE_PTR_TO_INT(sqlite3_user_data(ctx));
+   jsonStringInit(&jx, ctx);
+   if( argc>2 ){
+-    jsonAppendChar(&jx, '[');
+   }
+   for(i=1; i<argc; i++){
+     /* With a single PATH argument */

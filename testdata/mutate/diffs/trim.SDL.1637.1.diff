@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1634,7 +1634,6 @@
+   int nChar;                        /* Number of characters in zCharSet */
+ 
+   if( sqlite3_value_type(argv[0])==SQLITE_NULL ){
+-    return;
+   }
+   zIn = sqlite3_value_text(argv[0]);
+   if( zIn==0 ) return;

@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1675,7 +1675,7 @@
+         unsigned int len = 0;
+         for(i=0; i<nChar; i++){
+           len = aLen[i];
+-          if( len<=nIn && memcmp(zIn, azChar[i], len)==0 ) break;
++          if( !(len<=nIn && memcmp(zIn, azChar[i], len)==0) ) break;
+         }
+         if( i>=nChar ) break;
+         zIn += len;

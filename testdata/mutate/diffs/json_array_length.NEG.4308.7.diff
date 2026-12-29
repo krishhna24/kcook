@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4305,7 +4305,7 @@
+ 
+   p = jsonParseFuncArg(ctx, argv[0], 0);
+   if( p==0 ) return;
+-  if( argc==2 ){
++  if( !(argc==2) ){
+     const char *zPath = (const char*)sqlite3_value_text(argv[1]);
+     if( zPath==0 ){
+       jsonParseFree(p);

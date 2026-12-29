@@ -1,0 +1,10 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4452,7 +4452,6 @@
+       }
+     }else{
+       jsonBadPathError(ctx, zPath, j);
+-      goto json_extract_error;
+     }
+   }
+   if( argc>2 ){

@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1474,7 +1474,7 @@
+     u8 d;                         /* Least significant digit of next byte */
+ 
+     while( (c = *zHex)!=0x00 ){
+-      while( !sqlite3Isxdigit(c) ){
++      while( !(!sqlite3Isxdigit(c)) ){
+         u32 ch = Utf8Read(zHex);
+         assert( zHex<=zEnd );
+         if( !strContainsChar(zPass, nPass, ch) ) goto unhex_null;

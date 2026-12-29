@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4257,7 +4257,7 @@
+   UNUSED_PARAMETER(argc);
+ 
+   jsonStringInit(&jx, ctx);
+-  jsonAppendSqlValue(&jx, argv[0]);
++  jsonAppendSqlValue(&jx, argv[(-1)]);
+   jsonReturnString(&jx, 0, 0);
+   sqlite3_result_subtype(ctx, JSON_SUBTYPE);
+ }

@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2002,7 +2002,6 @@
+   int type;
+   assert( argc==1 );
+   UNUSED_PARAMETER(argc);
+-  p = sqlite3_aggregate_context(context, sizeof(*p));
+   type = sqlite3_value_numeric_type(argv[0]);
+   if( p && type!=SQLITE_NULL ){
+     p->cnt++;

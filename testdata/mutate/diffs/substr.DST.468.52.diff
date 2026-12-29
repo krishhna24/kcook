@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -465,7 +465,7 @@
+         do{ z2++; }while( (z2[0]&0xc0)==0x80 );
+       }
+     }
+-    sqlite3_result_text64(context, (char*)z, z2-z, SQLITE_TRANSIENT,
++    sqlite3_result_text64(context, (char*)z, z2-z, SQLITE_STATIC,
+                           SQLITE_UTF8);
+   }else{
+     if( p1>=len ){

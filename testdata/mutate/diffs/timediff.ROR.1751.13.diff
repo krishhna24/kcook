@@ -1,0 +1,11 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1748,7 +1748,7 @@
+   if( isDate(context, 1, &argv[1], &d2) ) return;
+   computeYMD_HMS(&d1);
+   computeYMD_HMS(&d2);
+-  if( d1.iJD>=d2.iJD ){
++  if( d1.iJD>d2.iJD ){
+     sign = '+';
+     Y = d1.Y - d2.Y;
+     if( Y ){

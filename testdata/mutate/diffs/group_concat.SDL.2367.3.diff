@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2364,7 +2364,7 @@
+ ){
+   GroupConcatCtx *pGCC;
+   assert( argc==1 || argc==2 );
+-  (void)argc;  /* Suppress unused parameter warning */
++    /* Suppress unused parameter warning */
+   if( sqlite3_value_type(argv[0])==SQLITE_NULL ) return;
+   pGCC = (GroupConcatCtx*)sqlite3_aggregate_context(context, sizeof(*pGCC));
+   /* pGCC is always non-NULL since groupConcatStep() will have always

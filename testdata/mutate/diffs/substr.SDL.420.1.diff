@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -417,7 +417,6 @@
+       p1 = 0;
+     }
+   }else if( p1>0 ){
+-    p1--;
+   }else if( p2>0 ){
+     p2--;
+   }

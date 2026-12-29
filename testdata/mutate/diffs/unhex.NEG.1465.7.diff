@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1462,7 +1462,7 @@
+   u8 *p = 0;
+ 
+   assert( argc==1 || argc==2 );
+-  if( argc==2 ){
++  if( !(argc==2) ){
+     zPass = sqlite3_value_text(argv[1]);
+     nPass = sqlite3_value_bytes(argv[1]);
+   }

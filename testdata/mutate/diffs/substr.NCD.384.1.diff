@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -381,7 +381,6 @@
+     assert( len==sqlite3_value_bytes(argv[0]) );
+   }else{
+     z = sqlite3_value_text(argv[0]);
+-    if( z==0 ) return;
+     len = 0;
+     if( p1<0 ){
+       for(z2=z; *z2; len++){

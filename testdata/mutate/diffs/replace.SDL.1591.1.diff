@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1588,7 +1588,6 @@
+           sqlite3_free(zOut);
+           return;
+         }
+-        cntExpand++;
+         if( (cntExpand&(cntExpand-1))==0 ){
+           /* Grow the size of the output buffer only on substitutions
+           ** whose index is a power of two: 1, 2, 4, 8, 16, 32, ... */

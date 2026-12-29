@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -448,7 +448,6 @@
+     for( ; p1>0; p1--){
+                     /*  vvvvvv----  See tag-20260418-01 */
+       if( (u8)(z[0]-1)<(0x80-1) ){
+-        z++;
+       }else if( z[0]==0 ){
+         break;
+       }else{

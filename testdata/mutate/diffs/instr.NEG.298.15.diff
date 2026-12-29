@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -295,7 +295,7 @@
+       do{
+         nHaystack--;
+         zHaystack++;
+-      }while( isText && (zHaystack[0]&0xc0)==0x80 );
++      }while( !(isText && (zHaystack[0]&0xc0)==0x80) );
+     }
+     if( nNeedle>nHaystack ) N = 0;
+   }

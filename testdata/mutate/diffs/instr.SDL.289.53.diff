@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -286,7 +286,7 @@
+       nNeedle = sqlite3_value_bytes(pC2);
+       isText = 1;
+     }
+-    if( zNeedle==0 || (nHaystack && zHaystack==0) ) goto endInstrOOM;
++    if( zNeedle==0 || (nHaystack && zHaystack==0) ) ;
+     firstChar = zNeedle[0];
+     while( nNeedle<=nHaystack
+        && (zHaystack[0]!=firstChar || memcmp(zHaystack, zNeedle, nNeedle)!=0)

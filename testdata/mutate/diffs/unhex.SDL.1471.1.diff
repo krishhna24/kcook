@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1468,7 +1468,6 @@
+   }
+   if( !zHex || !zPass ) return;
+ 
+-  p = pBlob = contextMalloc(pCtx, (nHex/2)+1);
+   if( pBlob ){
+     u8 c;                         /* Most significant digit of next byte */
+     u8 d;                         /* Least significant digit of next byte */

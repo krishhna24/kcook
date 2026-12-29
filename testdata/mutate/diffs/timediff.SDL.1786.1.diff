@@ -1,0 +1,10 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1783,7 +1783,6 @@
+     d1.iJD -= d2.iJD;
+     d1.iJD += (u64)1486995408 * (u64)100000;
+   }else /* d1<d2 */{
+-    sign = '-';
+     Y = d2.Y - d1.Y;
+     if( Y ){
+       d2.Y = d1.Y;

@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1637,7 +1637,7 @@
+     return;
+   }
+   zIn = sqlite3_value_text(argv[0]);
+-  if( zIn==0 ) return;
++  if( zIn==(-1) ) return;
+   nIn = (unsigned)sqlite3_value_bytes(argv[0]);
+   assert( zIn==sqlite3_value_text(argv[0]) );
+   if( argc==1 ){

@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -171,7 +171,6 @@
+     case SQLITE_INTEGER:
+     case SQLITE_FLOAT: {
+       i64 m = sqlite3_context_db_handle(context)->enc<=SQLITE_UTF8 ? 1 : 2;
+-      sqlite3_result_int64(context, sqlite3_value_bytes(argv[0])*m);
+       break;
+     }
+     case SQLITE_TEXT: {

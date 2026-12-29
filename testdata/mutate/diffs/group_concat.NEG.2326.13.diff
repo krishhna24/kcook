@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2323,7 +2323,7 @@
+       }
+       if( nSep != pGCC->nFirstSepLength || pGCC->pnSepLengths != 0 ){
+         int *pnsl = pGCC->pnSepLengths;
+-        if( pnsl == 0 ){
++        if( !(pnsl == 0) ){
+           /* First separator length variation seen, start tracking them. */
+           pnsl = (int*)sqlite3_malloc64((pGCC->nAccum+1) * sizeof(int));
+           if( pnsl!=0 ){

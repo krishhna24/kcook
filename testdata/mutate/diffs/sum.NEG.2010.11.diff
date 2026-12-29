@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2007,7 +2007,7 @@
+   if( p && type!=SQLITE_NULL ){
+     p->cnt++;
+     if( p->approx==0 ){
+-      if( type!=SQLITE_INTEGER ){
++      if( !(type!=SQLITE_INTEGER) ){
+         kahanBabuskaNeumaierInit(p, p->iSum);
+         p->approx = 1;
+         kahanBabuskaNeumaierStep(p, sqlite3_value_double(argv[0]));

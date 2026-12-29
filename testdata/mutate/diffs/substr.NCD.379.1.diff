@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -376,7 +376,6 @@
+       z = (const unsigned char*)"";
+     }else{
+       z = sqlite3_value_blob(argv[0]);
+-      if( z==0 ) return;
+     }
+     assert( len==sqlite3_value_bytes(argv[0]) );
+   }else{

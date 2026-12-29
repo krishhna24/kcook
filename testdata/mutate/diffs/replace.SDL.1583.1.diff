@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1580,7 +1580,6 @@
+       zOut[j++] = zStr[i];
+     }else{
+       if( nRep>nPattern ){
+-        nOut += nRep - nPattern;
+         testcase( nOut-1==db->aLimit[SQLITE_LIMIT_LENGTH] );
+         testcase( nOut-2==db->aLimit[SQLITE_LIMIT_LENGTH] );
+         if( nOut-1>db->aLimit[SQLITE_LIMIT_LENGTH] ){

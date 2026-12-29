@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4416,7 +4416,7 @@
+         jsonAppendRawNZ(&jx, "\"", 1);
+       }
+       jsonStringTerminate(&jx);
+-      j = jsonLookupStep(p, 0, jx.zBuf, 0);
++      j = jsonLookupStep(p, (-1), jx.zBuf, 0);
+       jsonStringReset(&jx);
+     }else{
+       jsonBadPathError(ctx, zPath, 0);

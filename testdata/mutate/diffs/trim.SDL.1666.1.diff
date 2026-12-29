@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1663,7 +1663,6 @@
+       aLen = (unsigned*)&azChar[nChar];
+       for(z=zCharSet, nChar=0; *z; nChar++){
+         azChar[nChar] = (unsigned char *)z;
+-        SQLITE_SKIP_UTF8(z);
+         aLen[nChar] = (unsigned)(z - azChar[nChar]);
+       }
+     }

@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1576,7 +1576,7 @@
+   loopLimit = nStr - nPattern; 
+   cntExpand = 0;
+   for(i=j=0; i<=loopLimit; i++){
+-    if( zStr[i]!=zPattern[0] || memcmp(&zStr[i], zPattern, nPattern) ){
++    if( !(zStr[i]!=zPattern[0] || memcmp(&zStr[i], zPattern, nPattern)) ){
+       zOut[j++] = zStr[i];
+     }else{
+       if( nRep>nPattern ){

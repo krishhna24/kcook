@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -385,7 +385,6 @@
+     len = 0;
+     if( p1<0 ){
+       for(z2=z; *z2; len++){
+-        SQLITE_SKIP_UTF8(z2);
+       }
+     }
+   }

@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2081,7 +2081,6 @@
+     if( type==SQLITE_INTEGER ){
+       i64 iVal = sqlite3_value_int64(argv[0]);
+       if( iVal!=SMALLEST_INT64 ){
+-        kahanBabuskaNeumaierStepInt64(p, -iVal);
+       }else{
+         kahanBabuskaNeumaierStepInt64(p, LARGEST_INT64);
+         kahanBabuskaNeumaierStepInt64(p, 1);

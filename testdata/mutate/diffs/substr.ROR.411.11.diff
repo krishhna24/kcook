@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -408,7 +408,7 @@
+   }
+   if( p1<0 ){
+     p1 += len;
+-    if( p1<0 ){
++    if( p1<=0 ){
+       if( p2<0 ){
+         p2 = 0;
+       }else if( argc==3 ){

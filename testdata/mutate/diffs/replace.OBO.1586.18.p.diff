@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1583,7 +1583,7 @@
+         nOut += nRep - nPattern;
+         testcase( nOut-1==db->aLimit[SQLITE_LIMIT_LENGTH] );
+         testcase( nOut-2==db->aLimit[SQLITE_LIMIT_LENGTH] );
+-        if( nOut-1>db->aLimit[SQLITE_LIMIT_LENGTH] ){
++        if( nOut-2>db->aLimit[SQLITE_LIMIT_LENGTH] ){
+           sqlite3_result_error_toobig(context);
+           sqlite3_free(zOut);
+           return;

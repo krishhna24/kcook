@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4444,7 +4444,7 @@
+         jsonTranslateBlobToText(p, j, &jx);
+       }
+     }else if( j==JSON_LOOKUP_NOTFOUND ){
+-      if( argc==2 ){
++      if( !(argc==2) ){
+         goto json_extract_error;  /* Return NULL if not found */
+       }else{
+         jsonAppendSeparator(&jx);

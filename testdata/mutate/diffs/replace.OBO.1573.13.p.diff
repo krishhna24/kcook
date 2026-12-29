@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1570,7 +1570,7 @@
+   nOut = nStr + 1;
+   assert( nOut<SQLITE_MAX_LENGTH );
+   zOut = contextMalloc(context, nOut);
+-  if( zOut==0 ){
++  if( zOut==1 ){
+     return;
+   }
+   loopLimit = nStr - nPattern; 

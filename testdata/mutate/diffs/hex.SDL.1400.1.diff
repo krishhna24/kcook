@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1397,7 +1397,6 @@
+   pBlob = sqlite3_value_blob(argv[0]);
+   n = sqlite3_value_bytes(argv[0]);
+   assert( pBlob==sqlite3_value_blob(argv[0]) );  /* No encoding change */
+-  z = zHex = contextMalloc(context, ((i64)n)*2 + 1);
+   if( zHex ){
+     for(i=0; i<n; i++, pBlob++){
+       unsigned char c = *pBlob;

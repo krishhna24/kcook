@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4381,7 +4381,7 @@
+     const char *zPath = (const char*)sqlite3_value_text(argv[i]);
+     int nPath;
+     u32 j;
+-    if( zPath==0 ) goto json_extract_error;
++    if( !(zPath==0) ) goto json_extract_error;
+     nPath = sqlite3Strlen30(zPath);
+     if( zPath[0]=='$' ){
+       j = jsonLookupStep(p, 0, zPath+1, 0);

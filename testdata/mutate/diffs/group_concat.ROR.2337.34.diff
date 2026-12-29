@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2334,7 +2334,7 @@
+           pnsl = (int*)sqlite3_realloc64(pnsl, pGCC->nAccum * sizeof(int));
+         }
+         if( pnsl!=0 ){
+-          if( ALWAYS(pGCC->nAccum>0) ){
++          if( ALWAYS(pGCC->nAccum>=0) ){
+             pnsl[pGCC->nAccum-1] = nSep;
+           }
+           pGCC->pnSepLengths = pnsl;

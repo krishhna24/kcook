@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -452,7 +452,7 @@
+       }else if( z[0]==0 ){
+         break;
+       }else{
+-        do{ z++; }while( (z[0]&0xc0)==0x80 );
++        do{ z++; }while( (z[0]&0xbf)==0x80 );
+       }
+     }
+     for(z2=z; p2>0; p2--){

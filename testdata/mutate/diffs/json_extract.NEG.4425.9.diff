@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4422,7 +4422,7 @@
+       jsonBadPathError(ctx, zPath, 0);
+       goto json_extract_error;
+     }
+-    if( j<p->nBlob ){
++    if( !(j<p->nBlob) ){
+       if( argc==2 ){
+         if( flags & JSON_JSON ){
+           jsonStringInit(&jx, ctx);

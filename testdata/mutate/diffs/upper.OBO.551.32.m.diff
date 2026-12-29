@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -548,7 +548,7 @@
+   int i, n;
+   UNUSED_PARAMETER(argc);
+   z2 = (char*)sqlite3_value_text(argv[0]);
+-  n = sqlite3_value_bytes(argv[0]);
++  n = sqlite3_value_bytes(argv[(-1)]);
+   /* Verify that the call to _bytes() does not invalidate the _text() pointer */
+   assert( z2==(char*)sqlite3_value_text(argv[0]) );
+   if( z2 ){

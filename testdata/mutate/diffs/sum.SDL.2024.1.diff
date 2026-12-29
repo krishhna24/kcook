@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2021,7 +2021,6 @@
+           kahanBabuskaNeumaierInit(p, p->iSum);
+           p->approx = 1;
+           kahanBabuskaNeumaierStepInt64(p, iVal);
+-          p->iSum = (i64)((u64)p->iSum + (u64)iVal);
+         }
+       }
+     }else{

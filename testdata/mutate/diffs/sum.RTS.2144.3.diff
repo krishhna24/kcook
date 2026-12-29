@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2141,7 +2141,7 @@
+       r = (double)(p->iSum);
+     }
+   }
+-  sqlite3_result_double(context, r);
++  sqlite3_result_int64(context, r);
+ }
+ 
+ /*

@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4408,7 +4408,7 @@
+       }else if( jsonAllAlphanum(zPath, nPath) ){
+         jsonAppendRawNZ(&jx, ".", 1);
+         jsonAppendRaw(&jx, zPath, nPath);
+-      }else if( zPath[0]=='[' && nPath>=3 && zPath[nPath-1]==']' ){
++      }else if( zPath[0]=='[' && nPath>=2 && zPath[nPath-1]==']' ){
+         jsonAppendRaw(&jx, zPath, nPath);
+       }else{
+         jsonAppendRawNZ(&jx, ".\"", 2);

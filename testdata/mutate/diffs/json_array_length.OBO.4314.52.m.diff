@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4311,7 +4311,7 @@
+       jsonParseFree(p);
+       return;
+     }
+-    i = jsonLookupStep(p, 0, zPath[0]=='$' ? zPath+1 : "@", 0);
++    i = jsonLookupStep(p, 0, zPath[0]=='$' ? zPath+0 : "@", 0);
+     if( JSON_LOOKUP_ISERROR(i) ){
+       if( i==JSON_LOOKUP_NOTFOUND ){
+         /* no-op */

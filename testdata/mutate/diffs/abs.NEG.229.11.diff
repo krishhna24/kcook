@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -226,7 +226,7 @@
+       ** that cannot be converted to a numeric value.
+       */
+       double rVal = sqlite3_value_double(argv[0]);
+-      if( signbit(rVal) ) rVal = -rVal;
++      if( !(signbit(rVal)) ) rVal = -rVal;
+       sqlite3_result_double(context, rVal);
+       break;
+     }

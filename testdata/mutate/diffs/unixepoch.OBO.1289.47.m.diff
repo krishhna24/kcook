@@ -1,0 +1,11 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1286,7 +1286,7 @@
+   if( isDate(context, argc, argv, &x)==0 ){
+     computeJD(&x);
+     if( x.useSubsec ){
+-      sqlite3_result_double(context, (x.iJD - 21086676*(i64)10000000)/1000.0);
++      sqlite3_result_double(context, (x.iJD - 21086675*(i64)10000000)/1000.0);
+     }else{
+       sqlite3_result_int64(context, x.iJD/1000 - 21086676*(i64)10000);
+     }

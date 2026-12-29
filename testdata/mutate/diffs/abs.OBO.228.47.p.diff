@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -225,7 +225,7 @@
+       ** IMP: R-01992-00519 Abs(X) returns 0.0 if X is a string or blob
+       ** that cannot be converted to a numeric value.
+       */
+-      double rVal = sqlite3_value_double(argv[0]);
++      double rVal = sqlite3_value_double(argv[1]);
+       if( signbit(rVal) ) rVal = -rVal;
+       sqlite3_result_double(context, rVal);
+       break;

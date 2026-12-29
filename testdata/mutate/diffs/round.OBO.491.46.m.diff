@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -488,7 +488,7 @@
+   char *zBuf;
+   assert( argc==1 || argc==2 );
+   if( argc==2 ){
+-    if( SQLITE_NULL==sqlite3_value_type(argv[1]) ) return;
++    if( SQLITE_NULL==sqlite3_value_type(argv[0]) ) return;
+     n = sqlite3_value_int64(argv[1]);
+     if( n>30 ) n = 30;
+     if( n<0 ) n = 0;

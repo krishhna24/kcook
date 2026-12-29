@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -433,7 +433,7 @@
+   if( p0type!=SQLITE_BLOB ){
+     if( p1>=8 ){
+       /* Skip 8 characters at a time while all 8 bytes are in 0x01..0x7f */
+-      const unsigned char *zEnd = z + sqlite3_value_bytes(argv[0]);
++      const unsigned char *zEnd = z + sqlite3_value_bytes(argv[1]);
+       while( p1>=8 && zEnd-z>=8 ){
+         u64 word;
+         memcpy(&word, z, sizeof(word));

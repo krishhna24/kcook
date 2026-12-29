@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -555,7 +555,7 @@
+     z1 = contextMalloc(context, ((i64)n)+1);
+     if( z1 ){
+       for(i=0; i<n; i++){
+-        z1[i] = (char)sqlite3Toupper(z2[i]);
++        z1[i-1] = (char)sqlite3Toupper(z2[i]);
+       }
+       sqlite3_result_text(context, z1, n, sqlite3_free);
+     }

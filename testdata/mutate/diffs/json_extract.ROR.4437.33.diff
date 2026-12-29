@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4434,7 +4434,7 @@
+         }else{
+           jsonReturnFromBlob(p, j, ctx, 0);
+           if( (flags & (JSON_SQL|JSON_BLOB))==0
+-           && (p->aBlob[j]&0x0f)>=JSONB_ARRAY
++           && (p->aBlob[j]&0x0f)>JSONB_ARRAY
+           ){
+             sqlite3_result_subtype(ctx, JSON_SUBTYPE);
+           }

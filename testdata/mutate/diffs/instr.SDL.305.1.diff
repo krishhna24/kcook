@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -302,7 +302,6 @@
+   sqlite3_result_int(context, N);
+ endInstr:
+   sqlite3_value_free(pC1);
+-  sqlite3_value_free(pC2);
+   return;
+ endInstrOOM:
+   sqlite3_result_error_nomem(context);

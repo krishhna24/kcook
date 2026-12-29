@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1404,7 +1404,6 @@
+       *(z++) = hexdigits[(c>>4)&0xf];
+       *(z++) = hexdigits[c&0xf];
+     }
+-    *z = 0;
+     sqlite3_result_text64(context, zHex, (u64)(z-zHex),
+                           sqlite3_free, SQLITE_UTF8_ZT);
+   }

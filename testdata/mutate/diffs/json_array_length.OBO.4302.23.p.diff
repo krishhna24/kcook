@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4299,7 +4299,7 @@
+   sqlite3_value **argv
+ ){
+   JsonParse *p;          /* The parse */
+-  sqlite3_int64 cnt = 0;
++  sqlite3_int64 cnt = 1;
+   u32 i;
+   u8 eErr = 0;
+ 

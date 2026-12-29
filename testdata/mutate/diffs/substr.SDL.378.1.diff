@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -375,7 +375,6 @@
+       ** as an SQL NULL. So set z to point to some non-NULL location here. */
+       z = (const unsigned char*)"";
+     }else{
+-      z = sqlite3_value_blob(argv[0]);
+       if( z==0 ) return;
+     }
+     assert( len==sqlite3_value_bytes(argv[0]) );

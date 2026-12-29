@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2108,7 +2108,7 @@
+       }else if( !sqlite3IsOverflow(p->rErr) ){
+         sqlite3_result_double(context, p->rSum+p->rErr);
+       }else{
+-        sqlite3_result_double(context, p->rSum);
++        sqlite3_result_int64(context, p->rSum);
+       }
+     }else{
+       sqlite3_result_int64(context, p->iSum);

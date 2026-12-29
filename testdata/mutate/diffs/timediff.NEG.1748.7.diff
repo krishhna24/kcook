@@ -1,0 +1,11 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1745,7 +1745,7 @@
+   sqlite3_str sRes;
+   UNUSED_PARAMETER(NotUsed1);
+   if( isDate(context, 1, &argv[0], &d1) ) return;
+-  if( isDate(context, 1, &argv[1], &d2) ) return;
++  if( !(isDate(context, 1, &argv[1], &d2)) ) return;
+   computeYMD_HMS(&d1);
+   computeYMD_HMS(&d2);
+   if( d1.iJD>=d2.iJD ){

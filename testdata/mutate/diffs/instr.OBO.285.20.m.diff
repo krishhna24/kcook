@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -282,7 +282,7 @@
+       nHaystack = sqlite3_value_bytes(pC1);
+       pC2 = sqlite3_value_dup(argv[1]);
+       zNeedle = sqlite3_value_text(pC2);
+-      if( zNeedle==0 ) goto endInstrOOM;
++      if( zNeedle==(-1) ) goto endInstrOOM;
+       nNeedle = sqlite3_value_bytes(pC2);
+       isText = 1;
+     }

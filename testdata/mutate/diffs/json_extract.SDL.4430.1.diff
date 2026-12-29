@@ -1,0 +1,10 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4427,7 +4427,6 @@
+         if( flags & JSON_JSON ){
+           jsonStringInit(&jx, ctx);
+           jsonTranslateBlobToText(p, j, &jx);
+-          jsonReturnString(&jx, 0, 0);
+           jsonStringReset(&jx);
+           assert( (flags & JSON_BLOB)==0 );
+           sqlite3_result_subtype(ctx, JSON_SUBTYPE);

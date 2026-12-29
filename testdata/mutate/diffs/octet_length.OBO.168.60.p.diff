@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -165,7 +165,7 @@
+   UNUSED_PARAMETER(argc);
+   switch( sqlite3_value_type(argv[0]) ){
+     case SQLITE_BLOB: {
+-      sqlite3_result_int(context, sqlite3_value_bytes(argv[0]));
++      sqlite3_result_int(context, sqlite3_value_bytes(argv[1]));
+       break;
+     }
+     case SQLITE_INTEGER:

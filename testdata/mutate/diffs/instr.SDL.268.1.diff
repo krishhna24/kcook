@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -265,7 +265,6 @@
+   typeNeedle = sqlite3_value_type(argv[1]);
+   if( typeHaystack==SQLITE_NULL || typeNeedle==SQLITE_NULL ) return;
+   nHaystack = sqlite3_value_bytes(argv[0]);
+-  nNeedle = sqlite3_value_bytes(argv[1]);
+   if( nNeedle>0 ){
+     if( typeHaystack==SQLITE_BLOB && typeNeedle==SQLITE_BLOB ){
+       zHaystack = sqlite3_value_blob(argv[0]);

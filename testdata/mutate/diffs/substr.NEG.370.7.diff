@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -367,7 +367,7 @@
+   assert( argc==3 || argc==2 );
+   p0type = sqlite3_value_type(argv[0]);
+   p1 = sqlite3_value_int64(argv[1]);
+-  if( p0type==SQLITE_BLOB ){
++  if( !(p0type==SQLITE_BLOB) ){
+     len = sqlite3_value_bytes(argv[0]);
+     if( len==0){
+       /* sqlite3_value_blob() returns a NULL pointer for a zero-length blob.

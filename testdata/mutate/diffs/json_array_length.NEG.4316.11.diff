@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4313,7 +4313,7 @@
+     }
+     i = jsonLookupStep(p, 0, zPath[0]=='$' ? zPath+1 : "@", 0);
+     if( JSON_LOOKUP_ISERROR(i) ){
+-      if( i==JSON_LOOKUP_NOTFOUND ){
++      if( !(i==JSON_LOOKUP_NOTFOUND) ){
+         /* no-op */
+       }else{
+         jsonBadPathError(ctx, zPath, i);

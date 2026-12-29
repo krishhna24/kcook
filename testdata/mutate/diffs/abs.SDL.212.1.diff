@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -209,7 +209,6 @@
+           sqlite3_result_error(context, "integer overflow", -1);
+           return;
+         }
+-        iVal = -iVal;
+       }
+       sqlite3_result_int64(context, iVal);
+       break;

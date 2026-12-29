@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2416,7 +2416,7 @@
+ #ifndef SQLITE_OMIT_WINDOWFUNC
+ static void groupConcatValue(sqlite3_context *context){
+   GroupConcatCtx *pGCC
+-    = (GroupConcatCtx*)sqlite3_aggregate_context(context, 0);
++    = (GroupConcatCtx*)sqlite3_aggregate_context(context, 1);
+   if( pGCC && pGCC->nAccum>0 ){
+     sqlite3_result_str(context, &pGCC->str, SQLITE_COPY);
+   }

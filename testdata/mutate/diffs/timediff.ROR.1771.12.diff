@@ -1,0 +1,11 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1768,7 +1768,7 @@
+     }
+     while( d1.iJD<d2.iJD ){
+       M--;
+-      if( M<0 ){
++      if( M<=0 ){
+         M = 11;
+         Y--;
+       }

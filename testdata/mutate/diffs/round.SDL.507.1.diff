@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -504,7 +504,6 @@
+   }else{
+     zBuf = sqlite3_mprintf("%#!.*f",(int)n,r);
+     if( zBuf==0 ){
+-      sqlite3_result_error_nomem(context);
+       return;
+     }
+     sqlite3AtoF(zBuf, &r);

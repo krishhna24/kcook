@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -297,7 +297,7 @@
+         zHaystack++;
+       }while( isText && (zHaystack[0]&0xc0)==0x80 );
+     }
+-    if( nNeedle>nHaystack ) N = 0;
++    if( nNeedle>=nHaystack ) N = 0;
+   }
+   sqlite3_result_int(context, N);
+ endInstr:

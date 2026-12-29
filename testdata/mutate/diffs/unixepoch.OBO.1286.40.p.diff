@@ -1,0 +1,11 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1283,7 +1283,7 @@
+   sqlite3_value **argv
+ ){
+   DateTime x;
+-  if( isDate(context, argc, argv, &x)==0 ){
++  if( isDate(context, argc, argv, &x)==1 ){
+     computeJD(&x);
+     if( x.useSubsec ){
+       sqlite3_result_double(context, (x.iJD - 21086676*(i64)10000000)/1000.0);

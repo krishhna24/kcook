@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1697,7 +1697,7 @@
+       sqlite3_free(azChar);
+     }
+   }
+-  sqlite3_result_text(context, (char*)zIn, nIn, SQLITE_TRANSIENT);
++  sqlite3_result_text(context, (char*)zIn, nIn, SQLITE_STATIC);
+ }
+ 
+ /* The core implementation of the CONCAT(...) and CONCAT_WS(SEP,...)

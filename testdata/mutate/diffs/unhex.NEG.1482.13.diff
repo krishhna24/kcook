@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1479,7 +1479,7 @@
+         assert( zHex<=zEnd );
+         if( !strContainsChar(zPass, nPass, ch) ) goto unhex_null;
+         c = *zHex;
+-        if( c==0x00 ) goto unhex_done;
++        if( !(c==0x00) ) goto unhex_done;
+       }
+       zHex++;
+       assert( *zEnd==0x00 );

@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -502,7 +502,6 @@
+   if( r<-4503599627370496.0 || r>+4503599627370496.0 ){
+     /* The value has no fractional part so there is nothing to round */
+   }else{
+-    zBuf = sqlite3_mprintf("%#!.*f",(int)n,r);
+     if( zBuf==0 ){
+       sqlite3_result_error_nomem(context);
+       return;

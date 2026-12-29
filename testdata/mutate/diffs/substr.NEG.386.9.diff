@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -383,7 +383,7 @@
+     z = sqlite3_value_text(argv[0]);
+     if( z==0 ) return;
+     len = 0;
+-    if( p1<0 ){
++    if( !(p1<0) ){
+       for(z2=z; *z2; len++){
+         SQLITE_SKIP_UTF8(z2);
+       }

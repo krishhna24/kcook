@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4402,7 +4402,7 @@
+       jsonStringInit(&jx, ctx);
+       if( sqlite3_value_type(argv[i])==SQLITE_INTEGER ){
+         jsonAppendRawNZ(&jx, "[", 1);
+-        if( zPath[0]=='-' ) jsonAppendRawNZ(&jx,"#",1);
++        if( zPath[0]=='-' ) ;
+         jsonAppendRaw(&jx, zPath, nPath);
+         jsonAppendRawNZ(&jx, "]", 2);
+       }else if( jsonAllAlphanum(zPath, nPath) ){

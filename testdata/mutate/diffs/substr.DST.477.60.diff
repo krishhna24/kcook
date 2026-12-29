@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -474,7 +474,7 @@
+       p2 = len-p1;
+       assert( p2>0 );
+     }
+-    sqlite3_result_blob64(context, (char*)&z[p1], (u64)p2, SQLITE_TRANSIENT);
++    sqlite3_result_blob64(context, (char*)&z[p1], (u64)p2, SQLITE_STATIC);
+   }
+ }
+ 

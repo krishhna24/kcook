@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2122,7 +2122,7 @@
+     double r;
+     if( p->approx ){
+       r = p->rSum;
+-      if( !sqlite3IsOverflow(p->rErr) ) r += p->rErr;
++      if( !sqlite3IsOverflow(p->rErr) ) ;
+     }else{
+       r = (double)(p->iSum);
+     }

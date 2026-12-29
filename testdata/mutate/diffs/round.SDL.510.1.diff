@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -507,7 +507,6 @@
+       sqlite3_result_error_nomem(context);
+       return;
+     }
+-    sqlite3AtoF(zBuf, &r);
+     sqlite3_free(zBuf);
+   }
+   sqlite3_result_double(context, r);

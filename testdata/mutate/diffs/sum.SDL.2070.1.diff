@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2067,7 +2067,6 @@
+   ** to initialize it */
+   if( ALWAYS(p) && type!=SQLITE_NULL ){
+     assert( p->cnt>0 );
+-    p->cnt--;
+     if( !p->approx ){
+       i64 x = p->iSum;
+       if( sqlite3SubInt64(&x, sqlite3_value_int64(argv[0]))==0 ){

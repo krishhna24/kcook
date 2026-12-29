@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4455,7 +4455,7 @@
+       goto json_extract_error;
+     }
+   }
+-  if( argc>2 ){
++  if( argc>=2 ){
+     jsonAppendChar(&jx, ']');
+     jsonReturnString(&jx, 0, 0);
+     if( (flags & JSON_BLOB)==0 ){

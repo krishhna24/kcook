@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1477,7 +1477,7 @@
+       while( !sqlite3Isxdigit(c) ){
+         u32 ch = Utf8Read(zHex);
+         assert( zHex<=zEnd );
+-        if( !strContainsChar(zPass, nPass, ch) ) goto unhex_null;
++        if( !(!strContainsChar(zPass, nPass, ch)) ) goto unhex_null;
+         c = *zHex;
+         if( c==0x00 ) goto unhex_done;
+       }

@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2016,7 +2016,7 @@
+         if( sqlite3AddInt64(&x, sqlite3_value_int64(argv[0]))==0 ){
+           p->iSum = x;
+         }else{
+-          i64 iVal = sqlite3_value_int64(argv[0]);
++          i64 iVal = sqlite3_value_int64(argv[1]);
+           p->ovrfl = 1;
+           kahanBabuskaNeumaierInit(p, p->iSum);
+           p->approx = 1;

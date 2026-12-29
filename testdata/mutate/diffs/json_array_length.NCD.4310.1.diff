@@ -1,0 +1,13 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4307,10 +4307,6 @@
+   if( p==0 ) return;
+   if( argc==2 ){
+     const char *zPath = (const char*)sqlite3_value_text(argv[1]);
+-    if( zPath==0 ){
+-      jsonParseFree(p);
+-      return;
+-    }
+     i = jsonLookupStep(p, 0, zPath[0]=='$' ? zPath+1 : "@", 0);
+     if( JSON_LOOKUP_ISERROR(i) ){
+       if( i==JSON_LOOKUP_NOTFOUND ){

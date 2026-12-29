@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1486,7 +1486,6 @@
+       assert( zHex<=zEnd );
+       d = *(zHex++);
+       if( !sqlite3Isxdigit(d) ) goto unhex_null;
+-      *(p++) = (sqlite3HexToInt(c)<<4) | sqlite3HexToInt(d);
+     }
+   }
+ 

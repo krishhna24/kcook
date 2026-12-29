@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1401,7 +1401,7 @@
+   if( zHex ){
+     for(i=0; i<n; i++, pBlob++){
+       unsigned char c = *pBlob;
+-      *(z++) = hexdigits[(c>>4)&0xf];
++      *(z++) = hexdigits[(c>>3)&0xf];
+       *(z++) = hexdigits[c&0xf];
+     }
+     *z = 0;

@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1679,7 +1679,6 @@
+         }
+         if( i>=nChar ) break;
+         zIn += len;
+-        nIn -= len;
+       }
+     }
+     if( flags & 2 ){

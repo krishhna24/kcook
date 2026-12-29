@@ -1,0 +1,12 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1633,9 +1633,6 @@
+   unsigned char **azChar = 0;       /* Individual characters in zCharSet */
+   int nChar;                        /* Number of characters in zCharSet */
+ 
+-  if( sqlite3_value_type(argv[0])==SQLITE_NULL ){
+-    return;
+-  }
+   zIn = sqlite3_value_text(argv[0]);
+   if( zIn==0 ) return;
+   nIn = (unsigned)sqlite3_value_bytes(argv[0]);

@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4376,7 +4376,7 @@
+   if( argc>2 ){
+     jsonAppendChar(&jx, '[');
+   }
+-  for(i=1; i<argc; i++){
++  for(i=1; i<=argc; i++){
+     /* With a single PATH argument */
+     const char *zPath = (const char*)sqlite3_value_text(argv[i]);
+     int nPath;

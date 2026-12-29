@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -462,7 +462,7 @@
+       }else if( z2[0]==0 ){
+         break;
+       }else{
+-        do{ z2++; }while( (z2[0]&0xc0)==0x80 );
++        do{  }while( (z2[0]&0xc0)==0x80 );
+       }
+     }
+     sqlite3_result_text64(context, (char*)z, z2-z, SQLITE_TRANSIENT,

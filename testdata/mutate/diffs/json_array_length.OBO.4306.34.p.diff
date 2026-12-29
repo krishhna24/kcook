@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4303,7 +4303,7 @@
+   u32 i;
+   u8 eErr = 0;
+ 
+-  p = jsonParseFuncArg(ctx, argv[0], 0);
++  p = jsonParseFuncArg(ctx, argv[1], 0);
+   if( p==0 ) return;
+   if( argc==2 ){
+     const char *zPath = (const char*)sqlite3_value_text(argv[1]);

@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2308,7 +2308,6 @@
+       }
+ #ifndef SQLITE_OMIT_WINDOWFUNC
+       else{
+-        pGCC->nFirstSepLength = 1;
+       }
+ #endif
+     }else if( !firstTerm ){

@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2369,7 +2369,7 @@
+   pGCC = (GroupConcatCtx*)sqlite3_aggregate_context(context, sizeof(*pGCC));
+   /* pGCC is always non-NULL since groupConcatStep() will have always
+   ** run first to initialize it */
+-  if( ALWAYS(pGCC) ){
++  if( !(ALWAYS(pGCC)) ){
+     int nVS;  /* Number of characters to remove */
+     /* Must call sqlite3_value_text() to convert the argument into text prior
+     ** to invoking sqlite3_value_bytes(), in case the text encoding is UTF16 */

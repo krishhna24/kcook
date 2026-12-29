@@ -1,0 +1,11 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1751,7 +1751,7 @@
+   if( d1.iJD>=d2.iJD ){
+     sign = '+';
+     Y = d1.Y - d2.Y;
+-    if( Y ){
++    if( !(Y) ){
+       d2.Y = d1.Y;
+       d2.validJD = 0;
+       computeJD(&d2);

@@ -1,0 +1,11 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1753,7 +1753,7 @@
+     Y = d1.Y - d2.Y;
+     if( Y ){
+       d2.Y = d1.Y;
+-      d2.validJD = 0;
++      d2.validJD = 1;
+       computeJD(&d2);
+     }
+     M = d1.M - d2.M;

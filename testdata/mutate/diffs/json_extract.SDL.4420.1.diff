@@ -1,0 +1,10 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4417,7 +4417,6 @@
+       }
+       jsonStringTerminate(&jx);
+       j = jsonLookupStep(p, 0, jx.zBuf, 0);
+-      jsonStringReset(&jx);
+     }else{
+       jsonBadPathError(ctx, zPath, 0);
+       goto json_extract_error;

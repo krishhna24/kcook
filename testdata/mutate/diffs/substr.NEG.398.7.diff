@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -395,7 +395,7 @@
+   }else{
+     p2 = LARGEST_INT64;
+   }
+-  if( p1==0 ){
++  if( !(p1==0) ){
+ #ifdef SQLITE_SUBSTR_COMPATIBILITY
+     /* If SUBSTR_COMPATIBILITY is defined then substr(X,0,N) work the same as
+     ** as substr(X,1,N) - it returns the first N characters of X.  This

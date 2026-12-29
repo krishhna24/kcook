@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2026,7 +2026,7 @@
+       }
+     }else{
+       if( type==SQLITE_INTEGER ){
+-        i64 iVal = sqlite3_value_int64(argv[0]);
++        i64 iVal = sqlite3_value_int64(argv[1]);
+         kahanBabuskaNeumaierStepInt64(p, iVal);
+         if( p->ovrfl ) p->iSum = (i64)((u64)p->iSum + (u64)iVal);
+       }else{

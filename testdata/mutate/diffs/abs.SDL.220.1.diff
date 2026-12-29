@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -217,7 +217,6 @@
+     case SQLITE_NULL: {
+       /* IMP: R-37434-19929 Abs(X) returns NULL if X is NULL. */
+       sqlite3_result_null(context);
+-      break;
+     }
+     default: {
+       /* Because sqlite3_value_double() returns 0.0 if the argument is not

@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2346,7 +2346,7 @@
+     }
+ #ifndef SQLITE_OMIT_WINDOWFUNC
+     else{
+-      pGCC->nFirstSepLength = sqlite3_value_bytes(argv[1]);
++      pGCC->nFirstSepLength = sqlite3_value_bytes(argv[2]);
+     }
+     pGCC->nAccum += 1;
+ #endif

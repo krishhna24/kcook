@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1547,7 +1547,7 @@
+   assert( argc==3 );
+   UNUSED_PARAMETER(argc);
+   zStr = sqlite3_value_text(argv[0]);
+-  if( zStr==0 ) return;
++  if( !(zStr==0) ) return;
+   nStr = sqlite3_value_bytes(argv[0]);
+   assert( zStr==sqlite3_value_text(argv[0]) );  /* No encoding change */
+   zPattern = sqlite3_value_text(argv[1]);

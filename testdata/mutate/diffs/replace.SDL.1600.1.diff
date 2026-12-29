@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1597,7 +1597,6 @@
+           zOut = sqlite3Realloc(zOut, (int)nOut + (nOut - nStr - 1));
+           if( zOut==0 ){
+             sqlite3_result_error_nomem(context);
+-            sqlite3_free(zOld);
+             return;
+           }
+         }

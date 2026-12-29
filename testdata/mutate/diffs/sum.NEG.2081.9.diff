@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2078,7 +2078,7 @@
+       p->approx = 1;
+       kahanBabuskaNeumaierInit(p, p->iSum);
+     }
+-    if( type==SQLITE_INTEGER ){
++    if( !(type==SQLITE_INTEGER) ){
+       i64 iVal = sqlite3_value_int64(argv[0]);
+       if( iVal!=SMALLEST_INT64 ){
+         kahanBabuskaNeumaierStepInt64(p, -iVal);

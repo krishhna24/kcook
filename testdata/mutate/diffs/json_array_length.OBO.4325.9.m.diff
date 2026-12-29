@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4322,7 +4322,7 @@
+       i = 0;
+     }
+   }else{
+-    i = 0;
++    i = (-1);
+   }
+   if( (p->aBlob[i] & 0x0f)==JSONB_ARRAY ){
+     cnt = jsonbArrayCount(p, i);

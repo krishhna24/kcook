@@ -1,0 +1,11 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2004,7 +2004,7 @@
+   UNUSED_PARAMETER(argc);
+   p = sqlite3_aggregate_context(context, sizeof(*p));
+   type = sqlite3_value_numeric_type(argv[0]);
+-  if( p && type!=SQLITE_NULL ){
++  if( !(p && type!=SQLITE_NULL) ){
+     p->cnt++;
+     if( p->approx==0 ){
+       if( type!=SQLITE_INTEGER ){

@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1395,7 +1395,6 @@
+   assert( argc==1 );
+   UNUSED_PARAMETER(argc);
+   pBlob = sqlite3_value_blob(argv[0]);
+-  n = sqlite3_value_bytes(argv[0]);
+   assert( pBlob==sqlite3_value_blob(argv[0]) );  /* No encoding change */
+   z = zHex = contextMalloc(context, ((i64)n)*2 + 1);
+   if( zHex ){

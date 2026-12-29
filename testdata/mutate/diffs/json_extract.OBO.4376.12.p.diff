@@ -1,0 +1,11 @@
+--- a/src/json.c
++++ b/src/json.c
+@@ -4373,7 +4373,7 @@
+   if( p==0 ) return;
+   flags = SQLITE_PTR_TO_INT(sqlite3_user_data(ctx));
+   jsonStringInit(&jx, ctx);
+-  if( argc>2 ){
++  if( argc>3 ){
+     jsonAppendChar(&jx, '[');
+   }
+   for(i=1; i<argc; i++){

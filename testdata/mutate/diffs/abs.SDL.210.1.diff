@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -207,7 +207,6 @@
+           ** then abs(X) throws an integer overflow error since there is no
+           ** equivalent positive 64-bit two complement value. */
+           sqlite3_result_error(context, "integer overflow", -1);
+-          return;
+         }
+         iVal = -iVal;
+       }

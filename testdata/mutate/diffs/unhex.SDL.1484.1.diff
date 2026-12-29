@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1481,7 +1481,6 @@
+         c = *zHex;
+         if( c==0x00 ) goto unhex_done;
+       }
+-      zHex++;
+       assert( *zEnd==0x00 );
+       assert( zHex<=zEnd );
+       d = *(zHex++);

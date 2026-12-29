@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1604,7 +1604,6 @@
+       }
+       memcpy(&zOut[j], zRep, nRep);
+       j += nRep;
+-      i += nPattern-1;
+     }
+   }
+   assert( j+nStr-i+1<=nOut );

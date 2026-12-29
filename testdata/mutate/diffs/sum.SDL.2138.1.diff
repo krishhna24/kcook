@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -2135,7 +2135,6 @@
+   p = sqlite3_aggregate_context(context, 0);
+   if( p ){
+     if( p->approx ){
+-      r = p->rSum;
+       if( !sqlite3IsOverflow(p->rErr) ) r += p->rErr;
+     }else{
+       r = (double)(p->iSum);

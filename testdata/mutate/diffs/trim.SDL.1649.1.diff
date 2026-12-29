@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1646,7 +1646,6 @@
+     nChar = 1;
+     aLen = (unsigned*)lenOne;
+     azChar = (unsigned char **)azOne;
+-    zCharSet = 0;
+   }else if( (zCharSet = sqlite3_value_text(argv[1]))==0 ){
+     return;
+   }else{

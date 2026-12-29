@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1492,7 +1492,6 @@
+ 
+  unhex_done:
+   sqlite3_result_blob(pCtx, pBlob, (p - pBlob), sqlite3_free);
+-  return;
+ 
+  unhex_null:
+   sqlite3_free(pBlob);

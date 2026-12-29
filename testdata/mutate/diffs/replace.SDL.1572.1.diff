@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1569,7 +1569,6 @@
+   assert( zRep==sqlite3_value_text(argv[2]) );
+   nOut = nStr + 1;
+   assert( nOut<SQLITE_MAX_LENGTH );
+-  zOut = contextMalloc(context, nOut);
+   if( zOut==0 ){
+     return;
+   }

@@ -1,0 +1,10 @@
+--- a/src/func.c
++++ b/src/func.c
+@@ -1564,7 +1564,6 @@
+   nPattern = sqlite3_value_bytes(argv[1]);
+   assert( zPattern==sqlite3_value_text(argv[1]) );  /* No encoding change */
+   zRep = sqlite3_value_text(argv[2]);
+-  if( zRep==0 ) return;
+   nRep = sqlite3_value_bytes(argv[2]);
+   assert( zRep==sqlite3_value_text(argv[2]) );
+   nOut = nStr + 1;

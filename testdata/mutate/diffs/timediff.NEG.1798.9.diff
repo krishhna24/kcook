@@ -1,0 +1,11 @@
+--- a/src/date.c
++++ b/src/date.c
+@@ -1795,7 +1795,7 @@
+       Y--;
+       M += 12;
+     }
+-    if( M!=0 ){
++    if( !(M!=0) ){
+       d2.M = d1.M;
+       d2.validJD = 0;
+       computeJD(&d2);
