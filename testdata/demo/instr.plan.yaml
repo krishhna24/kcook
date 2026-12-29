@@ -1,0 +1,33 @@
+# Scripted reply for `kcook plan` in the demo (make demo): one plan, for the
+# first strategy (reuse-sibling). Played by --provider fake --script.
+title: masked instr() — one hand-written plan
+notice: |
+  This plan was written by hand for the kcook demo; no model produced it.
+  kcook scores it against the index exactly as it would score a model's plan.
+replies:
+  - label: "plan (strategy reuse-sibling), hand-written"
+    content: |
+      {
+        "strategy": "reuse-sibling",
+        "summary": "Add instrFunc to src/func.c next to the other string built-ins and register it in aBuiltinFunc with FUNCTION, as its siblings are. Compare bytes for two BLOBs and characters otherwise, scanning the haystack one UTF-8 character at a time.",
+        "units": [
+          {
+            "file": "src/func.c",
+            "symbol": "instrFunc",
+            "kind": "new",
+            "signature": "static void instrFunc(sqlite3_context *context, int argc, sqlite3_value **argv)",
+            "description": "instr(X,Y): 1-based position of the first Y in X, 0 if absent, NULL if either is NULL; bytes for two BLOBs, characters otherwise.",
+            "steps": [
+              "return NULL when either argument is NULL",
+              "take both as BLOBs when both are BLOBs, else as text (duplicating a mixed pair so both are text)",
+              "scan the haystack, advancing one UTF-8 character per step for text, until the needle matches",
+              "return the position with sqlite3_result_int; report OOM with sqlite3_result_error_nomem"
+            ],
+            "referenced_symbols": ["sqlite3_context", "sqlite3_value", "sqlite3_value_type", "sqlite3_value_bytes",
+              "sqlite3_value_blob", "sqlite3_value_text", "sqlite3_value_dup", "sqlite3_value_free",
+              "sqlite3_result_int", "sqlite3_result_error_nomem", "memcmp", "UNUSED_PARAMETER", "SQLITE_NULL", "SQLITE_BLOB"],
+            "guards": [],
+            "registration": {"table": "aBuiltinFunc", "line": "FUNCTION(instr, 2, 0, 0, instrFunc ),"}
+          }
+        ]
+      }

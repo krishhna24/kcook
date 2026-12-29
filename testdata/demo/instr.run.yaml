@@ -1,0 +1,154 @@
+# Scripted replies for `kcook run` in the demo (make demo). Played in order
+# by --provider fake --script; see internal/llm/script.go for the format.
+title: masked instr() — one buggy attempt, then the upstream implementation
+notice: |
+  These replies were written by hand for the kcook demo; no model produced them.
+  Reply 1 is upstream instrFunc with one deliberate off-by-one (int N = 2;),
+  so the first candidate builds but fails L3, and the agent's repair round
+  receives reply 2: instrFunc exactly as SQLite 3.55.0 ships it (src/func.c,
+  public domain). The demo shows the pipeline, not a model's ability.
+replies:
+  - label: "attempt 1: upstream instrFunc with a deliberate off-by-one (int N = 2;)"
+    content: |
+      ```c callback
+      static void instrFunc(
+        sqlite3_context *context,
+        int argc,
+        sqlite3_value **argv
+      ){
+        const unsigned char *zHaystack;
+        const unsigned char *zNeedle;
+        int nHaystack;
+        int nNeedle;
+        int typeHaystack, typeNeedle;
+        int N = 2;
+        int isText;
+        unsigned char firstChar;
+        sqlite3_value *pC1 = 0;
+        sqlite3_value *pC2 = 0;
+
+        UNUSED_PARAMETER(argc);
+        typeHaystack = sqlite3_value_type(argv[0]);
+        typeNeedle = sqlite3_value_type(argv[1]);
+        if( typeHaystack==SQLITE_NULL || typeNeedle==SQLITE_NULL ) return;
+        nHaystack = sqlite3_value_bytes(argv[0]);
+        nNeedle = sqlite3_value_bytes(argv[1]);
+        if( nNeedle>0 ){
+          if( typeHaystack==SQLITE_BLOB && typeNeedle==SQLITE_BLOB ){
+            zHaystack = sqlite3_value_blob(argv[0]);
+            zNeedle = sqlite3_value_blob(argv[1]);
+            isText = 0;
+          }else if( typeHaystack!=SQLITE_BLOB && typeNeedle!=SQLITE_BLOB ){
+            zHaystack = sqlite3_value_text(argv[0]);
+            zNeedle = sqlite3_value_text(argv[1]);
+            isText = 1;
+          }else{
+            pC1 = sqlite3_value_dup(argv[0]);
+            zHaystack = sqlite3_value_text(pC1);
+            if( zHaystack==0 ) goto endInstrOOM;
+            nHaystack = sqlite3_value_bytes(pC1);
+            pC2 = sqlite3_value_dup(argv[1]);
+            zNeedle = sqlite3_value_text(pC2);
+            if( zNeedle==0 ) goto endInstrOOM;
+            nNeedle = sqlite3_value_bytes(pC2);
+            isText = 1;
+          }
+          if( zNeedle==0 || (nHaystack && zHaystack==0) ) goto endInstrOOM;
+          firstChar = zNeedle[0];
+          while( nNeedle<=nHaystack
+             && (zHaystack[0]!=firstChar || memcmp(zHaystack, zNeedle, nNeedle)!=0)
+          ){
+            N++;
+            do{
+              nHaystack--;
+              zHaystack++;
+            }while( isText && (zHaystack[0]&0xc0)==0x80 );
+          }
+          if( nNeedle>nHaystack ) N = 0;
+        }
+        sqlite3_result_int(context, N);
+      endInstr:
+        sqlite3_value_free(pC1);
+        sqlite3_value_free(pC2);
+        return;
+      endInstrOOM:
+        sqlite3_result_error_nomem(context);
+        goto endInstr;
+      }
+      ```
+      ```c registration
+      FUNCTION(instr,              2, 0, 0, instrFunc        ),
+      ```
+    input_tokens: 0
+    output_tokens: 0
+  - label: "repair round 1: upstream instrFunc from SQLite 3.55.0 src/func.c, unchanged"
+    content: |
+      ```c callback
+      static void instrFunc(
+        sqlite3_context *context,
+        int argc,
+        sqlite3_value **argv
+      ){
+        const unsigned char *zHaystack;
+        const unsigned char *zNeedle;
+        int nHaystack;
+        int nNeedle;
+        int typeHaystack, typeNeedle;
+        int N = 1;
+        int isText;
+        unsigned char firstChar;
+        sqlite3_value *pC1 = 0;
+        sqlite3_value *pC2 = 0;
+
+        UNUSED_PARAMETER(argc);
+        typeHaystack = sqlite3_value_type(argv[0]);
+        typeNeedle = sqlite3_value_type(argv[1]);
+        if( typeHaystack==SQLITE_NULL || typeNeedle==SQLITE_NULL ) return;
+        nHaystack = sqlite3_value_bytes(argv[0]);
+        nNeedle = sqlite3_value_bytes(argv[1]);
+        if( nNeedle>0 ){
+          if( typeHaystack==SQLITE_BLOB && typeNeedle==SQLITE_BLOB ){
+            zHaystack = sqlite3_value_blob(argv[0]);
+            zNeedle = sqlite3_value_blob(argv[1]);
+            isText = 0;
+          }else if( typeHaystack!=SQLITE_BLOB && typeNeedle!=SQLITE_BLOB ){
+            zHaystack = sqlite3_value_text(argv[0]);
+            zNeedle = sqlite3_value_text(argv[1]);
+            isText = 1;
+          }else{
+            pC1 = sqlite3_value_dup(argv[0]);
+            zHaystack = sqlite3_value_text(pC1);
+            if( zHaystack==0 ) goto endInstrOOM;
+            nHaystack = sqlite3_value_bytes(pC1);
+            pC2 = sqlite3_value_dup(argv[1]);
+            zNeedle = sqlite3_value_text(pC2);
+            if( zNeedle==0 ) goto endInstrOOM;
+            nNeedle = sqlite3_value_bytes(pC2);
+            isText = 1;
+          }
+          if( zNeedle==0 || (nHaystack && zHaystack==0) ) goto endInstrOOM;
+          firstChar = zNeedle[0];
+          while( nNeedle<=nHaystack
+             && (zHaystack[0]!=firstChar || memcmp(zHaystack, zNeedle, nNeedle)!=0)
+          ){
+            N++;
+            do{
+              nHaystack--;
+              zHaystack++;
+            }while( isText && (zHaystack[0]&0xc0)==0x80 );
+          }
+          if( nNeedle>nHaystack ) N = 0;
+        }
+        sqlite3_result_int(context, N);
+      endInstr:
+        sqlite3_value_free(pC1);
+        sqlite3_value_free(pC2);
+        return;
+      endInstrOOM:
+        sqlite3_result_error_nomem(context);
+        goto endInstr;
+      }
+      ```
+      ```c registration
+      FUNCTION(instr,              2, 0, 0, instrFunc        ),
+      ```
