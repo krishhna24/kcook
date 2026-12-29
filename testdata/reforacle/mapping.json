@@ -1,0 +1,530 @@
+{
+  "engine": "duckdb",
+  "engine_version": "v2.0.1 (also run against v1.5.6)",
+  "groups": {
+    "abs": ["abs"],
+    "sign": ["sign"],
+    "hex": ["hex"],
+    "upper": ["upper"],
+    "round": ["round"],
+    "unicode": ["unicode"],
+    "octet_length": ["octet_length"],
+    "count": ["count"],
+    "unixepoch": ["unixepoch"],
+    "julianday": ["julianday"],
+    "instr": ["instr"],
+    "char": ["char"],
+    "trim": ["trim", "ltrim", "rtrim"],
+    "replace": ["replace"],
+    "unhex": ["unhex"],
+    "concat": ["concat", "concat_ws"],
+    "min": ["min", "max"],
+    "log": ["ln", "log", "log10", "log2"],
+    "json_array_length": ["json_array_length"],
+    "json_type": ["json_type"],
+    "json_quote": ["json_quote"],
+    "json_patch": ["json_patch", "jsonb_patch"],
+    "json_group_array": ["json_group_array", "jsonb_group_array"],
+    "substr": ["substr", "substring"],
+    "group_concat": ["group_concat", "string_agg"],
+    "sum": ["sum", "total", "avg"],
+    "strftime": ["strftime"],
+    "timediff": ["timediff"],
+    "json_extract": ["json_extract"],
+    "json_object": ["json_object", "jsonb_object"],
+    "json_group_object": ["json_group_object", "jsonb_group_object"]
+  },
+  "strftime_specs": {
+    "%d": "%d", "%m": "%m", "%Y": "%Y", "%H": "%H", "%M": "%M", "%S": "%S",
+    "%j": "%j", "%w": "%w", "%u": "%u", "%W": "%W", "%U": "%U", "%V": "%V", "%G": "%G",
+    "%I": "%I", "%p": "%p", "%F": "%Y-%m-%d", "%T": "%H:%M:%S", "%R": "%H:%M",
+    "%f": "%S.%g", "%%": "%%"
+  },
+  "functions": {
+    "abs": {
+      "status": "rewrite",
+      "reason": "Same function for numbers. DuckDB will not bind a string literal to abs(), so numeric text is cast to DOUBLE (SQLite's abs('-7') is the real 7.0).",
+      "rules": [
+        {"args": ["number|null|expr"]},
+        {"args": ["numtext"], "template": "abs(CAST({0} AS DOUBLE))"},
+        {"args": ["text|blob"], "not_comparable": "SQLite turns non-numeric text and blobs into 0.0 by its own affinity rules; DuckDB has no implicit text or blob to number conversion (notes, abs row)"}
+      ]
+    },
+    "sign": {
+      "status": "rewrite",
+      "reason": "Same for numbers. SQLite gives NULL for text that is not losslessly numeric; TRY_CAST(... AS DOUBLE) does the same.",
+      "rules": [
+        {"args": ["number|null|expr"]},
+        {"args": ["text"], "template": "sign(TRY_CAST({0} AS DOUBLE))"},
+        {"args": ["blob"], "not_comparable": "SQLite sign() of a blob is NULL; DuckDB has no sign(BLOB) and no blob to number cast (notes, sign row)"}
+      ]
+    },
+    "hex": {
+      "status": "rewrite",
+      "reason": "SQLite hex() encodes the UTF-8 text of a number (hex(255) = '323535'); DuckDB hex(255) is 'FF', so numbers are cast to VARCHAR first.",
+      "rules": [
+        {"args": ["text|blob|null|expr"]},
+        {"args": ["int|real15"], "template": "hex(CAST({0} AS VARCHAR))"},
+        {"args": ["real"], "not_comparable": "SQLite renders this real with up to 17 significant digits or in exponent form, DuckDB with the shortest round-trip form, so the hexed text differs (notes Q2)"}
+      ],
+      "allow": [
+        {"id": "hex-null", "sql": "(?i)\\bhex\\(\\s*NULL\\s*\\)", "sqlite": ["''"], "ref": ["NULL"],
+         "reason": "SQLite hex(NULL) returns the empty string (NULL is treated as an empty blob); DuckDB hex(NULL) is NULL.",
+         "source": "notes, hex row [SQLite-run]; DuckDB v2.0.1 run"}
+      ]
+    },
+    "upper": {
+      "status": "rewrite",
+      "reason": "Same for text. Numbers are cast to VARCHAR (SQLite upper(12) = '12').",
+      "rules": [
+        {"args": ["text|null|expr"]},
+        {"args": ["int|real15"], "template": "upper(CAST({0} AS VARCHAR))"},
+        {"args": ["real|blob"], "not_comparable": "no common text form for this real or blob"}
+      ],
+      "allow": [
+        {"id": "upper-ascii-only", "sql": "(?i)\\bupper\\(\\s*'[^']*[^\\x00-\\x7F]",
+         "reason": "SQLite's built-in upper() only folds ASCII letters (no ICU); DuckDB applies full Unicode case mapping ('é' -> 'É').",
+         "source": "https://sqlite.org/lang_corefunc.html#upper; https://sqlite.org/quirks.html; notes, upper/lower row"}
+      ]
+    },
+    "round": {
+      "status": "rewrite",
+      "reason": "Same half-away-from-zero rounding. A negative precision is clamped to 0 (SQLite: 'If the Y argument is omitted or is negative, it is taken to be 0'); DuckDB would round to tens. Numeric text is cast to DOUBLE.",
+      "rules": [
+        {"arity": "2", "args": ["number|null|expr", "int"], "match": {"1": "^-"}, "template": "round({0}, 0)"},
+        {"arity": "2", "args": ["number|null|expr", "int"], "match": {"1": "^(3[1-9]|[4-9][0-9]|[1-9][0-9]{2,})$"}, "template": "round({0}, 30)"},
+        {"arity": "1-2", "args": ["number|null|expr", "int|null|expr"]},
+        {"arity": "1", "args": ["numtext"], "template": "round(CAST({0} AS DOUBLE))"},
+        {"arity": "2", "args": ["numtext", "int"], "match": {"1": "^[0-9]"}, "template": "round(CAST({0} AS DOUBLE), {1})"},
+        {"not_comparable": "SQLite reads non-numeric text with its own numeric-prefix rules; DuckDB has no equivalent"}
+      ],
+      "allow": [
+        {"id": "round-30-digits", "sql": "(?i)\\bround\\([^,]+,\\s*(3[0-9]|[4-9][0-9]|[1-9][0-9]{2,})\\s*\\)",
+         "reason": "At 30 digits the engines' last bit differs: SQLite rounds through its printf (round(1.5e-30, 30) is 1.0e-30, since the double 1.5e-30 is just below the half), DuckDB multiplies by 10^30 (2e-30, and 1.2e-30 gives 9.999999999999999e-31).",
+         "source": "sqlite3 3.55.0 and duckdb v2.0.1 runs, 2026-12-29"}
+      ]
+    },
+    "unicode": {
+      "status": "rewrite",
+      "reason": "Same for non-empty text.",
+      "rules": [
+        {"args": ["text|null|expr"]},
+        {"args": ["int"], "template": "unicode(CAST({0} AS VARCHAR))"},
+        {"not_comparable": "SQLite documents unicode() of a non-string as unspecified (https://sqlite.org/lang_corefunc.html#unicode)"}
+      ],
+      "allow": [
+        {"id": "unicode-empty", "sql": "(?i)\\bunicode\\(\\s*''\\s*\\)", "sqlite": ["NULL"], "ref": ["-1"],
+         "reason": "SQLite unicode('') is NULL; DuckDB unicode('') is -1.",
+         "source": "notes, unicode row [SQLite-run][doc][DuckDB-run]"}
+      ]
+    },
+    "octet_length": {
+      "status": "rewrite",
+      "reason": "DuckDB octet_length() takes BLOB only; strlen() counts UTF-8 bytes of VARCHAR. SQLite counts bytes of the text form of numbers (UTF-8 database assumed, as :memory: is).",
+      "rules": [
+        {"args": ["text"], "template": "strlen({0})"},
+        {"args": ["blob"]},
+        {"args": ["null"], "template": "octet_length(CAST(NULL AS BLOB))"},
+        {"args": ["int|real15"], "template": "strlen(CAST({0} AS VARCHAR))"},
+        {"not_comparable": "the argument's storage class is not known statically (or is a real without a common text form), and DuckDB needs a typed overload"}
+      ]
+    },
+    "count": {"status": "equivalent", "reason": "count(*) and count(X) agree, including as window functions."},
+    "unixepoch": {
+      "status": "rewrite",
+      "reason": "Restricted domain: an ISO-8601 literal (or digit-free garbage, NULL in both) through TRY_CAST(... AS TIMESTAMP) and epoch(), truncated to an integer as SQLite does; 'subsec' keeps the fraction. Everything else is not comparable, as the notes recommend for the date family.",
+      "rules": [
+        {"arity": "1", "args": ["text|null"], "match": {"0": "@iso_datetime|@no_digits"}, "template": "CAST(trunc(epoch(TRY_CAST({0} AS TIMESTAMP))) AS BIGINT)"},
+        {"arity": "2", "args": ["text", "text"], "match": {"0": "@iso_datetime|@no_digits", "1": "(?i)^subsec(ond)?$"}, "template": "epoch(TRY_CAST({0} AS TIMESTAMP))"},
+        {"not_comparable": "SQLite's date/time modifiers, numeric (Julian day) time values and non-ISO time strings have no DuckDB equivalent (notes Q3)"}
+      ]
+    },
+    "julianday": {
+      "status": "rewrite",
+      "reason": "Restricted domain: an ISO-8601 literal. DuckDB julian() counts Julian days from midnight, SQLite's julianday() from noon, so the result is shifted by exactly 0.5 (julian(TIMESTAMP '2000-01-01 12:00:00') = 2451545.5 vs julianday = 2451545.0, observed on v1.5.6 and v2.0.1).",
+      "rules": [
+        {"arity": "1", "args": ["text|null"], "match": {"0": "@iso_datetime|@no_digits"}, "template": "(julian(TRY_CAST({0} AS TIMESTAMP)) - 0.5)"},
+        {"not_comparable": "SQLite's date/time modifiers, numeric (Julian day) time values and non-ISO time strings have no DuckDB equivalent (notes Q3)"}
+      ]
+    },
+    "instr": {
+      "status": "rewrite",
+      "reason": "Same for text (1-based, character positions, instr('abc','') = 1). Integers are cast to VARCHAR as SQLite does.",
+      "rules": [
+        {"args": ["text|null|expr", "text|null|expr"]},
+        {"args": ["text|int|null", "text|int|null"], "template": "instr({each:CAST($ AS VARCHAR)})"},
+        {"not_comparable": "SQLite instr() on blobs counts bytes; DuckDB has no instr(BLOB, BLOB) (notes, instr row)"}
+      ]
+    },
+    "char": {
+      "status": "rewrite",
+      "reason": "char is a reserved type name in DuckDB and chr() takes one code point, so char(a, b) becomes concat(chr(a), chr(b)).",
+      "rules": [
+        {"arity": "0", "template": "CAST('' AS VARCHAR)"},
+        {"rest": "int|null|expr", "template": "concat({each:chr(CAST($ AS INTEGER))})"},
+        {"not_comparable": "SQLite char() of a real or text argument converts it to an integer by its own rules"}
+      ],
+      "allow": [
+        {"id": "char-null-arg", "sql": "(?i)\\bchar\\([^)]*\\bNULL\\b",
+         "reason": "SQLite char() treats a NULL argument as code point 0 and emits U+0000 (quote() then stops at the NUL); DuckDB chr(NULL) is NULL and concat() skips it.",
+         "source": "sqlite3 3.55.0 run: char(65, NULL, 66) quotes as 'A'"},
+        {"id": "char-out-of-range", "sql": "(?i)\\bchar\\(.*\\((-[0-9]+|111411[2-9]|[0-9]{8,})\\)", "ref": ["error:Invalid UTF8 Codepoint"],
+         "reason": "SQLite char() replaces a code point below 0 or above U+10FFFF with U+FFFD (src/func.c charFunc); DuckDB chr() raises an error.",
+         "source": "sqlite3 3.55.0 run: hex(char(-1)) is 'EFBFBD'"}
+      ]
+    },
+    "trim": {
+      "status": "rewrite",
+      "reason": "Same, with the second argument as a set of characters.",
+      "rules": [
+        {"arity": "1", "args": ["text"], "match": {"0": "[\\x{0009}-\\x{000D}\\x{0085}\\x{00A0}\\x{1680}\\x{2000}-\\x{200A}\\x{2028}\\x{2029}\\x{202F}\\x{205F}\\x{3000}]"},
+         "not_comparable": "SQLite's default trim set is the space character only; DuckDB also trims other Unicode whitespace such as NBSP (notes, trim row)"},
+        {"arity": "1-2", "args": ["text|null|expr", "text|null|expr"]},
+        {"arity": "1-2", "args": ["text|int|null", "text|int|null"], "template": "{name}({each:CAST($ AS VARCHAR)})"},
+        {"not_comparable": "no common text form for a real or blob argument"}
+      ]
+    },
+    "ltrim": {
+      "status": "rewrite",
+      "reason": "Same as trim.",
+      "rules": [
+        {"arity": "1", "args": ["text"], "match": {"0": "[\\x{0009}-\\x{000D}\\x{0085}\\x{00A0}\\x{1680}\\x{2000}-\\x{200A}\\x{2028}\\x{2029}\\x{202F}\\x{205F}\\x{3000}]"},
+         "not_comparable": "SQLite's default trim set is the space character only; DuckDB also trims other Unicode whitespace such as NBSP (notes, trim row)"},
+        {"arity": "1-2", "args": ["text|null|expr", "text|null|expr"]},
+        {"arity": "1-2", "args": ["text|int|null", "text|int|null"], "template": "{name}({each:CAST($ AS VARCHAR)})"},
+        {"not_comparable": "no common text form for a real or blob argument"}
+      ]
+    },
+    "rtrim": {
+      "status": "rewrite",
+      "reason": "Same as trim.",
+      "rules": [
+        {"arity": "1", "args": ["text"], "match": {"0": "[\\x{0009}-\\x{000D}\\x{0085}\\x{00A0}\\x{1680}\\x{2000}-\\x{200A}\\x{2028}\\x{2029}\\x{202F}\\x{205F}\\x{3000}]"},
+         "not_comparable": "SQLite's default trim set is the space character only; DuckDB also trims other Unicode whitespace such as NBSP (notes, trim row)"},
+        {"arity": "1-2", "args": ["text|null|expr", "text|null|expr"]},
+        {"arity": "1-2", "args": ["text|int|null", "text|int|null"], "template": "{name}({each:CAST($ AS VARCHAR)})"},
+        {"not_comparable": "no common text form for a real or blob argument"}
+      ]
+    },
+    "replace": {
+      "status": "rewrite",
+      "reason": "Same for text (an empty pattern returns X unchanged in both; any NULL gives NULL). Integers are cast to VARCHAR as SQLite does.",
+      "rules": [
+        {"arity": "3", "args": ["text|null|expr", "text|null|expr", "text|null|expr"]},
+        {"arity": "3", "rest": "text|int|null", "template": "replace({each:CAST($ AS VARCHAR)})"},
+        {"not_comparable": "no common text form for a real or blob argument"}
+      ]
+    },
+    "unhex": {
+      "status": "rewrite",
+      "reason": "One-argument form is the same for even-length valid hex. The two-argument form (ignore characters in Y) becomes unhex(translate(X, Y, '')) when every ignored run sits between complete hex pairs, which is where SQLite allows them.",
+      "rules": [
+        {"arity": "1", "args": ["text|null|expr"]},
+        {"arity": "2", "args": ["text|null", "text|null"], "match": {"0": "^([^0-9A-Fa-f]*[0-9A-Fa-f]{2})*[^0-9A-Fa-f]*$"}, "template": "unhex(translate({0}, {1}, ''))"},
+        {"not_comparable": "SQLite only skips ignore characters between hex pairs, and treats non-text input by its own rules"}
+      ],
+      "allow": [
+        {"id": "unhex-odd-length", "sql": "(?i)\\bunhex\\(\\s*'([0-9a-f]{2})*[0-9a-f]'\\s*[,)]", "sqlite": ["NULL"],
+         "reason": "SQLite unhex() returns NULL for an odd number of hex digits; DuckDB left-pads with a 0 nibble (unhex('abc') = x'0ABC').",
+         "source": "https://sqlite.org/lang_corefunc.html#unhex; notes, unhex row [DuckDB-run]"},
+        {"id": "unhex-invalid-digit", "sqlite": ["NULL"], "ref": ["error:Invalid input for hex digit"],
+         "reason": "SQLite unhex() returns NULL for a non-hex character; DuckDB raises 'Invalid input for hex digit'.",
+         "source": "https://sqlite.org/lang_corefunc.html#unhex; notes, unhex row"}
+      ]
+    },
+    "concat": {
+      "status": "rewrite",
+      "reason": "Same: NULLs are skipped and all-NULL gives ''. Only arguments whose text form is the same in both engines are compared.",
+      "rules": [
+        {"arity": "1+", "rest": "text|int|real15|null|expr"},
+        {"not_comparable": "reals beyond 15 significant digits or in exponent form, and blobs, have different text forms (notes Q2)"}
+      ]
+    },
+    "concat_ws": {
+      "status": "rewrite",
+      "reason": "Same: a NULL separator gives NULL and NULL arguments are skipped.",
+      "rules": [
+        {"arity": "2+", "rest": "text|int|real15|null|expr"},
+        {"not_comparable": "reals beyond 15 significant digits or in exponent form, and blobs, have different text forms (notes Q2)"}
+      ]
+    },
+    "min": {
+      "status": "rewrite",
+      "reason": "Aggregate min is the same. Scalar min(a, b, ...) becomes least(...) when all arguments are of one storage class.",
+      "rules": [
+        {"arity": "1"},
+        {"arity": "2+", "rest": "number|null", "template": "least({*})"},
+        {"arity": "2+", "rest": "text|null", "template": "least({*})"},
+        {"not_comparable": "arguments of different storage classes are ordered by SQLite's cross-class rules (NULL < numbers < text < blob); DuckDB casts or fails (notes Q2)"}
+      ],
+      "allow": [
+        {"id": "min-scalar-null", "sql": "(?i)\\bmin\\s*\\((?:[^()]*,)?\\s*NULL\\s*(?:,[^()]*)?\\)", "sqlite": ["NULL"],
+         "reason": "SQLite's multi-argument min() returns NULL if any argument is NULL; DuckDB least() skips NULLs.",
+         "source": "https://sqlite.org/lang_corefunc.html#min_scalar; notes, min/max row"}
+      ]
+    },
+    "max": {
+      "status": "rewrite",
+      "reason": "Aggregate max is the same. Scalar max(a, b, ...) becomes greatest(...) when all arguments are of one storage class (both compare text by bytes).",
+      "rules": [
+        {"arity": "1"},
+        {"arity": "2+", "rest": "number|null", "template": "greatest({*})"},
+        {"arity": "2+", "rest": "text|null", "template": "greatest({*})"},
+        {"not_comparable": "arguments of different storage classes are ordered by SQLite's cross-class rules (NULL < numbers < text < blob); DuckDB casts or fails (notes Q2)"}
+      ],
+      "allow": [
+        {"id": "max-scalar-null", "sql": "(?i)\\bmax\\s*\\((?:[^()]*,)?\\s*NULL\\s*(?:,[^()]*)?\\)", "sqlite": ["NULL"],
+         "reason": "SQLite's multi-argument max() returns NULL if any argument is NULL; DuckDB greatest() skips NULLs.",
+         "source": "https://sqlite.org/lang_corefunc.html#max_scalar; notes, min/max row"}
+      ]
+    },
+    "ln": {
+      "status": "rewrite",
+      "reason": "Same for positive numbers. Numeric text is cast to DOUBLE.",
+      "tolerance": 1e-12,
+      "rules": [
+        {"rest": "number|null|expr"},
+        {"rest": "number|numtext|null", "template": "{name}({each:CAST($ AS DOUBLE)})"},
+        {"not_comparable": "SQLite reads non-numeric text with its own rules and returns NULL"}
+      ],
+      "allow": [
+        {"id": "ln-domain", "sql": "(?i)\\b(ln|log|log10|log2)\\s*\\(", "sqlite": ["NULL"], "ref": ["NaN", "-Inf", "Inf", "error:"],
+         "reason": "SQLite math functions return NULL for domain errors (ln(0), ln(-1)); DuckDB 2.x returns -inf/nan and DuckDB 1.x raises 'cannot take logarithm'.",
+         "source": "https://sqlite.org/lang_mathfunc.html; notes, ln/log row"}
+      ]
+    },
+    "log": {
+      "status": "rewrite",
+      "reason": "One-argument log() is base 10 in both; log(B, X) takes the base first in both.",
+      "rules": [
+        {"rest": "number|null|expr"},
+        {"rest": "number|numtext|null", "template": "{name}({each:CAST($ AS DOUBLE)})"},
+        {"not_comparable": "SQLite reads non-numeric text with its own rules and returns NULL"}
+      ],
+      "allow": [
+        {"id": "log-domain", "sql": "(?i)\\b(ln|log|log10|log2)\\s*\\(", "sqlite": ["NULL"], "ref": ["NaN", "-Inf", "Inf", "error:"],
+         "reason": "SQLite math functions return NULL for domain errors; DuckDB 2.x returns -inf/nan and DuckDB 1.x raises 'cannot take logarithm'.",
+         "source": "https://sqlite.org/lang_mathfunc.html; notes, ln/log row"}
+      ]
+    },
+    "log10": {
+      "status": "rewrite",
+      "reason": "Same.",
+      "rules": [
+        {"rest": "number|null|expr"},
+        {"rest": "number|numtext|null", "template": "{name}({each:CAST($ AS DOUBLE)})"},
+        {"not_comparable": "SQLite reads non-numeric text with its own rules and returns NULL"}
+      ],
+      "allow": [
+        {"id": "log10-domain", "sql": "(?i)\\b(ln|log|log10|log2)\\s*\\(", "sqlite": ["NULL"], "ref": ["NaN", "-Inf", "Inf", "error:"],
+         "reason": "SQLite math functions return NULL for domain errors; DuckDB 2.x returns -inf/nan and DuckDB 1.x raises 'cannot take logarithm'.",
+         "source": "https://sqlite.org/lang_mathfunc.html; notes, ln/log row"}
+      ]
+    },
+    "log2": {
+      "status": "rewrite",
+      "reason": "Same.",
+      "rules": [
+        {"rest": "number|null|expr"},
+        {"rest": "number|numtext|null", "template": "{name}({each:CAST($ AS DOUBLE)})"},
+        {"not_comparable": "SQLite reads non-numeric text with its own rules and returns NULL"}
+      ],
+      "allow": [
+        {"id": "log2-domain", "sql": "(?i)\\b(ln|log|log10|log2)\\s*\\(", "sqlite": ["NULL"], "ref": ["NaN", "-Inf", "Inf", "error:"],
+         "reason": "SQLite math functions return NULL for domain errors; DuckDB 2.x returns -inf/nan and DuckDB 1.x raises 'cannot take logarithm'.",
+         "source": "https://sqlite.org/lang_mathfunc.html; notes, ln/log row"}
+      ]
+    },
+    "json_array_length": {"status": "equivalent", "reason": "Same, including 0 for a non-array, NULL for a missing path and an error for malformed JSON."},
+    "json_type": {
+      "status": "rewrite",
+      "reason": "DuckDB json_type() names types differently (OBJECT, ARRAY, DOUBLE, UBIGINT/BIGINT, VARCHAR, BOOLEAN, NULL); they are mapped to SQLite's names, and BOOLEAN is split into 'true'/'false' with json_extract_string. An unmapped DuckDB name surfaces as a disagreement.",
+      "rules": [
+        {"arity": "1", "template": "(SELECT CASE kcook_jt WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' WHEN 'DOUBLE' THEN 'real' WHEN 'UBIGINT' THEN 'integer' WHEN 'BIGINT' THEN 'integer' WHEN 'VARCHAR' THEN 'text' WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN json_extract_string({0}, '$') ELSE 'unmapped DuckDB json_type ' || kcook_jt END FROM (SELECT json_type({0}) AS kcook_jt))"},
+        {"arity": "2", "template": "(SELECT CASE kcook_jt WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' WHEN 'DOUBLE' THEN 'real' WHEN 'UBIGINT' THEN 'integer' WHEN 'BIGINT' THEN 'integer' WHEN 'VARCHAR' THEN 'text' WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN json_extract_string({0}, {1}) ELSE 'unmapped DuckDB json_type ' || kcook_jt END FROM (SELECT json_type({0}, {1}) AS kcook_jt))"}
+      ]
+    },
+    "json_quote": {
+      "status": "rewrite",
+      "reason": "Same function name; results compared as JSON.",
+      "compare": "json",
+      "rules": [
+        {"args": ["text|int|real15|null|expr"]},
+        {"not_comparable": "reals beyond 15 significant digits or in exponent form are spelled differently, and SQLite json_quote() of a blob is an error by its own rules"}
+      ],
+      "allow": [
+        {"id": "json-quote-null", "sql": "(?i)\\bjson_quote\\(\\s*NULL\\s*\\)", "sqlite": ["'null'"], "ref": ["NULL"],
+         "reason": "SQLite json_quote(NULL) returns the JSON text 'null'; DuckDB json_quote(NULL) is SQL NULL.",
+         "source": "https://sqlite.org/json1.html#jquote; notes, json_quote row"}
+      ]
+    },
+    "json": {"status": "equivalent", "compare": "json", "reason": "Same minified JSON; compared structurally (SQLite keeps number spelling such as 1.50, DuckDB normalizes it)."},
+    "json_patch": {
+      "status": "rewrite",
+      "compare": "json",
+      "reason": "Both implement RFC 7396 merge patch: json_patch -> json_merge_patch.",
+      "rules": [{"arity": "2", "template": "json_merge_patch({0}, {1})"}]
+    },
+    "jsonb_patch": {
+      "status": "rewrite",
+      "compare": "json",
+      "reason": "DuckDB has no JSONB; json(jsonb_patch(a, b)) is compared as json_merge_patch(a, b).",
+      "rules": [{"arity": "2", "template": "json_merge_patch({0}, {1})"}]
+    },
+    "json_group_array": {
+      "status": "rewrite",
+      "compare": "json",
+      "reason": "Same aggregate (NULLs kept as null). As a window function it becomes to_json(list(x) OVER ...), which DuckDB 1.x needs (its json_group_array is a macro that cannot be windowed).",
+      "rules": [
+        {"arity": "1", "window": true, "template": "to_json(list({0}){over})"},
+        {"arity": "1"}
+      ],
+      "allow": [
+        {"id": "json-group-array-empty", "sqlite": ["'[]'"], "ref": ["NULL"],
+         "reason": "Over no rows SQLite json_group_array() returns '[]'; DuckDB returns NULL.",
+         "source": "https://sqlite.org/json1.html#jgrouparray; notes, json_group_array row"}
+      ]
+    },
+    "jsonb_group_array": {
+      "status": "rewrite",
+      "compare": "json",
+      "reason": "DuckDB has no JSONB; compared as json_group_array.",
+      "rules": [
+        {"arity": "1", "window": true, "template": "to_json(list({0}){over})"},
+        {"arity": "1", "template": "json_group_array({0})"}
+      ],
+      "allow": [
+        {"id": "jsonb-group-array-empty", "sqlite": ["'[]'"], "ref": ["NULL"],
+         "reason": "Over no rows SQLite returns an empty array; DuckDB returns NULL.",
+         "source": "https://sqlite.org/json1.html#jgrouparray; notes, json_group_array row"}
+      ]
+    },
+    "json_group_object": {
+      "status": "rewrite",
+      "compare": "json",
+      "reason": "Same aggregate. As a window function it becomes to_json(map(list(k) OVER w, list(v) OVER w)).",
+      "rules": [
+        {"arity": "2", "window": true, "template": "to_json(map(list({0}){over}, list({1}){over}))"},
+        {"arity": "2"}
+      ],
+      "allow": [
+        {"id": "json-group-object-empty", "sqlite": ["'{}'"], "ref": ["NULL"],
+         "reason": "Over no rows SQLite json_group_object() returns '{}'; DuckDB returns NULL.",
+         "source": "https://sqlite.org/json1.html#jgroupobject; notes, json_group_object row"}
+      ]
+    },
+    "jsonb_group_object": {
+      "status": "rewrite",
+      "compare": "json",
+      "reason": "DuckDB has no JSONB; compared as json_group_object.",
+      "rules": [
+        {"arity": "2", "window": true, "template": "to_json(map(list({0}){over}, list({1}){over}))"},
+        {"arity": "2", "template": "json_group_object({0}, {1})"}
+      ],
+      "allow": [
+        {"id": "jsonb-group-object-empty", "sqlite": ["'{}'"], "ref": ["NULL"],
+         "reason": "Over no rows SQLite returns an empty object; DuckDB returns NULL.",
+         "source": "https://sqlite.org/json1.html#jgroupobject; notes, json_group_object row"}
+      ]
+    },
+    "substr": {
+      "status": "rewrite",
+      "reason": "Same for text, including SQLite's position 0 and negative start/length (observed equal on DuckDB). Integers are cast to VARCHAR.",
+      "rules": [
+        {"arity": "2-3", "args": ["text|null|expr", "int|null|expr", "int|null|expr"]},
+        {"arity": "2-3", "args": ["int|real15", "int|null", "int|null"], "template": "{name}(CAST({0} AS VARCHAR), {rest:1})"},
+        {"not_comparable": "SQLite substr() on a blob counts bytes; DuckDB 2.x has no substr(BLOB) and DuckDB 1.x reads the literal as text (notes, substr row)"}
+      ],
+      "allow": [
+        {"id": "substr-invalid-utf8", "sql": "(?i)CAST\\(x'([0-7][0-9a-f])*[89a-f][0-9a-f]([0-9a-f]{2})*' AS TEXT\\)",
+         "reason": "SQLite keeps the bytes of a BLOB cast to TEXT as they are, invalid UTF-8 included, and substr() counts characters over them by lead bytes; DuckDB renders non-ASCII bytes of a BLOB cast to VARCHAR as \\\\xNN escapes.",
+         "source": "duckdb v2.0.1 run: CAST(from_hex('808041') AS TEXT) is '\\\\x80\\\\x80A'"}
+      ]
+    },
+    "substring": {
+      "status": "rewrite",
+      "reason": "Alias of substr in both.",
+      "rules": [
+        {"arity": "2-3", "args": ["text|null|expr", "int|null|expr", "int|null|expr"]},
+        {"arity": "2-3", "args": ["int|real15", "int|null", "int|null"], "template": "{name}(CAST({0} AS VARCHAR), {rest:1})"},
+        {"not_comparable": "SQLite substring() on a blob counts bytes; DuckDB has no BLOB overload"}
+      ]
+    },
+    "group_concat": {
+      "status": "rewrite",
+      "reason": "string_agg with ',' as the default separator; values are cast to VARCHAR (SQLite concatenates the text form of numbers). Aggregation order follows input order in both for these single-threaded VALUES scans.",
+      "rules": [
+        {"arity": "1", "template": "string_agg(CAST({0} AS VARCHAR), ',')"},
+        {"arity": "2", "args": ["any", "null"], "template": "string_agg(CAST({0} AS VARCHAR), '')"},
+        {"arity": "2", "args": ["any", "text|null"], "template": "string_agg(CAST({0} AS VARCHAR), {1})"},
+        {"not_comparable": "SQLite applies each row's own separator when it is a column; DuckDB requires a constant separator"}
+      ]
+    },
+    "string_agg": {
+      "status": "rewrite",
+      "reason": "Same aggregate; values are cast to VARCHAR.",
+      "rules": [
+        {"arity": "2", "args": ["any", "text|null"], "template": "string_agg(CAST({0} AS VARCHAR), {1})"},
+        {"not_comparable": "SQLite applies each row's own separator when it is a column; DuckDB requires a constant separator"}
+      ]
+    },
+    "sum": {
+      "status": "equivalent",
+      "reason": "Same for numeric input (integer sum of integers, real otherwise).",
+      "allow": [
+        {"id": "sum-integer-overflow", "sql": "(?i)\\bsum\\s*\\(", "sqlite": ["error:integer overflow"],
+         "reason": "SQLite sum() raises 'integer overflow' when the int64 accumulator overflows; DuckDB sums integers into a 128-bit HUGEINT and returns the exact value.",
+         "source": "https://sqlite.org/lang_aggfunc.html#sumunc; notes, sum row"}
+      ]
+    },
+    "total": {
+      "status": "rewrite",
+      "reason": "DuckDB has no total(); SQLite documents it as a sum that is always real and 0.0 over no rows, which is coalesce(sum(CAST(x AS DOUBLE)), 0.0).",
+      "rules": [{"arity": "1", "template": "coalesce(sum(CAST({0} AS DOUBLE)){over}, 0.0)"}]
+    },
+    "avg": {"status": "equivalent", "reason": "Same (always real); compared with relative tolerance."},
+    "strftime": {
+      "status": "rewrite",
+      "reason": "Restricted domain: a literal format whose specifiers all have a DuckDB equivalent (strftime_specs; %f is %S.%g) and an ISO-8601 literal time value; DuckDB takes the arguments in the other order.",
+      "rules": [
+        {"arity": "2", "args": ["text", "text|null"], "match": {"1": "@iso_datetime|@no_digits"}, "template": "strftime(TRY_CAST({1} AS TIMESTAMP), {lit:0:strftime})"},
+        {"not_comparable": "SQLite's modifiers, numeric time values, non-ISO time strings and non-literal formats have no DuckDB equivalent (notes Q3)"}
+      ]
+    },
+    "timediff": {
+      "status": "not_comparable",
+      "reason": "DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    "json_extract": {
+      "status": "rewrite",
+      "compare": "sqlite_json_extract",
+      "reason": "One path: SQLite returns SQL values for scalars and JSON text for containers while DuckDB returns JSON; compared in sqlite_json_extract mode. Several paths: SQLite returns a JSON array, DuckDB a LIST, so the LIST is passed through to_json(). The -> and ->> operators exist in both.",
+      "rules": [
+        {"arity": "2"},
+        {"arity": "3+", "template": "to_json(json_extract({0}, [{rest:1}]))", "compare": "json"}
+      ],
+      "sql_rules": [
+        {"match": "->>", "compare": "sqlite_json_extract"},
+        {"match": "->", "compare": "json"}
+      ]
+    },
+    "json_object": {
+      "status": "rewrite",
+      "compare": "json",
+      "reason": "Same (duplicate labels kept by both); compared as JSON.",
+      "rules": [
+        {"rest": "text|int|real15|null|expr"},
+        {"not_comparable": "reals beyond 15 significant digits or in exponent form are spelled differently; blob values are an error in SQLite"}
+      ]
+    },
+    "jsonb_object": {
+      "status": "rewrite",
+      "compare": "json",
+      "reason": "DuckDB has no JSONB; json(jsonb_object(...)) is compared as json_object(...).",
+      "rules": [
+        {"rest": "text|int|real15|null|expr", "template": "json_object({*})"},
+        {"not_comparable": "reals beyond 15 significant digits or in exponent form are spelled differently"}
+      ]
+    }
+  }
+}

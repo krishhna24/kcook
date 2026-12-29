@@ -1,0 +1,2510 @@
+{
+  "engine": "duckdb",
+  "engine_version": "v2.0.1",
+  "sqlite_version": "3.55.0",
+  "functions": [
+    {
+      "fn": "abs",
+      "cases": 6,
+      "agree": 6,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "sign",
+      "cases": 6,
+      "agree": 5,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 1,
+      "errors": 0
+    },
+    {
+      "fn": "hex",
+      "cases": 5,
+      "agree": 4,
+      "disagree_allowlisted": 1,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "upper",
+      "cases": 5,
+      "agree": 4,
+      "disagree_allowlisted": 1,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "round",
+      "cases": 10,
+      "agree": 9,
+      "disagree_allowlisted": 1,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "unicode",
+      "cases": 5,
+      "agree": 4,
+      "disagree_allowlisted": 1,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "octet_length",
+      "cases": 6,
+      "agree": 6,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "count",
+      "cases": 5,
+      "agree": 5,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "unixepoch",
+      "cases": 6,
+      "agree": 5,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 1,
+      "errors": 0
+    },
+    {
+      "fn": "julianday",
+      "cases": 6,
+      "agree": 4,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 2,
+      "errors": 0
+    },
+    {
+      "fn": "instr",
+      "cases": 10,
+      "agree": 6,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 4,
+      "errors": 0
+    },
+    {
+      "fn": "char",
+      "cases": 8,
+      "agree": 6,
+      "disagree_allowlisted": 2,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "trim",
+      "cases": 7,
+      "agree": 7,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "replace",
+      "cases": 7,
+      "agree": 7,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "unhex",
+      "cases": 7,
+      "agree": 5,
+      "disagree_allowlisted": 2,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "concat",
+      "cases": 7,
+      "agree": 7,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "min",
+      "cases": 7,
+      "agree": 6,
+      "disagree_allowlisted": 1,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "log",
+      "cases": 8,
+      "agree": 6,
+      "disagree_allowlisted": 2,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "json_array_length",
+      "cases": 7,
+      "agree": 7,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "json_type",
+      "cases": 7,
+      "agree": 7,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "json_quote",
+      "cases": 7,
+      "agree": 6,
+      "disagree_allowlisted": 1,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "json_patch",
+      "cases": 6,
+      "agree": 6,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "json_group_array",
+      "cases": 5,
+      "agree": 3,
+      "disagree_allowlisted": 1,
+      "disagree_unexplained": 0,
+      "not_comparable": 1,
+      "errors": 0
+    },
+    {
+      "fn": "substr",
+      "cases": 11,
+      "agree": 8,
+      "disagree_allowlisted": 2,
+      "disagree_unexplained": 0,
+      "not_comparable": 1,
+      "errors": 0
+    },
+    {
+      "fn": "group_concat",
+      "cases": 11,
+      "agree": 8,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 3,
+      "errors": 0
+    },
+    {
+      "fn": "sum",
+      "cases": 12,
+      "agree": 10,
+      "disagree_allowlisted": 2,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "strftime",
+      "cases": 8,
+      "agree": 5,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 3,
+      "errors": 0
+    },
+    {
+      "fn": "timediff",
+      "cases": 10,
+      "agree": 0,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 10,
+      "errors": 0
+    },
+    {
+      "fn": "json_extract",
+      "cases": 12,
+      "agree": 11,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 1,
+      "errors": 0
+    },
+    {
+      "fn": "json_object",
+      "cases": 7,
+      "agree": 7,
+      "disagree_allowlisted": 0,
+      "disagree_unexplained": 0,
+      "not_comparable": 0,
+      "errors": 0
+    },
+    {
+      "fn": "json_group_object",
+      "cases": 5,
+      "agree": 3,
+      "disagree_allowlisted": 1,
+      "disagree_unexplained": 0,
+      "not_comparable": 1,
+      "errors": 0
+    }
+  ],
+  "total": {
+    "fn": "TOTAL",
+    "cases": 229,
+    "agree": 183,
+    "disagree_allowlisted": 18,
+    "disagree_unexplained": 0,
+    "not_comparable": 28,
+    "errors": 0
+  },
+  "false_positive_rate_before_allowlist": 0.08955223880597014,
+  "false_positive_rate_after_allowlist": 0,
+  "naive_baseline": {
+    "cases": 229,
+    "disagree": 130,
+    "rejected": 108,
+    "false_positive_rate": 0.5676855895196506
+  },
+  "verdicts": [
+    {
+      "kind": "agree",
+      "fn": "abs",
+      "sql": "SELECT abs(-5)",
+      "ref_sql": "SELECT abs(-5)",
+      "mode": "value",
+      "sqlite": "5",
+      "ref": "5"
+    },
+    {
+      "kind": "agree",
+      "fn": "abs",
+      "sql": "SELECT abs(-2.5)",
+      "ref_sql": "SELECT abs(-CAST(2.5 AS DOUBLE))",
+      "mode": "value",
+      "sqlite": "2.5",
+      "ref": "2.5"
+    },
+    {
+      "kind": "agree",
+      "fn": "abs",
+      "sql": "SELECT abs(NULL)",
+      "ref_sql": "SELECT abs(NULL)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "abs",
+      "sql": "SELECT abs('-7')",
+      "ref_sql": "SELECT abs(CAST('-7' AS DOUBLE))",
+      "mode": "value",
+      "sqlite": "7.0",
+      "ref": "7.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "abs",
+      "sql": "SELECT abs(-9223372036854775807)",
+      "ref_sql": "SELECT abs(-9223372036854775807)",
+      "mode": "value",
+      "sqlite": "9223372036854775807",
+      "ref": "9223372036854775807"
+    },
+    {
+      "kind": "agree",
+      "fn": "abs",
+      "sql": "SELECT abs(-9223372036854775808)",
+      "ref_sql": "SELECT abs(-9223372036854775808)",
+      "mode": "value",
+      "sqlite": "error:integer overflow",
+      "ref": "error:Out of Range Error: Overflow on abs(-9223372036854775808)",
+      "notes": [
+        "both raised an error"
+      ]
+    },
+    {
+      "kind": "agree",
+      "fn": "sign",
+      "sql": "SELECT sign(-3)",
+      "ref_sql": "SELECT sign(-3)",
+      "mode": "value",
+      "sqlite": "-1",
+      "ref": "-1"
+    },
+    {
+      "kind": "agree",
+      "fn": "sign",
+      "sql": "SELECT sign(0)",
+      "ref_sql": "SELECT sign(0)",
+      "mode": "value",
+      "sqlite": "0",
+      "ref": "0"
+    },
+    {
+      "kind": "agree",
+      "fn": "sign",
+      "sql": "SELECT sign(2.5)",
+      "ref_sql": "SELECT sign(CAST(2.5 AS DOUBLE))",
+      "mode": "value",
+      "sqlite": "1",
+      "ref": "1"
+    },
+    {
+      "kind": "agree",
+      "fn": "sign",
+      "sql": "SELECT sign('abc')",
+      "ref_sql": "SELECT sign(TRY_CAST('abc' AS DOUBLE))",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "sign",
+      "sql": "SELECT sign(NULL)",
+      "ref_sql": "SELECT sign(NULL)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "sign",
+      "sql": "SELECT sign(x'01')",
+      "reason": "sign: SQLite sign() of a blob is NULL; DuckDB has no sign(BLOB) and no blob to number cast (notes, sign row)"
+    },
+    {
+      "kind": "agree",
+      "fn": "hex",
+      "sql": "SELECT hex('abc')",
+      "ref_sql": "SELECT hex('abc')",
+      "mode": "value",
+      "sqlite": "'616263'",
+      "ref": "'616263'"
+    },
+    {
+      "kind": "agree",
+      "fn": "hex",
+      "sql": "SELECT hex(x'00ff')",
+      "ref_sql": "SELECT hex(from_hex('00ff'))",
+      "mode": "value",
+      "sqlite": "'00FF'",
+      "ref": "'00FF'"
+    },
+    {
+      "kind": "agree",
+      "fn": "hex",
+      "sql": "SELECT hex(255)",
+      "ref_sql": "SELECT hex(CAST(255 AS VARCHAR))",
+      "mode": "value",
+      "sqlite": "'323535'",
+      "ref": "'323535'"
+    },
+    {
+      "kind": "disagree",
+      "fn": "hex",
+      "sql": "SELECT hex(NULL)",
+      "ref_sql": "SELECT hex(NULL)",
+      "mode": "value",
+      "sqlite": "''",
+      "ref": "NULL",
+      "details": "row 1: SQLite '' (text), reference NULL (VARCHAR)",
+      "allowed": {
+        "id": "hex-null",
+        "sql": "(?i)\\bhex\\(\\s*NULL\\s*\\)",
+        "sqlite": [
+          "''"
+        ],
+        "ref": [
+          "NULL"
+        ],
+        "reason": "SQLite hex(NULL) returns the empty string (NULL is treated as an empty blob); DuckDB hex(NULL) is NULL.",
+        "source": "notes, hex row [SQLite-run]; DuckDB v2.0.1 run"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "hex",
+      "sql": "SELECT hex('')",
+      "ref_sql": "SELECT hex('')",
+      "mode": "value",
+      "sqlite": "''",
+      "ref": "''"
+    },
+    {
+      "kind": "agree",
+      "fn": "upper",
+      "sql": "SELECT upper('abc')",
+      "ref_sql": "SELECT upper('abc')",
+      "mode": "value",
+      "sqlite": "'ABC'",
+      "ref": "'ABC'"
+    },
+    {
+      "kind": "agree",
+      "fn": "upper",
+      "sql": "SELECT upper('MiXeD 123')",
+      "ref_sql": "SELECT upper('MiXeD 123')",
+      "mode": "value",
+      "sqlite": "'MIXED 123'",
+      "ref": "'MIXED 123'"
+    },
+    {
+      "kind": "disagree",
+      "fn": "upper",
+      "sql": "SELECT upper('é')",
+      "ref_sql": "SELECT upper('é')",
+      "mode": "value",
+      "sqlite": "'é'",
+      "ref": "'É'",
+      "details": "row 1: SQLite 'é' (text), reference 'É' (VARCHAR)",
+      "allowed": {
+        "id": "upper-ascii-only",
+        "sql": "(?i)\\bupper\\(\\s*'[^']*[^\\x00-\\x7F]",
+        "reason": "SQLite's built-in upper() only folds ASCII letters (no ICU); DuckDB applies full Unicode case mapping ('é' -\u003e 'É').",
+        "source": "https://sqlite.org/lang_corefunc.html#upper; https://sqlite.org/quirks.html; notes, upper/lower row"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "upper",
+      "sql": "SELECT upper(NULL)",
+      "ref_sql": "SELECT upper(NULL)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "upper",
+      "sql": "SELECT upper(12)",
+      "ref_sql": "SELECT upper(CAST(12 AS VARCHAR))",
+      "mode": "value",
+      "sqlite": "'12'",
+      "ref": "'12'"
+    },
+    {
+      "kind": "agree",
+      "fn": "round",
+      "sql": "SELECT round(2.5)",
+      "ref_sql": "SELECT round(CAST(2.5 AS DOUBLE))",
+      "mode": "value",
+      "sqlite": "3.0",
+      "ref": "3.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "round",
+      "sql": "SELECT round(-2.5)",
+      "ref_sql": "SELECT round(-CAST(2.5 AS DOUBLE))",
+      "mode": "value",
+      "sqlite": "-3.0",
+      "ref": "-3.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "round",
+      "sql": "SELECT round(3.14159, 2)",
+      "ref_sql": "SELECT round(CAST(3.14159 AS DOUBLE), 2)",
+      "mode": "value",
+      "sqlite": "3.14",
+      "ref": "3.14"
+    },
+    {
+      "kind": "agree",
+      "fn": "round",
+      "sql": "SELECT round(1234.5678, -2)",
+      "ref_sql": "SELECT round(CAST(1234.5678 AS DOUBLE), 0)",
+      "mode": "value",
+      "sqlite": "1235.0",
+      "ref": "1235.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "round",
+      "sql": "SELECT round(NULL)",
+      "ref_sql": "SELECT round(NULL)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "round",
+      "sql": "SELECT round('1.75', 1)",
+      "ref_sql": "SELECT round(CAST('1.75' AS DOUBLE), 1)",
+      "mode": "value",
+      "sqlite": "1.8",
+      "ref": "1.8"
+    },
+    {
+      "kind": "agree",
+      "fn": "round",
+      "sql": "SELECT round(42)",
+      "ref_sql": "SELECT round(42)",
+      "mode": "value",
+      "sqlite": "42.0",
+      "ref": "42",
+      "notes": [
+        "integer/real"
+      ]
+    },
+    {
+      "kind": "agree",
+      "fn": "round",
+      "sql": "SELECT round(1.5e-31, 31)",
+      "ref_sql": "SELECT round(CAST(1.5e-31 AS DOUBLE), 30)",
+      "mode": "value",
+      "sqlite": "0.0",
+      "ref": "0.0"
+    },
+    {
+      "kind": "disagree",
+      "fn": "round",
+      "sql": "SELECT round(1.5e-30, 31)",
+      "ref_sql": "SELECT round(CAST(1.5e-30 AS DOUBLE), 30)",
+      "mode": "value",
+      "sqlite": "1.0e-30",
+      "ref": "1.9999999999999998e-30",
+      "details": "row 1: SQLite 1.0e-30 (real), reference 1.9999999999999998e-30 (DOUBLE)",
+      "allowed": {
+        "id": "round-30-digits",
+        "sql": "(?i)\\bround\\([^,]+,\\s*(3[0-9]|[4-9][0-9]|[1-9][0-9]{2,})\\s*\\)",
+        "reason": "At 30 digits the engines' last bit differs: SQLite rounds through its printf (round(1.5e-30, 30) is 1.0e-30, since the double 1.5e-30 is just below the half), DuckDB multiplies by 10^30 (2e-30, and 1.2e-30 gives 9.999999999999999e-31).",
+        "source": "sqlite3 3.55.0 and duckdb v2.0.1 runs, 2026-12-29"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "round",
+      "sql": "SELECT round(2.345, -1)",
+      "ref_sql": "SELECT round(CAST(2.345 AS DOUBLE), 0)",
+      "mode": "value",
+      "sqlite": "2.0",
+      "ref": "2.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "unicode",
+      "sql": "SELECT unicode('A')",
+      "ref_sql": "SELECT unicode('A')",
+      "mode": "value",
+      "sqlite": "65",
+      "ref": "65"
+    },
+    {
+      "kind": "agree",
+      "fn": "unicode",
+      "sql": "SELECT unicode('é')",
+      "ref_sql": "SELECT unicode('é')",
+      "mode": "value",
+      "sqlite": "233",
+      "ref": "233"
+    },
+    {
+      "kind": "disagree",
+      "fn": "unicode",
+      "sql": "SELECT unicode('')",
+      "ref_sql": "SELECT unicode('')",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "-1",
+      "details": "row 1: SQLite NULL (null), reference -1 (INTEGER)",
+      "allowed": {
+        "id": "unicode-empty",
+        "sql": "(?i)\\bunicode\\(\\s*''\\s*\\)",
+        "sqlite": [
+          "NULL"
+        ],
+        "ref": [
+          "-1"
+        ],
+        "reason": "SQLite unicode('') is NULL; DuckDB unicode('') is -1.",
+        "source": "notes, unicode row [SQLite-run][doc][DuckDB-run]"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "unicode",
+      "sql": "SELECT unicode(NULL)",
+      "ref_sql": "SELECT unicode(NULL)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "unicode",
+      "sql": "SELECT unicode('😀x')",
+      "ref_sql": "SELECT unicode('😀x')",
+      "mode": "value",
+      "sqlite": "128512",
+      "ref": "128512"
+    },
+    {
+      "kind": "agree",
+      "fn": "octet_length",
+      "sql": "SELECT octet_length('abc')",
+      "ref_sql": "SELECT strlen('abc')",
+      "mode": "value",
+      "sqlite": "3",
+      "ref": "3"
+    },
+    {
+      "kind": "agree",
+      "fn": "octet_length",
+      "sql": "SELECT octet_length('é')",
+      "ref_sql": "SELECT strlen('é')",
+      "mode": "value",
+      "sqlite": "2",
+      "ref": "2"
+    },
+    {
+      "kind": "agree",
+      "fn": "octet_length",
+      "sql": "SELECT octet_length(x'000102')",
+      "ref_sql": "SELECT octet_length(from_hex('000102'))",
+      "mode": "value",
+      "sqlite": "3",
+      "ref": "3"
+    },
+    {
+      "kind": "agree",
+      "fn": "octet_length",
+      "sql": "SELECT octet_length(NULL)",
+      "ref_sql": "SELECT octet_length(CAST(NULL AS BLOB))",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "octet_length",
+      "sql": "SELECT octet_length(12345)",
+      "ref_sql": "SELECT strlen(CAST(12345 AS VARCHAR))",
+      "mode": "value",
+      "sqlite": "5",
+      "ref": "5"
+    },
+    {
+      "kind": "agree",
+      "fn": "octet_length",
+      "sql": "SELECT octet_length(1.5)",
+      "ref_sql": "SELECT strlen(CAST(CAST(1.5 AS DOUBLE) AS VARCHAR))",
+      "mode": "value",
+      "sqlite": "3",
+      "ref": "3"
+    },
+    {
+      "kind": "agree",
+      "fn": "count",
+      "sql": "SELECT count(*) FROM (VALUES (1),(NULL),(3))",
+      "ref_sql": "SELECT count(*) FROM (VALUES (1),(NULL),(3)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "3",
+      "ref": "3"
+    },
+    {
+      "kind": "agree",
+      "fn": "count",
+      "sql": "SELECT count(column1) FROM (VALUES (1),(NULL),(3))",
+      "ref_sql": "SELECT count(column1) FROM (VALUES (1),(NULL),(3)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "2",
+      "ref": "2"
+    },
+    {
+      "kind": "agree",
+      "fn": "count",
+      "sql": "SELECT count(column1) FROM (VALUES (1)) WHERE 0",
+      "ref_sql": "SELECT count(column1) FROM (VALUES (1)) AS kcook_v(column1) WHERE 0",
+      "mode": "value",
+      "sqlite": "0",
+      "ref": "0"
+    },
+    {
+      "kind": "agree",
+      "fn": "count",
+      "sql": "SELECT count(*) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(2),(3))",
+      "ref_sql": "SELECT count(*) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(2),(3)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "1, 2, 2",
+      "ref": "1, 2, 2"
+    },
+    {
+      "kind": "agree",
+      "fn": "count",
+      "sql": "SELECT count(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(NULL),(3))",
+      "ref_sql": "SELECT count(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(NULL),(3)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "0, 1, 2",
+      "ref": "0, 1, 2"
+    },
+    {
+      "kind": "agree",
+      "fn": "unixepoch",
+      "sql": "SELECT unixepoch('1970-01-01 00:00:00')",
+      "ref_sql": "SELECT CAST(trunc(epoch(TRY_CAST('1970-01-01 00:00:00' AS TIMESTAMP))) AS BIGINT)",
+      "mode": "value",
+      "sqlite": "0",
+      "ref": "0"
+    },
+    {
+      "kind": "agree",
+      "fn": "unixepoch",
+      "sql": "SELECT unixepoch('2024-02-29 12:34:56')",
+      "ref_sql": "SELECT CAST(trunc(epoch(TRY_CAST('2024-02-29 12:34:56' AS TIMESTAMP))) AS BIGINT)",
+      "mode": "value",
+      "sqlite": "1709210096",
+      "ref": "1709210096"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "unixepoch",
+      "sql": "SELECT unixepoch('2024-01-01', '+1 day')",
+      "reason": "unixepoch: SQLite's date/time modifiers, numeric (Julian day) time values and non-ISO time strings have no DuckDB equivalent (notes Q3)"
+    },
+    {
+      "kind": "agree",
+      "fn": "unixepoch",
+      "sql": "SELECT unixepoch('2024-01-01 00:00:00.750', 'subsec')",
+      "ref_sql": "SELECT epoch(TRY_CAST('2024-01-01 00:00:00.750' AS TIMESTAMP))",
+      "mode": "value",
+      "sqlite": "1704067200.75",
+      "ref": "1704067200.75"
+    },
+    {
+      "kind": "agree",
+      "fn": "unixepoch",
+      "sql": "SELECT unixepoch('not a date')",
+      "ref_sql": "SELECT CAST(trunc(epoch(TRY_CAST('not a date' AS TIMESTAMP))) AS BIGINT)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "unixepoch",
+      "sql": "SELECT unixepoch(NULL)",
+      "ref_sql": "SELECT CAST(trunc(epoch(TRY_CAST(NULL AS TIMESTAMP))) AS BIGINT)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "julianday",
+      "sql": "SELECT julianday('2000-01-01 12:00:00')",
+      "ref_sql": "SELECT (julian(TRY_CAST('2000-01-01 12:00:00' AS TIMESTAMP)) - 0.5)",
+      "mode": "value",
+      "sqlite": "2451545.0",
+      "ref": "2451545.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "julianday",
+      "sql": "SELECT julianday('1970-01-01')",
+      "ref_sql": "SELECT (julian(TRY_CAST('1970-01-01' AS TIMESTAMP)) - 0.5)",
+      "mode": "value",
+      "sqlite": "2440587.5",
+      "ref": "2440587.5"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "julianday",
+      "sql": "SELECT julianday('2024-03-01', '-1 day')",
+      "reason": "julianday: SQLite's date/time modifiers, numeric (Julian day) time values and non-ISO time strings have no DuckDB equivalent (notes Q3)"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "julianday",
+      "sql": "SELECT julianday(0)",
+      "reason": "julianday: SQLite's date/time modifiers, numeric (Julian day) time values and non-ISO time strings have no DuckDB equivalent (notes Q3)"
+    },
+    {
+      "kind": "agree",
+      "fn": "julianday",
+      "sql": "SELECT julianday('garbage')",
+      "ref_sql": "SELECT (julian(TRY_CAST('garbage' AS TIMESTAMP)) - 0.5)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "julianday",
+      "sql": "SELECT julianday(NULL)",
+      "ref_sql": "SELECT (julian(TRY_CAST(NULL AS TIMESTAMP)) - 0.5)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "instr",
+      "sql": "SELECT instr('hello world', 'o')",
+      "ref_sql": "SELECT instr('hello world', 'o')",
+      "mode": "value",
+      "sqlite": "5",
+      "ref": "5"
+    },
+    {
+      "kind": "agree",
+      "fn": "instr",
+      "sql": "SELECT instr('hello', 'z')",
+      "ref_sql": "SELECT instr('hello', 'z')",
+      "mode": "value",
+      "sqlite": "0",
+      "ref": "0"
+    },
+    {
+      "kind": "agree",
+      "fn": "instr",
+      "sql": "SELECT instr('héllo', 'l')",
+      "ref_sql": "SELECT instr('héllo', 'l')",
+      "mode": "value",
+      "sqlite": "3",
+      "ref": "3"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "instr",
+      "sql": "SELECT instr(x'0102030405', x'0304')",
+      "reason": "instr: SQLite instr() on blobs counts bytes; DuckDB has no instr(BLOB, BLOB) (notes, instr row)"
+    },
+    {
+      "kind": "agree",
+      "fn": "instr",
+      "sql": "SELECT instr('abc', '')",
+      "ref_sql": "SELECT instr('abc', '')",
+      "mode": "value",
+      "sqlite": "1",
+      "ref": "1"
+    },
+    {
+      "kind": "agree",
+      "fn": "instr",
+      "sql": "SELECT instr(NULL, 'a')",
+      "ref_sql": "SELECT instr(NULL, 'a')",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "instr",
+      "sql": "SELECT instr(12345, 34)",
+      "ref_sql": "SELECT instr(CAST(12345 AS VARCHAR), CAST(34 AS VARCHAR))",
+      "mode": "value",
+      "sqlite": "3",
+      "ref": "3"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "instr",
+      "sql": "SELECT instr(x'00808001', x'01')",
+      "reason": "instr: SQLite instr() on blobs counts bytes; DuckDB has no instr(BLOB, BLOB) (notes, instr row)"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "instr",
+      "sql": "SELECT instr(x'616263', 'b')",
+      "reason": "instr: SQLite instr() on blobs counts bytes; DuckDB has no instr(BLOB, BLOB) (notes, instr row)"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "instr",
+      "sql": "SELECT instr('abc', x'616263')",
+      "reason": "instr: SQLite instr() on blobs counts bytes; DuckDB has no instr(BLOB, BLOB) (notes, instr row)"
+    },
+    {
+      "kind": "agree",
+      "fn": "char",
+      "sql": "SELECT char(72, 105)",
+      "ref_sql": "SELECT concat(chr(CAST(72 AS INTEGER)), chr(CAST(105 AS INTEGER)))",
+      "mode": "value",
+      "sqlite": "'Hi'",
+      "ref": "'Hi'"
+    },
+    {
+      "kind": "agree",
+      "fn": "char",
+      "sql": "SELECT char(233)",
+      "ref_sql": "SELECT concat(chr(CAST(233 AS INTEGER)))",
+      "mode": "value",
+      "sqlite": "'é'",
+      "ref": "'é'"
+    },
+    {
+      "kind": "agree",
+      "fn": "char",
+      "sql": "SELECT char(128512)",
+      "ref_sql": "SELECT concat(chr(CAST(128512 AS INTEGER)))",
+      "mode": "value",
+      "sqlite": "'😀'",
+      "ref": "'😀'"
+    },
+    {
+      "kind": "agree",
+      "fn": "char",
+      "sql": "SELECT char()",
+      "ref_sql": "SELECT CAST('' AS VARCHAR)",
+      "mode": "value",
+      "sqlite": "''",
+      "ref": "''"
+    },
+    {
+      "kind": "disagree",
+      "fn": "char",
+      "sql": "SELECT char(65, NULL, 66)",
+      "ref_sql": "SELECT concat(chr(CAST(65 AS INTEGER)), chr(CAST(NULL AS INTEGER)), chr(CAST(66 AS INTEGER)))",
+      "mode": "value",
+      "sqlite": "'A'",
+      "ref": "'AB'",
+      "details": "row 1: SQLite 'A' (text), reference 'AB' (VARCHAR)",
+      "allowed": {
+        "id": "char-null-arg",
+        "sql": "(?i)\\bchar\\([^)]*\\bNULL\\b",
+        "reason": "SQLite char() treats a NULL argument as code point 0 and emits U+0000 (quote() then stops at the NUL); DuckDB chr(NULL) is NULL and concat() skips it.",
+        "source": "sqlite3 3.55.0 run: char(65, NULL, 66) quotes as 'A'"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "char",
+      "sql": "SELECT hex(char(column1)) FROM (VALUES (127),(128),(2047),(2048),(65535),(65536),(1114111))",
+      "ref_sql": "SELECT hex(concat(chr(CAST(column1 AS INTEGER)))) FROM (VALUES (127),(128),(2047),(2048),(65535),(65536),(1114111)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'7F', 'C280', 'DFBF', 'E0A080', 'EFBFBF', 'F0908080', 'F48FBFBF'",
+      "ref": "'7F', 'C280', 'DFBF', 'E0A080', 'EFBFBF', 'F0908080', 'F48FBFBF'"
+    },
+    {
+      "kind": "disagree",
+      "fn": "char",
+      "sql": "SELECT hex(char(column1)) FROM (VALUES (-1),(1114112),(55296))",
+      "ref_sql": "SELECT hex(concat(chr(CAST(column1 AS INTEGER)))) FROM (VALUES (-1),(1114112),(55296)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'EFBFBD', 'EFBFBD', 'EDA080'",
+      "ref": "error:Invalid Input Error: Invalid UTF8 Codepoint -1",
+      "details": "the reference raised an error; SQLite returned rows",
+      "allowed": {
+        "id": "char-out-of-range",
+        "sql": "(?i)\\bchar\\(.*\\((-[0-9]+|111411[2-9]|[0-9]{8,})\\)",
+        "ref": [
+          "error:Invalid UTF8 Codepoint"
+        ],
+        "reason": "SQLite char() replaces a code point below 0 or above U+10FFFF with U+FFFD (src/func.c charFunc); DuckDB chr() raises an error.",
+        "source": "sqlite3 3.55.0 run: hex(char(-1)) is 'EFBFBD'"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "char",
+      "sql": "SELECT hex(char(column1)) FROM (VALUES (8364),(2112),(262144),(1048576))",
+      "ref_sql": "SELECT hex(concat(chr(CAST(column1 AS INTEGER)))) FROM (VALUES (8364),(2112),(262144),(1048576)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'E282AC', 'E0A180', 'F1808080', 'F4808080'",
+      "ref": "'E282AC', 'E0A180', 'F1808080', 'F4808080'"
+    },
+    {
+      "kind": "agree",
+      "fn": "trim",
+      "sql": "SELECT trim('  abc  ')",
+      "ref_sql": "SELECT trim('  abc  ')",
+      "mode": "value",
+      "sqlite": "'abc'",
+      "ref": "'abc'"
+    },
+    {
+      "kind": "agree",
+      "fn": "trim",
+      "sql": "SELECT ltrim('  abc  ')",
+      "ref_sql": "SELECT ltrim('  abc  ')",
+      "mode": "value",
+      "sqlite": "'abc  '",
+      "ref": "'abc  '"
+    },
+    {
+      "kind": "agree",
+      "fn": "trim",
+      "sql": "SELECT rtrim('  abc  ')",
+      "ref_sql": "SELECT rtrim('  abc  ')",
+      "mode": "value",
+      "sqlite": "'  abc'",
+      "ref": "'  abc'"
+    },
+    {
+      "kind": "agree",
+      "fn": "trim",
+      "sql": "SELECT trim('xxabcxx', 'x')",
+      "ref_sql": "SELECT trim('xxabcxx', 'x')",
+      "mode": "value",
+      "sqlite": "'abc'",
+      "ref": "'abc'"
+    },
+    {
+      "kind": "agree",
+      "fn": "trim",
+      "sql": "SELECT ltrim('abcba', 'ab')",
+      "ref_sql": "SELECT ltrim('abcba', 'ab')",
+      "mode": "value",
+      "sqlite": "'cba'",
+      "ref": "'cba'"
+    },
+    {
+      "kind": "agree",
+      "fn": "trim",
+      "sql": "SELECT trim('ééaéé', 'é')",
+      "ref_sql": "SELECT trim('ééaéé', 'é')",
+      "mode": "value",
+      "sqlite": "'a'",
+      "ref": "'a'"
+    },
+    {
+      "kind": "agree",
+      "fn": "trim",
+      "sql": "SELECT trim(NULL)",
+      "ref_sql": "SELECT trim(NULL)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "replace",
+      "sql": "SELECT replace('hello world', 'o', '0')",
+      "ref_sql": "SELECT replace('hello world', 'o', '0')",
+      "mode": "value",
+      "sqlite": "'hell0 w0rld'",
+      "ref": "'hell0 w0rld'"
+    },
+    {
+      "kind": "agree",
+      "fn": "replace",
+      "sql": "SELECT replace('aaa', 'a', 'bb')",
+      "ref_sql": "SELECT replace('aaa', 'a', 'bb')",
+      "mode": "value",
+      "sqlite": "'bbbbbb'",
+      "ref": "'bbbbbb'"
+    },
+    {
+      "kind": "agree",
+      "fn": "replace",
+      "sql": "SELECT replace('abc', '', 'x')",
+      "ref_sql": "SELECT replace('abc', '', 'x')",
+      "mode": "value",
+      "sqlite": "'abc'",
+      "ref": "'abc'"
+    },
+    {
+      "kind": "agree",
+      "fn": "replace",
+      "sql": "SELECT replace('abc', 'b', '')",
+      "ref_sql": "SELECT replace('abc', 'b', '')",
+      "mode": "value",
+      "sqlite": "'ac'",
+      "ref": "'ac'"
+    },
+    {
+      "kind": "agree",
+      "fn": "replace",
+      "sql": "SELECT replace(NULL, 'a', 'b')",
+      "ref_sql": "SELECT replace(NULL, 'a', 'b')",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "replace",
+      "sql": "SELECT replace('abcabc', 'bc', NULL)",
+      "ref_sql": "SELECT replace('abcabc', 'bc', NULL)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "replace",
+      "sql": "SELECT replace(1231, 1, 9)",
+      "ref_sql": "SELECT replace(CAST(1231 AS VARCHAR), CAST(1 AS VARCHAR), CAST(9 AS VARCHAR))",
+      "mode": "value",
+      "sqlite": "'9239'",
+      "ref": "'9239'"
+    },
+    {
+      "kind": "agree",
+      "fn": "unhex",
+      "sql": "SELECT unhex('414243')",
+      "ref_sql": "SELECT unhex('414243')",
+      "mode": "value",
+      "sqlite": "X'414243'",
+      "ref": "X'414243'"
+    },
+    {
+      "kind": "agree",
+      "fn": "unhex",
+      "sql": "SELECT unhex('4a4B')",
+      "ref_sql": "SELECT unhex('4a4B')",
+      "mode": "value",
+      "sqlite": "X'4A4B'",
+      "ref": "X'4A4B'"
+    },
+    {
+      "kind": "agree",
+      "fn": "unhex",
+      "sql": "SELECT unhex('41 42', ' ')",
+      "ref_sql": "SELECT unhex(translate('41 42', ' ', ''))",
+      "mode": "value",
+      "sqlite": "X'4142'",
+      "ref": "X'4142'"
+    },
+    {
+      "kind": "disagree",
+      "fn": "unhex",
+      "sql": "SELECT unhex('4')",
+      "ref_sql": "SELECT unhex('4')",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "X'04'",
+      "details": "row 1: SQLite NULL (null), reference X'04' (BLOB)",
+      "allowed": {
+        "id": "unhex-odd-length",
+        "sql": "(?i)\\bunhex\\(\\s*'([0-9a-f]{2})*[0-9a-f]'\\s*[,)]",
+        "sqlite": [
+          "NULL"
+        ],
+        "reason": "SQLite unhex() returns NULL for an odd number of hex digits; DuckDB left-pads with a 0 nibble (unhex('abc') = x'0ABC').",
+        "source": "https://sqlite.org/lang_corefunc.html#unhex; notes, unhex row [DuckDB-run]"
+      }
+    },
+    {
+      "kind": "disagree",
+      "fn": "unhex",
+      "sql": "SELECT unhex('zz')",
+      "ref_sql": "SELECT unhex('zz')",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "error:Invalid Input Error: Invalid input for hex digit: z",
+      "details": "the reference raised an error; SQLite returned rows",
+      "allowed": {
+        "id": "unhex-invalid-digit",
+        "sqlite": [
+          "NULL"
+        ],
+        "ref": [
+          "error:Invalid input for hex digit"
+        ],
+        "reason": "SQLite unhex() returns NULL for a non-hex character; DuckDB raises 'Invalid input for hex digit'.",
+        "source": "https://sqlite.org/lang_corefunc.html#unhex; notes, unhex row"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "unhex",
+      "sql": "SELECT unhex(NULL)",
+      "ref_sql": "SELECT unhex(NULL)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "unhex",
+      "sql": "SELECT unhex('41-42', '-')",
+      "ref_sql": "SELECT unhex(translate('41-42', '-', ''))",
+      "mode": "value",
+      "sqlite": "X'4142'",
+      "ref": "X'4142'"
+    },
+    {
+      "kind": "agree",
+      "fn": "concat",
+      "sql": "SELECT concat('a', 'b', 'c')",
+      "ref_sql": "SELECT concat('a', 'b', 'c')",
+      "mode": "value",
+      "sqlite": "'abc'",
+      "ref": "'abc'"
+    },
+    {
+      "kind": "agree",
+      "fn": "concat",
+      "sql": "SELECT concat('a', NULL, 1, 2.5)",
+      "ref_sql": "SELECT concat('a', NULL, 1, CAST(2.5 AS DOUBLE))",
+      "mode": "value",
+      "sqlite": "'a12.5'",
+      "ref": "'a12.5'"
+    },
+    {
+      "kind": "agree",
+      "fn": "concat",
+      "sql": "SELECT concat(NULL, NULL)",
+      "ref_sql": "SELECT concat(NULL, NULL)",
+      "mode": "value",
+      "sqlite": "''",
+      "ref": "''"
+    },
+    {
+      "kind": "agree",
+      "fn": "concat",
+      "sql": "SELECT concat_ws(',', 'a', 'b', 'c')",
+      "ref_sql": "SELECT concat_ws(',', 'a', 'b', 'c')",
+      "mode": "value",
+      "sqlite": "'a,b,c'",
+      "ref": "'a,b,c'"
+    },
+    {
+      "kind": "agree",
+      "fn": "concat",
+      "sql": "SELECT concat_ws(',', 'a', NULL, 'c')",
+      "ref_sql": "SELECT concat_ws(',', 'a', NULL, 'c')",
+      "mode": "value",
+      "sqlite": "'a,c'",
+      "ref": "'a,c'"
+    },
+    {
+      "kind": "agree",
+      "fn": "concat",
+      "sql": "SELECT concat_ws(NULL, 'a', 'b')",
+      "ref_sql": "SELECT concat_ws(NULL, 'a', 'b')",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "concat",
+      "sql": "SELECT concat_ws('', 1, 2)",
+      "ref_sql": "SELECT concat_ws('', 1, 2)",
+      "mode": "value",
+      "sqlite": "'12'",
+      "ref": "'12'"
+    },
+    {
+      "kind": "agree",
+      "fn": "min",
+      "sql": "SELECT min(3, 1, 2)",
+      "ref_sql": "SELECT least(3, 1, 2)",
+      "mode": "value",
+      "sqlite": "1",
+      "ref": "1"
+    },
+    {
+      "kind": "agree",
+      "fn": "min",
+      "sql": "SELECT max('a', 'b', 'B')",
+      "ref_sql": "SELECT greatest('a', 'b', 'B')",
+      "mode": "value",
+      "sqlite": "'b'",
+      "ref": "'b'"
+    },
+    {
+      "kind": "disagree",
+      "fn": "min",
+      "sql": "SELECT min(1, NULL, 2)",
+      "ref_sql": "SELECT least(1, NULL, 2)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "1",
+      "details": "row 1: SQLite NULL (null), reference 1 (INTEGER)",
+      "allowed": {
+        "id": "min-scalar-null",
+        "sql": "(?i)\\bmin\\s*\\((?:[^()]*,)?\\s*NULL\\s*(?:,[^()]*)?\\)",
+        "sqlite": [
+          "NULL"
+        ],
+        "reason": "SQLite's multi-argument min() returns NULL if any argument is NULL; DuckDB least() skips NULLs.",
+        "source": "https://sqlite.org/lang_corefunc.html#min_scalar; notes, min/max row"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "min",
+      "sql": "SELECT min(column1) FROM (VALUES (3),(NULL),(1))",
+      "ref_sql": "SELECT min(column1) FROM (VALUES (3),(NULL),(1)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "1",
+      "ref": "1"
+    },
+    {
+      "kind": "agree",
+      "fn": "min",
+      "sql": "SELECT max(column1) FROM (VALUES ('b'),('a'),('c'))",
+      "ref_sql": "SELECT max(column1) FROM (VALUES ('b'),('a'),('c')) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'c'",
+      "ref": "'c'"
+    },
+    {
+      "kind": "agree",
+      "fn": "min",
+      "sql": "SELECT max(column1) FROM (VALUES (1)) WHERE 0",
+      "ref_sql": "SELECT max(column1) FROM (VALUES (1)) AS kcook_v(column1) WHERE 0",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "min",
+      "sql": "SELECT max(column1) OVER (ORDER BY rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (SELECT 2 AS column1, 1 AS rowid UNION ALL SELECT 5, 2 UNION ALL SELECT 1, 3)",
+      "ref_sql": "SELECT max(column1) OVER (ORDER BY rowid ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (SELECT 2 AS column1, 1 AS rowid UNION ALL SELECT 5, 2 UNION ALL SELECT 1, 3)",
+      "mode": "value",
+      "sqlite": "2, 5, 5",
+      "ref": "2, 5, 5"
+    },
+    {
+      "kind": "agree",
+      "fn": "log",
+      "sql": "SELECT ln(1)",
+      "ref_sql": "SELECT ln(1)",
+      "mode": "value",
+      "sqlite": "0.0",
+      "ref": "0.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "log",
+      "sql": "SELECT log(100)",
+      "ref_sql": "SELECT log(100)",
+      "mode": "value",
+      "sqlite": "2.0",
+      "ref": "2.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "log",
+      "sql": "SELECT log10(1000)",
+      "ref_sql": "SELECT log10(1000)",
+      "mode": "value",
+      "sqlite": "3.0",
+      "ref": "3.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "log",
+      "sql": "SELECT log2(8)",
+      "ref_sql": "SELECT log2(8)",
+      "mode": "value",
+      "sqlite": "3.0",
+      "ref": "3.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "log",
+      "sql": "SELECT log(2, 64)",
+      "ref_sql": "SELECT log(2, 64)",
+      "mode": "value",
+      "sqlite": "6.0",
+      "ref": "6.0"
+    },
+    {
+      "kind": "disagree",
+      "fn": "log",
+      "sql": "SELECT ln(-1)",
+      "ref_sql": "SELECT ln(-1)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NaN",
+      "details": "row 1: SQLite NULL (null), reference NaN (DOUBLE)",
+      "allowed": {
+        "id": "ln-domain",
+        "sql": "(?i)\\b(ln|log|log10|log2)\\s*\\(",
+        "sqlite": [
+          "NULL"
+        ],
+        "ref": [
+          "NaN",
+          "-Inf",
+          "Inf",
+          "error:"
+        ],
+        "reason": "SQLite math functions return NULL for domain errors (ln(0), ln(-1)); DuckDB 2.x returns -inf/nan and DuckDB 1.x raises 'cannot take logarithm'.",
+        "source": "https://sqlite.org/lang_mathfunc.html; notes, ln/log row"
+      }
+    },
+    {
+      "kind": "disagree",
+      "fn": "log",
+      "sql": "SELECT ln(0)",
+      "ref_sql": "SELECT ln(0)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "-Inf",
+      "details": "row 1: SQLite NULL (null), reference -Inf (DOUBLE)",
+      "allowed": {
+        "id": "ln-domain",
+        "sql": "(?i)\\b(ln|log|log10|log2)\\s*\\(",
+        "sqlite": [
+          "NULL"
+        ],
+        "ref": [
+          "NaN",
+          "-Inf",
+          "Inf",
+          "error:"
+        ],
+        "reason": "SQLite math functions return NULL for domain errors (ln(0), ln(-1)); DuckDB 2.x returns -inf/nan and DuckDB 1.x raises 'cannot take logarithm'.",
+        "source": "https://sqlite.org/lang_mathfunc.html; notes, ln/log row"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "log",
+      "sql": "SELECT log(NULL)",
+      "ref_sql": "SELECT log(NULL)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_array_length",
+      "sql": "SELECT json_array_length('[1,2,3]')",
+      "ref_sql": "SELECT json_array_length('[1,2,3]')",
+      "mode": "value",
+      "sqlite": "3",
+      "ref": "3"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_array_length",
+      "sql": "SELECT json_array_length('[]')",
+      "ref_sql": "SELECT json_array_length('[]')",
+      "mode": "value",
+      "sqlite": "0",
+      "ref": "0"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_array_length",
+      "sql": "SELECT json_array_length('{\"a\":1}')",
+      "ref_sql": "SELECT json_array_length('{\"a\":1}')",
+      "mode": "value",
+      "sqlite": "0",
+      "ref": "0"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_array_length",
+      "sql": "SELECT json_array_length('{\"a\":[1,2]}', '$.a')",
+      "ref_sql": "SELECT json_array_length('{\"a\":[1,2]}', '$.a')",
+      "mode": "value",
+      "sqlite": "2",
+      "ref": "2"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_array_length",
+      "sql": "SELECT json_array_length('[1,2]', '$.missing')",
+      "ref_sql": "SELECT json_array_length('[1,2]', '$.missing')",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_array_length",
+      "sql": "SELECT json_array_length('[1,')",
+      "ref_sql": "SELECT json_array_length('[1,')",
+      "mode": "value",
+      "sqlite": "error:malformed JSON",
+      "ref": "error:Invalid Input Error: Malformed JSON at byte 3 of input: unexpected end of data.  Input: \"[1,\"",
+      "notes": [
+        "both raised an error"
+      ]
+    },
+    {
+      "kind": "agree",
+      "fn": "json_array_length",
+      "sql": "SELECT json_array_length(NULL)",
+      "ref_sql": "SELECT json_array_length(NULL)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_type",
+      "sql": "SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}')",
+      "ref_sql": "SELECT (SELECT CASE kcook_jt WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' WHEN 'DOUBLE' THEN 'real' WHEN 'UBIGINT' THEN 'integer' WHEN 'BIGINT' THEN 'integer' WHEN 'VARCHAR' THEN 'text' WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN json_extract_string('{\"a\":[1,2.5,\"x\",null,true]}', '$') ELSE 'unmapped DuckDB json_type ' || kcook_jt END FROM (SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}') AS kcook_jt))",
+      "mode": "value",
+      "sqlite": "'object'",
+      "ref": "'object'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_type",
+      "sql": "SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a')",
+      "ref_sql": "SELECT (SELECT CASE kcook_jt WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' WHEN 'DOUBLE' THEN 'real' WHEN 'UBIGINT' THEN 'integer' WHEN 'BIGINT' THEN 'integer' WHEN 'VARCHAR' THEN 'text' WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN json_extract_string('{\"a\":[1,2.5,\"x\",null,true]}', '$.a') ELSE 'unmapped DuckDB json_type ' || kcook_jt END FROM (SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a') AS kcook_jt))",
+      "mode": "value",
+      "sqlite": "'array'",
+      "ref": "'array'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_type",
+      "sql": "SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[1]')",
+      "ref_sql": "SELECT (SELECT CASE kcook_jt WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' WHEN 'DOUBLE' THEN 'real' WHEN 'UBIGINT' THEN 'integer' WHEN 'BIGINT' THEN 'integer' WHEN 'VARCHAR' THEN 'text' WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN json_extract_string('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[1]') ELSE 'unmapped DuckDB json_type ' || kcook_jt END FROM (SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[1]') AS kcook_jt))",
+      "mode": "value",
+      "sqlite": "'real'",
+      "ref": "'real'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_type",
+      "sql": "SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[3]')",
+      "ref_sql": "SELECT (SELECT CASE kcook_jt WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' WHEN 'DOUBLE' THEN 'real' WHEN 'UBIGINT' THEN 'integer' WHEN 'BIGINT' THEN 'integer' WHEN 'VARCHAR' THEN 'text' WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN json_extract_string('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[3]') ELSE 'unmapped DuckDB json_type ' || kcook_jt END FROM (SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[3]') AS kcook_jt))",
+      "mode": "value",
+      "sqlite": "'null'",
+      "ref": "'null'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_type",
+      "sql": "SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[4]')",
+      "ref_sql": "SELECT (SELECT CASE kcook_jt WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' WHEN 'DOUBLE' THEN 'real' WHEN 'UBIGINT' THEN 'integer' WHEN 'BIGINT' THEN 'integer' WHEN 'VARCHAR' THEN 'text' WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN json_extract_string('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[4]') ELSE 'unmapped DuckDB json_type ' || kcook_jt END FROM (SELECT json_type('{\"a\":[1,2.5,\"x\",null,true]}', '$.a[4]') AS kcook_jt))",
+      "mode": "value",
+      "sqlite": "'true'",
+      "ref": "'true'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_type",
+      "sql": "SELECT json_type('{\"a\":1}', '$.b')",
+      "ref_sql": "SELECT (SELECT CASE kcook_jt WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' WHEN 'DOUBLE' THEN 'real' WHEN 'UBIGINT' THEN 'integer' WHEN 'BIGINT' THEN 'integer' WHEN 'VARCHAR' THEN 'text' WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN json_extract_string('{\"a\":1}', '$.b') ELSE 'unmapped DuckDB json_type ' || kcook_jt END FROM (SELECT json_type('{\"a\":1}', '$.b') AS kcook_jt))",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_type",
+      "sql": "SELECT json_type('{\"a\":1', '$')",
+      "ref_sql": "SELECT (SELECT CASE kcook_jt WHEN 'OBJECT' THEN 'object' WHEN 'ARRAY' THEN 'array' WHEN 'DOUBLE' THEN 'real' WHEN 'UBIGINT' THEN 'integer' WHEN 'BIGINT' THEN 'integer' WHEN 'VARCHAR' THEN 'text' WHEN 'NULL' THEN 'null' WHEN 'BOOLEAN' THEN json_extract_string('{\"a\":1', '$') ELSE 'unmapped DuckDB json_type ' || kcook_jt END FROM (SELECT json_type('{\"a\":1', '$') AS kcook_jt))",
+      "mode": "value",
+      "sqlite": "error:malformed JSON",
+      "ref": "error:Invalid Input Error: Malformed JSON at byte 6 of input: unexpected end of data.  Input: \"{\"a\":1\"",
+      "notes": [
+        "both raised an error"
+      ]
+    },
+    {
+      "kind": "agree",
+      "fn": "json_quote",
+      "sql": "SELECT json_quote('abc')",
+      "ref_sql": "SELECT json_quote('abc')",
+      "mode": "json",
+      "sqlite": "'\"abc\"'",
+      "ref": "'\"abc\"'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_quote",
+      "sql": "SELECT json_quote('a\"b')",
+      "ref_sql": "SELECT json_quote('a\"b')",
+      "mode": "json",
+      "sqlite": "'\"a\\\"b\"'",
+      "ref": "'\"a\\\"b\"'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_quote",
+      "sql": "SELECT json_quote(3.5)",
+      "ref_sql": "SELECT json_quote(CAST(3.5 AS DOUBLE))",
+      "mode": "json",
+      "sqlite": "'3.5'",
+      "ref": "'3.5'"
+    },
+    {
+      "kind": "disagree",
+      "fn": "json_quote",
+      "sql": "SELECT json_quote(NULL)",
+      "ref_sql": "SELECT json_quote(NULL)",
+      "mode": "json",
+      "sqlite": "'null'",
+      "ref": "NULL",
+      "details": "row 1: SQLite 'null' (text), reference NULL (JSON)",
+      "allowed": {
+        "id": "json-quote-null",
+        "sql": "(?i)\\bjson_quote\\(\\s*NULL\\s*\\)",
+        "sqlite": [
+          "'null'"
+        ],
+        "ref": [
+          "NULL"
+        ],
+        "reason": "SQLite json_quote(NULL) returns the JSON text 'null'; DuckDB json_quote(NULL) is SQL NULL.",
+        "source": "https://sqlite.org/json1.html#jquote; notes, json_quote row"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "json_quote",
+      "sql": "SELECT json_quote(json('[1]'))",
+      "ref_sql": "SELECT json_quote(json('[1]'))",
+      "mode": "json",
+      "sqlite": "'[1]'",
+      "ref": "'[1]'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_quote",
+      "sql": "SELECT json_quote('line\nbreak')",
+      "ref_sql": "SELECT json_quote('line\nbreak')",
+      "mode": "json",
+      "sqlite": "'\"line\\nbreak\"'",
+      "ref": "'\"line\\nbreak\"'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_quote",
+      "sql": "SELECT json_object('k', json_quote('a'))",
+      "ref_sql": "SELECT json_object('k', json_quote('a'))",
+      "mode": "json",
+      "sqlite": "'{\"k\":\"a\"}'",
+      "ref": "'{\"k\":\"a\"}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_patch",
+      "sql": "SELECT json_patch('{\"a\":1,\"b\":2}', '{\"b\":3,\"c\":4}')",
+      "ref_sql": "SELECT json_merge_patch('{\"a\":1,\"b\":2}', '{\"b\":3,\"c\":4}')",
+      "mode": "json",
+      "sqlite": "'{\"a\":1,\"b\":3,\"c\":4}'",
+      "ref": "'{\"a\":1,\"b\":3,\"c\":4}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_patch",
+      "sql": "SELECT json_patch('{\"a\":1,\"b\":2}', '{\"a\":null}')",
+      "ref_sql": "SELECT json_merge_patch('{\"a\":1,\"b\":2}', '{\"a\":null}')",
+      "mode": "json",
+      "sqlite": "'{\"b\":2}'",
+      "ref": "'{\"b\":2}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_patch",
+      "sql": "SELECT json_patch('{\"a\":{\"x\":1}}', '{\"a\":{\"y\":2}}')",
+      "ref_sql": "SELECT json_merge_patch('{\"a\":{\"x\":1}}', '{\"a\":{\"y\":2}}')",
+      "mode": "json",
+      "sqlite": "'{\"a\":{\"x\":1,\"y\":2}}'",
+      "ref": "'{\"a\":{\"x\":1,\"y\":2}}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_patch",
+      "sql": "SELECT json_patch('[1,2]', '{\"a\":1}')",
+      "ref_sql": "SELECT json_merge_patch('[1,2]', '{\"a\":1}')",
+      "mode": "json",
+      "sqlite": "'{\"a\":1}'",
+      "ref": "'{\"a\":1}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_patch",
+      "sql": "SELECT json(jsonb_patch('{\"a\":1}', '{\"b\":2}'))",
+      "ref_sql": "SELECT json(json_merge_patch('{\"a\":1}', '{\"b\":2}'))",
+      "mode": "json",
+      "sqlite": "'{\"a\":1,\"b\":2}'",
+      "ref": "'{\"a\":1,\"b\":2}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_patch",
+      "sql": "SELECT json_patch('{\"a\":1', '{}')",
+      "ref_sql": "SELECT json_merge_patch('{\"a\":1', '{}')",
+      "mode": "json",
+      "sqlite": "error:malformed JSON",
+      "ref": "error:Conversion Error: Malformed JSON at byte 6 of input: unexpected end of data.  Input: \"{\"a\":1\"",
+      "notes": [
+        "both raised an error"
+      ]
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "json_group_array",
+      "sql": "SELECT json_group_array(column1) FROM (VALUES (1),('a'),(NULL),(2.5))",
+      "reason": "VALUES column 1 mixes storage classes (number, text); a reference column has one static type"
+    },
+    {
+      "kind": "disagree",
+      "fn": "json_group_array",
+      "sql": "SELECT json_group_array(column1) FROM (VALUES (1)) WHERE 0",
+      "ref_sql": "SELECT json_group_array(column1) FROM (VALUES (1)) AS kcook_v(column1) WHERE 0",
+      "mode": "json",
+      "sqlite": "'[]'",
+      "ref": "NULL",
+      "details": "row 1: SQLite '[]' (text), reference NULL (JSON)",
+      "allowed": {
+        "id": "json-group-array-empty",
+        "sqlite": [
+          "'[]'"
+        ],
+        "ref": [
+          "NULL"
+        ],
+        "reason": "Over no rows SQLite json_group_array() returns '[]'; DuckDB returns NULL.",
+        "source": "https://sqlite.org/json1.html#jgrouparray; notes, json_group_array row"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "json_group_array",
+      "sql": "SELECT json_group_array(json(column1)) FROM (VALUES ('[1]'),('{\"a\":2}'))",
+      "ref_sql": "SELECT json_group_array(json(column1)) FROM (VALUES ('[1]'),('{\"a\":2}')) AS kcook_v(column1)",
+      "mode": "json",
+      "sqlite": "'[[1],{\"a\":2}]'",
+      "ref": "'[[1],{\"a\":2}]'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_group_array",
+      "sql": "SELECT json(jsonb_group_array(column1)) FROM (VALUES (1),(2))",
+      "ref_sql": "SELECT json(json_group_array(column1)) FROM (VALUES (1),(2)) AS kcook_v(column1)",
+      "mode": "json",
+      "sqlite": "'[1,2]'",
+      "ref": "'[1,2]'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_group_array",
+      "sql": "SELECT json_group_array(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(2),(3))",
+      "ref_sql": "SELECT to_json(list(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW)) FROM (VALUES (1),(2),(3)) AS kcook_v(column1)",
+      "mode": "json",
+      "sqlite": "'[1]', '[1,2]', '[2,3]'",
+      "ref": "'[1]', '[1,2]', '[2,3]'"
+    },
+    {
+      "kind": "agree",
+      "fn": "substr",
+      "sql": "SELECT substr('hello', 2, 3)",
+      "ref_sql": "SELECT substr('hello', 2, 3)",
+      "mode": "value",
+      "sqlite": "'ell'",
+      "ref": "'ell'"
+    },
+    {
+      "kind": "agree",
+      "fn": "substr",
+      "sql": "SELECT substr('hello', -3)",
+      "ref_sql": "SELECT substr('hello', -3)",
+      "mode": "value",
+      "sqlite": "'llo'",
+      "ref": "'llo'"
+    },
+    {
+      "kind": "agree",
+      "fn": "substr",
+      "sql": "SELECT substr('hello', 0, 2)",
+      "ref_sql": "SELECT substr('hello', 0, 2)",
+      "mode": "value",
+      "sqlite": "'h'",
+      "ref": "'h'"
+    },
+    {
+      "kind": "agree",
+      "fn": "substr",
+      "sql": "SELECT substring('héllo', 2, 2)",
+      "ref_sql": "SELECT substring('héllo', 2, 2)",
+      "mode": "value",
+      "sqlite": "'él'",
+      "ref": "'él'"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "substr",
+      "sql": "SELECT substr(x'0102030405', 2, 2)",
+      "reason": "substr: SQLite substr() on a blob counts bytes; DuckDB 2.x has no substr(BLOB) and DuckDB 1.x reads the literal as text (notes, substr row)"
+    },
+    {
+      "kind": "agree",
+      "fn": "substr",
+      "sql": "SELECT substr('hello', 3, -2)",
+      "ref_sql": "SELECT substr('hello', 3, -2)",
+      "mode": "value",
+      "sqlite": "'he'",
+      "ref": "'he'"
+    },
+    {
+      "kind": "agree",
+      "fn": "substr",
+      "sql": "SELECT substr(NULL, 1)",
+      "ref_sql": "SELECT substr(NULL, 1)",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "substr",
+      "sql": "SELECT substr('hello', 10)",
+      "ref_sql": "SELECT substr('hello', 10)",
+      "mode": "value",
+      "sqlite": "''",
+      "ref": "''"
+    },
+    {
+      "kind": "agree",
+      "fn": "substr",
+      "sql": "SELECT substr('abc', -5, -1)",
+      "ref_sql": "SELECT substr('abc', -5, -1)",
+      "mode": "value",
+      "sqlite": "''",
+      "ref": "''"
+    },
+    {
+      "kind": "disagree",
+      "fn": "substr",
+      "sql": "SELECT hex(substr(CAST(x'80808041' AS TEXT), 2))",
+      "ref_sql": "SELECT hex(substr(CAST(from_hex('80808041') AS TEXT), 2))",
+      "mode": "value",
+      "sqlite": "'41'",
+      "ref": "'7838305C7838305C78383041'",
+      "details": "row 1: SQLite '41' (text), reference '7838305C7838305C78383041' (VARCHAR)",
+      "allowed": {
+        "id": "substr-invalid-utf8",
+        "sql": "(?i)CAST\\(x'([0-7][0-9a-f])*[89a-f][0-9a-f]([0-9a-f]{2})*' AS TEXT\\)",
+        "reason": "SQLite keeps the bytes of a BLOB cast to TEXT as they are, invalid UTF-8 included, and substr() counts characters over them by lead bytes; DuckDB renders non-ASCII bytes of a BLOB cast to VARCHAR as \\\\xNN escapes.",
+        "source": "duckdb v2.0.1 run: CAST(from_hex('808041') AS TEXT) is '\\\\x80\\\\x80A'"
+      }
+    },
+    {
+      "kind": "disagree",
+      "fn": "substr",
+      "sql": "SELECT hex(substr(CAST(x'808041' AS TEXT), 1, 1))",
+      "ref_sql": "SELECT hex(substr(CAST(from_hex('808041') AS TEXT), 1, 1))",
+      "mode": "value",
+      "sqlite": "'8080'",
+      "ref": "'5C'",
+      "details": "row 1: SQLite '8080' (text), reference '5C' (VARCHAR)",
+      "allowed": {
+        "id": "substr-invalid-utf8",
+        "sql": "(?i)CAST\\(x'([0-7][0-9a-f])*[89a-f][0-9a-f]([0-9a-f]{2})*' AS TEXT\\)",
+        "reason": "SQLite keeps the bytes of a BLOB cast to TEXT as they are, invalid UTF-8 included, and substr() counts characters over them by lead bytes; DuckDB renders non-ASCII bytes of a BLOB cast to VARCHAR as \\\\xNN escapes.",
+        "source": "duckdb v2.0.1 run: CAST(from_hex('808041') AS TEXT) is '\\\\x80\\\\x80A'"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "group_concat",
+      "sql": "SELECT group_concat(column1) FROM (VALUES ('a'),('b'),('c'))",
+      "ref_sql": "SELECT string_agg(CAST(column1 AS VARCHAR), ',') FROM (VALUES ('a'),('b'),('c')) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'a,b,c'",
+      "ref": "'a,b,c'"
+    },
+    {
+      "kind": "agree",
+      "fn": "group_concat",
+      "sql": "SELECT group_concat(column1, '-') FROM (VALUES ('a'),(NULL),('c'))",
+      "ref_sql": "SELECT string_agg(CAST(column1 AS VARCHAR), '-') FROM (VALUES ('a'),(NULL),('c')) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'a-c'",
+      "ref": "'a-c'"
+    },
+    {
+      "kind": "agree",
+      "fn": "group_concat",
+      "sql": "SELECT string_agg(column1, '') FROM (VALUES (1),(2),(3))",
+      "ref_sql": "SELECT string_agg(CAST(column1 AS VARCHAR), '') FROM (VALUES (1),(2),(3)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'123'",
+      "ref": "'123'"
+    },
+    {
+      "kind": "agree",
+      "fn": "group_concat",
+      "sql": "SELECT group_concat(column1) FROM (VALUES (1)) WHERE 0",
+      "ref_sql": "SELECT string_agg(CAST(column1 AS VARCHAR), ',') FROM (VALUES (1)) AS kcook_v(column1) WHERE 0",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "group_concat",
+      "sql": "SELECT group_concat(column1, ';') OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('x'),('y'),('z'))",
+      "ref_sql": "SELECT string_agg(CAST(column1 AS VARCHAR), ';') OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('x'),('y'),('z')) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'x', 'x;y', 'y;z'",
+      "ref": "'x', 'x;y', 'y;z'"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "group_concat",
+      "sql": "SELECT group_concat(column1, column2) FROM (VALUES ('a', NULL),('b', '+'),('c', '*'))",
+      "reason": "group_concat: SQLite applies each row's own separator when it is a column; DuckDB requires a constant separator"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "group_concat",
+      "sql": "SELECT group_concat(column2, column3) OVER (ORDER BY column1 ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) FROM (VALUES (1,'a','-'),(2,'b','-'),(3,'c','==='),(4,'d','-'),(5,'e','-'))",
+      "reason": "group_concat: SQLite applies each row's own separator when it is a column; DuckDB requires a constant separator"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "group_concat",
+      "sql": "SELECT group_concat(column2, column3) OVER (ORDER BY column1 ROWS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM (VALUES (1,'a','-'),(2,'b','=='),(3,'c','-'),(4,'d','=='))",
+      "reason": "group_concat: SQLite applies each row's own separator when it is a column; DuckDB requires a constant separator"
+    },
+    {
+      "kind": "agree",
+      "fn": "group_concat",
+      "sql": "SELECT group_concat(column1) OVER (ROWS BETWEEN 1 FOLLOWING AND 1 FOLLOWING) FROM (VALUES ('a'),('b'))",
+      "ref_sql": "SELECT string_agg(CAST(column1 AS VARCHAR), ',') OVER (ROWS BETWEEN 1 FOLLOWING AND 1 FOLLOWING) FROM (VALUES ('a'),('b')) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'b', NULL",
+      "ref": "'b', NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "group_concat",
+      "sql": "SELECT group_concat(column1, ',') OVER (ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('a'),(NULL),('c'))",
+      "ref_sql": "SELECT string_agg(CAST(column1 AS VARCHAR), ',') OVER (ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('a'),(NULL),('c')) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'a', 'a', 'c'",
+      "ref": "'a', 'a', 'c'"
+    },
+    {
+      "kind": "agree",
+      "fn": "group_concat",
+      "sql": "SELECT group_concat(column1, NULL) OVER (ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('a'),(NULL),('c'))",
+      "ref_sql": "SELECT string_agg(CAST(column1 AS VARCHAR), '') OVER (ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('a'),(NULL),('c')) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "'a', 'a', 'c'",
+      "ref": "'a', 'a', 'c'"
+    },
+    {
+      "kind": "agree",
+      "fn": "sum",
+      "sql": "SELECT sum(column1) FROM (VALUES (1),(2),(3))",
+      "ref_sql": "SELECT sum(column1) FROM (VALUES (1),(2),(3)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "6",
+      "ref": "6"
+    },
+    {
+      "kind": "agree",
+      "fn": "sum",
+      "sql": "SELECT sum(column1) FROM (VALUES (1),(2.5))",
+      "ref_sql": "SELECT sum(column1) FROM (VALUES (1),(CAST(2.5 AS DOUBLE))) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "3.5",
+      "ref": "3.5"
+    },
+    {
+      "kind": "agree",
+      "fn": "sum",
+      "sql": "SELECT sum(column1) FROM (VALUES (1)) WHERE 0",
+      "ref_sql": "SELECT sum(column1) FROM (VALUES (1)) AS kcook_v(column1) WHERE 0",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "sum",
+      "sql": "SELECT total(column1) FROM (VALUES (1)) WHERE 0",
+      "ref_sql": "SELECT coalesce(sum(CAST(column1 AS DOUBLE)), 0.0) FROM (VALUES (1)) AS kcook_v(column1) WHERE 0",
+      "mode": "value",
+      "sqlite": "0.0",
+      "ref": "0.0"
+    },
+    {
+      "kind": "agree",
+      "fn": "sum",
+      "sql": "SELECT avg(column1) FROM (VALUES (1),(2),(NULL),(4))",
+      "ref_sql": "SELECT avg(column1) FROM (VALUES (1),(2),(NULL),(4)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "2.3333333333333335",
+      "ref": "2.3333333333333335"
+    },
+    {
+      "kind": "disagree",
+      "fn": "sum",
+      "sql": "SELECT sum(column1) FROM (VALUES (9223372036854775807),(1))",
+      "ref_sql": "SELECT sum(column1) FROM (VALUES (9223372036854775807),(1)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "error:integer overflow",
+      "ref": "9223372036854775808",
+      "details": "SQLite raised an error; the reference returned rows",
+      "allowed": {
+        "id": "sum-integer-overflow",
+        "sql": "(?i)\\bsum\\s*\\(",
+        "sqlite": [
+          "error:integer overflow"
+        ],
+        "reason": "SQLite sum() raises 'integer overflow' when the int64 accumulator overflows; DuckDB sums integers into a 128-bit HUGEINT and returns the exact value.",
+        "source": "https://sqlite.org/lang_aggfunc.html#sumunc; notes, sum row"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "sum",
+      "sql": "SELECT sum(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(2),(3))",
+      "ref_sql": "SELECT sum(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1),(2),(3)) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "1, 3, 5",
+      "ref": "1, 3, 5"
+    },
+    {
+      "kind": "agree",
+      "fn": "sum",
+      "sql": "SELECT sum(column1) FROM (VALUES (0.1),(0.2),(0.3))",
+      "ref_sql": "SELECT sum(column1) FROM (VALUES (CAST(0.1 AS DOUBLE)),(CAST(0.2 AS DOUBLE)),(CAST(0.3 AS DOUBLE))) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "0.6",
+      "ref": "0.6000000000000001",
+      "notes": [
+        "float tolerance"
+      ]
+    },
+    {
+      "kind": "agree",
+      "fn": "sum",
+      "sql": "SELECT sum(column2) OVER (ORDER BY column1 GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM (VALUES (3,9223372036854775807),(5,7),(6,7))",
+      "ref_sql": "SELECT sum(column2) OVER (ORDER BY column1 GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM (VALUES (3,9223372036854775807),(5,7),(6,7)) AS kcook_v(column1, column2)",
+      "mode": "value",
+      "sqlite": "14, 7, NULL",
+      "ref": "14, 7, NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "sum",
+      "sql": "SELECT sum(column2) OVER (ORDER BY column1 GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM (VALUES (1,-1),(1,5),(1,9223372036854775804),(1,5),(2,7),(5,-1))",
+      "ref_sql": "SELECT sum(column2) OVER (ORDER BY column1 GROUPS BETWEEN 1 FOLLOWING AND 2 FOLLOWING) FROM (VALUES (1,-1),(1,5),(1,9223372036854775804),(1,5),(2,7),(5,-1)) AS kcook_v(column1, column2)",
+      "mode": "value",
+      "sqlite": "6, 6, 6, 6, -1, NULL",
+      "ref": "6, 6, 6, 6, -1, NULL"
+    },
+    {
+      "kind": "disagree",
+      "fn": "sum",
+      "sql": "SELECT sum(column2) OVER (ORDER BY column1 GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1,20),(2,-9223372036854775808),(2,-10),(3,-10),(4,0),(5,9223372036854775807))",
+      "ref_sql": "SELECT sum(column2) OVER (ORDER BY column1 GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES (1,20),(2,-9223372036854775808),(2,-10),(3,-10),(4,0),(5,9223372036854775807)) AS kcook_v(column1, column2)",
+      "mode": "value",
+      "sqlite": "error:integer overflow",
+      "ref": "20, -9223372036854775798, -9223372036854775798, -9223372036854775828, -10, 9223372036854775807",
+      "details": "SQLite raised an error; the reference returned rows",
+      "allowed": {
+        "id": "sum-integer-overflow",
+        "sql": "(?i)\\bsum\\s*\\(",
+        "sqlite": [
+          "error:integer overflow"
+        ],
+        "reason": "SQLite sum() raises 'integer overflow' when the int64 accumulator overflows; DuckDB sums integers into a 128-bit HUGEINT and returns the exact value.",
+        "source": "https://sqlite.org/lang_aggfunc.html#sumunc; notes, sum row"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "sum",
+      "sql": "SELECT avg(column1) FROM (VALUES (0.1),(0.2),(0.3))",
+      "ref_sql": "SELECT avg(column1) FROM (VALUES (CAST(0.1 AS DOUBLE)),(CAST(0.2 AS DOUBLE)),(CAST(0.3 AS DOUBLE))) AS kcook_v(column1)",
+      "mode": "value",
+      "sqlite": "0.19999999999999998",
+      "ref": "0.20000000000000004",
+      "notes": [
+        "float tolerance"
+      ]
+    },
+    {
+      "kind": "agree",
+      "fn": "strftime",
+      "sql": "SELECT strftime('%Y-%m-%d %H:%M:%S', '2024-02-29 13:05:09')",
+      "ref_sql": "SELECT strftime(TRY_CAST('2024-02-29 13:05:09' AS TIMESTAMP), '%Y-%m-%d %H:%M:%S')",
+      "mode": "value",
+      "sqlite": "'2024-02-29 13:05:09'",
+      "ref": "'2024-02-29 13:05:09'"
+    },
+    {
+      "kind": "agree",
+      "fn": "strftime",
+      "sql": "SELECT strftime('%j %w %u', '2024-12-31')",
+      "ref_sql": "SELECT strftime(TRY_CAST('2024-12-31' AS TIMESTAMP), '%j %w %u')",
+      "mode": "value",
+      "sqlite": "'366 2 2'",
+      "ref": "'366 2 2'"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "strftime",
+      "sql": "SELECT strftime('%s', '2024-01-01 00:00:00')",
+      "reason": "strftime: SQLite strftime specifier %s has no reference equivalent"
+    },
+    {
+      "kind": "agree",
+      "fn": "strftime",
+      "sql": "SELECT strftime('%W %U %V %G', '2021-01-03')",
+      "ref_sql": "SELECT strftime(TRY_CAST('2021-01-03' AS TIMESTAMP), '%W %U %V %G')",
+      "mode": "value",
+      "sqlite": "'00 01 53 2020'",
+      "ref": "'00 01 53 2020'"
+    },
+    {
+      "kind": "agree",
+      "fn": "strftime",
+      "sql": "SELECT strftime('%f', '2024-01-01 00:00:01.250')",
+      "ref_sql": "SELECT strftime(TRY_CAST('2024-01-01 00:00:01.250' AS TIMESTAMP), '%S.%g')",
+      "mode": "value",
+      "sqlite": "'01.250'",
+      "ref": "'01.250'"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "strftime",
+      "sql": "SELECT strftime('%%x %Q', '2024-01-01')",
+      "reason": "strftime: SQLite strftime specifier %Q has no reference equivalent"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "strftime",
+      "sql": "SELECT strftime('%I %p %e|%k|%l', '2024-01-01 15:04:00')",
+      "reason": "strftime: SQLite strftime specifier %e has no reference equivalent"
+    },
+    {
+      "kind": "agree",
+      "fn": "strftime",
+      "sql": "SELECT strftime('%Y', 'bogus')",
+      "ref_sql": "SELECT strftime(TRY_CAST('bogus' AS TIMESTAMP), '%Y')",
+      "mode": "value",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "timediff",
+      "sql": "SELECT timediff('2024-03-01', '2024-02-28')",
+      "reason": "timediff: DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "timediff",
+      "sql": "SELECT timediff('2023-02-28', '2024-02-29')",
+      "reason": "timediff: DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "timediff",
+      "sql": "SELECT timediff('2024-01-01 12:00:00', '2024-01-01 11:59:59.5')",
+      "reason": "timediff: DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "timediff",
+      "sql": "SELECT timediff('2025-01-01', '2024-01-01')",
+      "reason": "timediff: DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "timediff",
+      "sql": "SELECT timediff('2024-01-01', 'x')",
+      "reason": "timediff: DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "timediff",
+      "sql": "SELECT timediff(NULL, '2024-01-01')",
+      "reason": "timediff: DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "timediff",
+      "sql": "SELECT timediff(column1, column2) FROM (VALUES ('2024-01-31','2024-01-31'),('2024-01-31','2023-02-28'),('2024-01-31','0001-01-01'))",
+      "reason": "timediff: DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "timediff",
+      "sql": "SELECT timediff(column1, column2) FROM (VALUES ('2024-02-29','2024-01-31'),('2024-01-31','2023-12-31 10:00'))",
+      "reason": "timediff: DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "timediff",
+      "sql": "SELECT timediff(column1, column2) FROM (VALUES ('2024-01-31','2024-02-29'),('2024-01-31','2024-03-31'))",
+      "reason": "timediff: DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "timediff",
+      "sql": "SELECT timediff(column1, column2) FROM (VALUES ('2024-02-29','2025-01-01'),('2024-01-31','2025-01-01'),('2024-12-31','2025-01-01'))",
+      "reason": "timediff: DuckDB has no timediff(); SQLite's '(+|-)YYYY-MM-DD HH:MM:SS.SSS' calendar description has no DuckDB equivalent (age() borrows months differently) (notes, timediff row)."
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT json_extract('{\"a\":{\"b\":[1,2,3]}}', '$.a.b[1]')",
+      "ref_sql": "SELECT json_extract('{\"a\":{\"b\":[1,2,3]}}', '$.a.b[1]')",
+      "mode": "sqlite_json_extract",
+      "sqlite": "2",
+      "ref": "'2'",
+      "notes": [
+        "json"
+      ]
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT json_extract('{\"a\":{\"b\":[1,2,3]}}', '$.a.b')",
+      "ref_sql": "SELECT json_extract('{\"a\":{\"b\":[1,2,3]}}', '$.a.b')",
+      "mode": "sqlite_json_extract",
+      "sqlite": "'[1,2,3]'",
+      "ref": "'[1,2,3]'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT json_extract('{\"a\":1,\"b\":\"x\"}', '$.a', '$.b')",
+      "ref_sql": "SELECT to_json(json_extract('{\"a\":1,\"b\":\"x\"}', ['$.a', '$.b']))",
+      "mode": "json",
+      "sqlite": "'[1,\"x\"]'",
+      "ref": "'[1,\"x\"]'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT json_extract('[1,2,3]', '$[#-1]')",
+      "ref_sql": "SELECT json_extract('[1,2,3]', '$[#-1]')",
+      "mode": "sqlite_json_extract",
+      "sqlite": "3",
+      "ref": "'3'",
+      "notes": [
+        "json"
+      ]
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT '{\"a\":\"x\"}' -\u003e '$.a'",
+      "ref_sql": "SELECT '{\"a\":\"x\"}' -\u003e '$.a'",
+      "mode": "json",
+      "sqlite": "'\"x\"'",
+      "ref": "'\"x\"'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT '{\"a\":\"x\"}' -\u003e\u003e 'a'",
+      "ref_sql": "SELECT '{\"a\":\"x\"}' -\u003e\u003e 'a'",
+      "mode": "sqlite_json_extract",
+      "sqlite": "'x'",
+      "ref": "'x'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT json_extract('{\"a\":1}', '$.missing')",
+      "ref_sql": "SELECT json_extract('{\"a\":1}', '$.missing')",
+      "mode": "sqlite_json_extract",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT json_extract('{\"a\":', '$')",
+      "ref_sql": "SELECT json_extract('{\"a\":', '$')",
+      "mode": "sqlite_json_extract",
+      "sqlite": "error:malformed JSON",
+      "ref": "error:Invalid Input Error: Malformed JSON at byte 5 of input: unexpected end of data.  Input: \"{\"a\":\"",
+      "notes": [
+        "both raised an error"
+      ]
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "json_extract",
+      "sql": "SELECT column1 -\u003e column2 FROM (VALUES ('[10,20,30,[40,50]]', -1),('[10,20,30,[40,50]]', '[0]'),('{\"a\":1}', '[0]'))",
+      "reason": "VALUES column 2 mixes storage classes (number, text); a reference column has one static type"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT '[10,20,30,[40,50]]' -\u003e '[]'",
+      "ref_sql": "SELECT '[10,20,30,[40,50]]' -\u003e '[]'",
+      "mode": "json",
+      "sqlite": "NULL",
+      "ref": "NULL"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT json_object('v', json_extract(column1, column2)) FROM (VALUES ('{\"a\":\"x\"}','$.a'),('[[1,2]]','$[0]'),('{\"a\":{\"b\":1}}','$.a'))",
+      "ref_sql": "SELECT json_object('v', json_extract(column1, column2)) FROM (VALUES ('{\"a\":\"x\"}','$.a'),('[[1,2]]','$[0]'),('{\"a\":{\"b\":1}}','$.a')) AS kcook_v(column1, column2)",
+      "mode": "json",
+      "sqlite": "'{\"v\":\"x\"}', '{\"v\":[1,2]}', '{\"v\":{\"b\":1}}'",
+      "ref": "'{\"v\":\"x\"}', '{\"v\":[1,2]}', '{\"v\":{\"b\":1}}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_extract",
+      "sql": "SELECT json_extract('{\"a\":1}','$','$[0]')",
+      "ref_sql": "SELECT to_json(json_extract('{\"a\":1}', ['$', '$[0]']))",
+      "mode": "json",
+      "sqlite": "'[{\"a\":1},null]'",
+      "ref": "'[{\"a\":1},null]'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_object",
+      "sql": "SELECT json_object('a', 1, 'b', 'x')",
+      "ref_sql": "SELECT json_object('a', 1, 'b', 'x')",
+      "mode": "json",
+      "sqlite": "'{\"a\":1,\"b\":\"x\"}'",
+      "ref": "'{\"a\":1,\"b\":\"x\"}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_object",
+      "sql": "SELECT json_object()",
+      "ref_sql": "SELECT json_object()",
+      "mode": "json",
+      "sqlite": "'{}'",
+      "ref": "'{}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_object",
+      "sql": "SELECT json_object('a', NULL, 'b', 2.5)",
+      "ref_sql": "SELECT json_object('a', NULL, 'b', CAST(2.5 AS DOUBLE))",
+      "mode": "json",
+      "sqlite": "'{\"a\":null,\"b\":2.5}'",
+      "ref": "'{\"a\":null,\"b\":2.5}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_object",
+      "sql": "SELECT json_object('a', json('[1,2]'))",
+      "ref_sql": "SELECT json_object('a', json('[1,2]'))",
+      "mode": "json",
+      "sqlite": "'{\"a\":[1,2]}'",
+      "ref": "'{\"a\":[1,2]}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_object",
+      "sql": "SELECT json(jsonb_object('k', 'v'))",
+      "ref_sql": "SELECT json(json_object('k', 'v'))",
+      "mode": "json",
+      "sqlite": "'{\"k\":\"v\"}'",
+      "ref": "'{\"k\":\"v\"}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_object",
+      "sql": "SELECT json_object('a')",
+      "ref_sql": "SELECT json_object('a')",
+      "mode": "json",
+      "sqlite": "error:json_object() requires an even number of arguments",
+      "ref": "error:Binder Error: json_object() requires an even number of arguments",
+      "notes": [
+        "both raised an error"
+      ]
+    },
+    {
+      "kind": "agree",
+      "fn": "json_object",
+      "sql": "SELECT json_object(1, 2)",
+      "ref_sql": "SELECT json_object(1, 2)",
+      "mode": "json",
+      "sqlite": "error:json_object() labels must be TEXT",
+      "ref": "error:Binder Error: json_object() keys must be VARCHAR, add an explicit cast to argument \"1\"",
+      "notes": [
+        "both raised an error"
+      ]
+    },
+    {
+      "kind": "not_comparable",
+      "fn": "json_group_object",
+      "sql": "SELECT json_group_object(column1, column2) FROM (VALUES ('a',1),('b','x'),('c',NULL))",
+      "reason": "VALUES column 2 mixes storage classes (number, text); a reference column has one static type"
+    },
+    {
+      "kind": "disagree",
+      "fn": "json_group_object",
+      "sql": "SELECT json_group_object(column1, column2) FROM (VALUES ('a',1)) WHERE 0",
+      "ref_sql": "SELECT json_group_object(column1, column2) FROM (VALUES ('a',1)) AS kcook_v(column1, column2) WHERE 0",
+      "mode": "json",
+      "sqlite": "'{}'",
+      "ref": "NULL",
+      "details": "row 1: SQLite '{}' (text), reference NULL (JSON)",
+      "allowed": {
+        "id": "json-group-object-empty",
+        "sqlite": [
+          "'{}'"
+        ],
+        "ref": [
+          "NULL"
+        ],
+        "reason": "Over no rows SQLite json_group_object() returns '{}'; DuckDB returns NULL.",
+        "source": "https://sqlite.org/json1.html#jgroupobject; notes, json_group_object row"
+      }
+    },
+    {
+      "kind": "agree",
+      "fn": "json_group_object",
+      "sql": "SELECT json_group_object(column1, json(column2)) FROM (VALUES ('a','[1]'))",
+      "ref_sql": "SELECT json_group_object(column1, json(column2)) FROM (VALUES ('a','[1]')) AS kcook_v(column1, column2)",
+      "mode": "json",
+      "sqlite": "'{\"a\":[1]}'",
+      "ref": "'{\"a\":[1]}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_group_object",
+      "sql": "SELECT json(jsonb_group_object(column1, column2)) FROM (VALUES ('k',2))",
+      "ref_sql": "SELECT json(json_group_object(column1, column2)) FROM (VALUES ('k',2)) AS kcook_v(column1, column2)",
+      "mode": "json",
+      "sqlite": "'{\"k\":2}'",
+      "ref": "'{\"k\":2}'"
+    },
+    {
+      "kind": "agree",
+      "fn": "json_group_object",
+      "sql": "SELECT json_group_object(column1, column2) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) FROM (VALUES ('a',1),('b',2),('c',3))",
+      "ref_sql": "SELECT to_json(map(list(column1) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW), list(column2) OVER (ORDER BY column1 ROWS BETWEEN 1 PRECEDING AND CURRENT ROW))) FROM (VALUES ('a',1),('b',2),('c',3)) AS kcook_v(column1, column2)",
+      "mode": "json",
+      "sqlite": "'{\"a\":1}', '{\"a\":1,\"b\":2}', '{\"b\":2,\"c\":3}'",
+      "ref": "'{\"a\":1}', '{\"a\":1,\"b\":2}', '{\"b\":2,\"c\":3}'"
+    }
+  ]
+}
