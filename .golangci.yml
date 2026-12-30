@@ -1,0 +1,27 @@
+version: "2"
+linters:
+  default: standard
+  enable:
+    - revive
+    - gocritic
+    - unparam
+    - errorlint
+    - modernize
+    - intrange
+    - perfsprint
+    - usestdlibvars
+    - copyloopvar
+    - nolintlint
+    - misspell
+  settings:
+    revive:
+      rules:
+        - name: exported
+          disabled: true
+        - name: package-comments
+          disabled: true
+    staticcheck:
+      checks: ["all", "-ST1000", "-ST1020", "-ST1021", "-ST1022"]
+formatters:
+  enable:
+    - gofumpt
