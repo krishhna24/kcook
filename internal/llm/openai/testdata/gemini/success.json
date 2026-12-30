@@ -1,0 +1,20 @@
+{
+  "id": "gen-gemini-0001",
+  "object": "chat.completion",
+  "created": 1767052800,
+  "model": "gemini-3.8-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {"role": "assistant", "content": "instrFunc implements instr(X,Y)."},
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1200,
+    "completion_tokens": 340,
+    "total_tokens": 1540,
+    "prompt_tokens_details": {"cached_tokens": 200},
+    "completion_tokens_details": {"reasoning_tokens": 300}
+  }
+}

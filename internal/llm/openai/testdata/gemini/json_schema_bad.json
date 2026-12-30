@@ -1,0 +1,9 @@
+{
+  "id": "gen-gemini-0003",
+  "object": "chat.completion",
+  "model": "gemini-3.8-flash",
+  "choices": [
+    {"index": 0, "message": {"role": "assistant", "content": "{\"name\":42}"}, "finish_reason": "stop"}
+  ],
+  "usage": {"prompt_tokens": 90, "completion_tokens": 6, "total_tokens": 96}
+}

@@ -1,0 +1,24 @@
+{
+  "id": "gen-gemini-0004",
+  "object": "chat.completion",
+  "model": "gemini-3.8-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_0",
+            "type": "function",
+            "function": {"name": "grep", "arguments": "{\"pattern\":\"instrFunc\",\"file\":\"src/func.c\"}"},
+            "extra_content": {"google": {"thought_signature": "c2lnbmF0dXJlLWJ5dGVz"}}
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ],
+  "usage": {"prompt_tokens": 400, "completion_tokens": 30, "total_tokens": 430}
+}

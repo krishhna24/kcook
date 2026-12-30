@@ -1,0 +1,10 @@
+{
+  "id": "id-1767052800",
+  "object": "chat.completion",
+  "created": 1767052800,
+  "model": "@cf/openai/gpt-oss-120b",
+  "choices": [
+    {"index": 0, "message": {"role": "assistant", "content": "```json\n{\"name\": \"instrFunc\", \"arity\": 2}\n```", "reasoning_content": "The user wants JSON."}, "finish_reason": "stop"}
+  ],
+  "usage": {"prompt_tokens": 150, "completion_tokens": 40, "total_tokens": 190}
+}

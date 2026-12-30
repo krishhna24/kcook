@@ -1,0 +1,1 @@
+{"error": {"code": "model_not_found", "message": "models/gemini-3.6-flash is not found for API version v1beta, or is not supported for generateContent."}}

@@ -1,0 +1,1 @@
+{"error": {"code": "rate_limit_exceeded", "message": "Resource has been exhausted (e.g. check quota). Requests per minute limit exceeded for model gemini-3.8-flash."}}

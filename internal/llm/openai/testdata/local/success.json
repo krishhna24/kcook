@@ -1,0 +1,12 @@
+{
+  "choices": [
+    {"finish_reason": "length", "index": 0, "message": {"role": "assistant", "content": "static void instrFunc(", "reasoning_content": "Need the callback."}}
+  ],
+  "created": 1767052800,
+  "model": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+  "system_fingerprint": "b9001-abcdef",
+  "object": "chat.completion",
+  "usage": {"completion_tokens": 48, "prompt_tokens": 44, "total_tokens": 92, "prompt_tokens_details": {"cached_tokens": 40}},
+  "id": "chatcmpl-ecQULm0WqPrftUqjPZO1CFYeDjGZNbDu",
+  "timings": {"cache_n": 40, "prompt_n": 4, "prompt_ms": 30.9, "predicted_n": 48, "predicted_ms": 661.0}
+}

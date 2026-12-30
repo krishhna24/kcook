@@ -1,0 +1,10 @@
+{
+  "choices": [
+    {"finish_reason": "tool_calls", "index": 0, "message": {"role": "assistant", "content": "", "tool_calls": [
+      {"type": "function", "id": "abc123", "function": {"name": "grep", "arguments": "{\"pattern\": \"instr\""}}
+    ]}}
+  ],
+  "model": "Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+  "object": "chat.completion",
+  "usage": {"completion_tokens": 20, "prompt_tokens": 300, "total_tokens": 320}
+}
