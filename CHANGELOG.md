@@ -38,6 +38,6 @@ What exists, targeting SQLite 3.55.0:
 - **LLM layer:** provider interface, budget cap checked before every call, record/replay cassettes keyed by provider, host and attempt, and a fake scripted provider used by `make demo` and the tests.
 - **Free tiers:** OpenAI-compatible providers `gemini`, `openrouter`, `cloudflare` and `local` (llama-server), with call and token caps instead of a dollar cap, `--fallback-model` chains for overloaded models, and `--effort`/`--max-tokens` for thinking models.
 - **Benchmark runner for rate limits:** round-robin attempts, `--resume` after a daily quota, provider outages kept apart from model failures, and a sample-matched direct baseline.
-- **Project:** CI (vet, golangci-lint with gofumpt, race tests), GoReleaser config for signed Linux/macOS releases, the results page on GitHub Pages, and a VHS demo.
+- **Project:** CI (vet, golangci-lint with gofumpt, race tests) and a VHS demo.
 
 Not in 0.1.0: model accuracy numbers. No model has been run on the benchmark yet; one live smoke run (gemini-3.8-flash, masked `instr()`, passed L3 on the first attempt) is not an accuracy number.

@@ -1,11 +1,10 @@
-.PHONY: build test race vet lint fmt fmt-check check demo demo-video doctor bench-dry gated measure release-snapshot
+.PHONY: build test race vet lint fmt fmt-check check demo demo-video doctor bench-dry gated measure
 
 SQLITE_SRC  ?= $(CURDIR)/workspace/sqlite
 
 GOLANGCI_LINT_VERSION := v2.16.0
 GOLANGCI_LINT := $(if $(wildcard $(CURDIR)/.kcook/tools/golangci-lint),$(CURDIR)/.kcook/tools/golangci-lint,go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION))
 
-GORELEASER_CROSS := ghcr.io/goreleaser/goreleaser-cross:v1.27.3-8
 
 build: ; go build -o kcook ./cmd/kcook
 test:  ; go test ./...
@@ -30,7 +29,3 @@ gated:
 measure:
 	go run ./cmd/kcook measure oracle && go run ./cmd/kcook measure recall && go run ./cmd/kcook measure clang
 
-release-snapshot:
-	docker run --rm -e GOTOOLCHAIN=auto \
-		-e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src \
-		-v $(CURDIR):/src -w /src $(GORELEASER_CROSS) release --snapshot --clean --skip=sign,sbom

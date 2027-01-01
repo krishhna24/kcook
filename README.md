@@ -1,7 +1,6 @@
 # kcook
 
 [![CI](https://github.com/krishhna24/kcook/actions/workflows/ci.yml/badge.svg)](https://github.com/krishhna24/kcook/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/krishhna24/kcook?include_prereleases&sort=semver)](https://github.com/krishhna24/kcook/releases)
 [![Go Reference](https://pkg.go.dev/badge/github.com/krishhna24/kcook.svg)](https://pkg.go.dev/github.com/krishhna24/kcook)
 [![Go version](https://img.shields.io/github/go-mod/go-version/krishhna24/kcook)](go.mod)
 
@@ -15,8 +14,6 @@ It is my own reimplementation of the ideas in DBCooker (see [Credits](#credits))
 ![kcook make demo: index, characterize, plan, then a scripted buggy attempt that L3 rejects and a scripted repair that passes](assets/demo/kcook-demo.gif)
 
 *`make demo` on masked `instr()`, in real time with nothing cut: the first candidate builds, fails the task's SQL (`got "4", want "3"`) and is rejected; the repair passes. The bar on top is part of every frame. Made with [VHS](https://github.com/charmbracelet/vhs) from [assets/demo/kcook.tape](assets/demo/kcook.tape) by [assets/demo/render.sh](assets/demo/render.sh); also as an [MP4](assets/demo/kcook-demo.mp4).*
-
-The measured results as charts: [results page (GitHub Pages, from site/)](https://krishhna24.github.io/kcook/).
 
 ## What it does
 
@@ -105,16 +102,7 @@ What this shows, so far: kcook's loop gets many more patches to compile, but on 
 
 Linux and macOS, amd64 and arm64. kcook uses cgo (tree-sitter), and at run time it needs a C compiler, `make` and `git` anyway, because it builds SQLite.
 
-- **Binaries:** [GitHub releases](https://github.com/krishhna24/kcook/releases). `checksums.txt` is signed with cosign (keyless) and each archive has an SPDX SBOM. To check a download:
-
-  ```sh
-  cosign verify-blob --bundle checksums.txt.sigstore.json \
-    --certificate-identity-regexp '^https://github.com/krishhna24/kcook/\.github/workflows/release\.yml@refs/tags/v' \
-    --certificate-oidc-issuer https://token.actions.githubusercontent.com checksums.txt
-  sha256sum --ignore-missing -c checksums.txt
-  ```
-
-- **From source:** `go install github.com/krishhna24/kcook/cmd/kcook@latest`, or clone and `make build` as below.
+Build from source: `go install github.com/krishhna24/kcook/cmd/kcook@latest`, or clone and `make build` as below.
 
 No Windows build: the validation loop is Unix-only and I have not tested one.
 
@@ -189,7 +177,7 @@ export GEMINI_API_KEY=...
 
 Every command has examples in `kcook <command> --help`. The LLM flags (`--provider`, `--model`, `--max-calls`, `--budget-usd`, `--effort`, `--fallback-model`, `--replay`, `--record`, `--script`) are shared by `plan`, `run` and `bench`, and the characterization flags (`--ranker`, `--context-tokens`, `--hops`, ...) by `characterize`, `plan` and `run`. They behave the same everywhere.
 
-Make targets: `build`, `test`, `race`, `vet`, `lint`, `fmt`, `fmt-check`, `check` (what CI runs), `demo`, `demo-video`, `doctor`, `bench-dry` (benchmark wiring only), `gated`, `measure` (the fast measurements), `release-snapshot` (see the [Makefile](Makefile)).
+Make targets: `build`, `test`, `race`, `vet`, `lint`, `fmt`, `fmt-check`, `check` (what CI runs), `demo`, `demo-video`, `doctor`, `bench-dry` (benchmark wiring only), `gated`, `measure` (the fast measurements); see the [Makefile](Makefile).
 
 ## How validation works
 
@@ -233,7 +221,6 @@ internal/reforacle/      DuckDB reference oracle
 internal/clangref/       clang ground-truth call graph, resolver measurement
 testdata/                fixtures, tasks, bench suites, demo scripts, measured results
 assets/                  demo recording (tape, GIF, MP4) and the social preview
-site/                    the results page, published to GitHub Pages
 scripts/demo.sh          make demo
 workspace/               target checkouts (gitignored)
 .kcook/                  the store, sessions, reports, local tools (gitignored)
